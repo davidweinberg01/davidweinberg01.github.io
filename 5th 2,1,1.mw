@@ -1,0 +1,1546 @@
+{VERSION 6 0 "IBM INTEL NT" "6.0" }
+{USTYLETAB {CSTYLE "Maple Input" -1 0 "Courier" 1 12 255 0 0 1 2 1 2 
+2 1 2 0 0 0 1 }{CSTYLE "2D Output" -1 20 "Times" 1 12 0 0 255 1 2 2 2 
+2 2 1 0 0 0 1 }{PSTYLE "Normal" -1 0 1 {CSTYLE "" -1 -1 "Times" 1 12 
+0 0 0 1 2 2 2 2 2 2 1 0 0 1 }1 1 0 0 0 0 2 0 2 0 2 2 -1 1 }{PSTYLE "Ma
+ple Output" -1 11 1 {CSTYLE "" -1 -1 "Times" 1 12 0 0 0 1 2 2 2 2 2 2 
+1 0 0 1 }3 1 0 0 0 0 2 0 2 0 2 2 -1 1 }{PSTYLE "Maple Output12" -1 
+206 1 {CSTYLE "" -1 -1 "Times" 1 12 0 0 0 1 2 2 2 2 2 2 1 0 0 1 }1 1 
+0 0 0 0 2 0 2 0 2 2 -1 1 }}
+{SECT 0 {EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 25 "restart: with(algcur
+ves):" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 264 "The puiseux program can
+ give unnecessarily large answers. Reading the following code into Map
+le before using the puiseux command will help to prevent one (but not \+
+all) of the causes of these large answers, namely it will help to prev
+ent some unnecessary expanding." }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 
+1 0 41 "`algcurves/lift_exp` := proc(v, f, x, y)\n" }{MPLTEXT 1 0 61 "
+local i, ii, r, res, v7, vv7, v3, ext, a, j, n, np, ram, j3;\n" }
+{MPLTEXT 1 0 40 "    if v[5] = 1 then return \{v\} end if;\n" }
+{MPLTEXT 1 0 27 "    v3 := degree(v[3], x);\n" }{MPLTEXT 1 0 15 "    r
+es := \{\};\n" }{MPLTEXT 1 0 26 "    r := v[1] + y*x^v[2];\n" }
+{MPLTEXT 1 0 31 "    vv7 := v[7]*v3 + v[2] - 1;\n" }{MPLTEXT 1 0 23 " \+
+   vv7 := vv7 + v[5];\n" }{MPLTEXT 1 0 73 "    ii := `algcurves/trunca
+te_subs`(subs(x = v[3], f), x, y, r, vv7 + 1,\n" }{MPLTEXT 1 0 15 "   \+
+     v[4]);\n" }{MPLTEXT 1 0 61 "    if ii = 0 then error \"degree est
+imate was wrong\" end if;\n" }{MPLTEXT 1 0 38 "    v7 := (ldegree(ii, \+
+x) - v[2])/v3;\n" }{MPLTEXT 1 0 30 "    r := `algcurves/v_ext_m`(\n" }
+{MPLTEXT 1 0 59 "        `algcurves/g_factors`(tcoeff(ii, x), y, v[4])
+, y);\n" }{MPLTEXT 1 0 58 "    for i in r do res := res union `algcurv
+es/lift_exp`([\n" }{MPLTEXT 1 0 72 "        v[1] + x^v[2]*i[1], v[2] +
+ 1, v[3], [op(i[3]), op(v[4])], i[2],\n" }{MPLTEXT 1 0 62 "        v[6
+]*i[4], v7, [op(v[8]), [op(1 .. 4, v)]]], f, x, y)\n" }{MPLTEXT 1 0 
+12 "    end do;\n" }{MPLTEXT 1 0 60 "    if add(i[5]*i[6]*degree(i[3],
+ x)/(v[6]*v3), i = res) <>\n" }{MPLTEXT 1 0 75 "    degree(tcoeff(ii, \+
+x), y) then error \"found wrong number of expansions\"\n" }{MPLTEXT 1 
+0 12 "    end if;\n" }{MPLTEXT 1 0 44 "    if v[5] = degree(tcoeff(ii,
+ x), y) then\n" }{MPLTEXT 1 0 72 "        if ldegree(ii, x) <> vv7 the
+n error \"degree estimate was wrong\"\n" }{MPLTEXT 1 0 16 "        end
+ if;\n" }{MPLTEXT 1 0 19 "        return res\n" }{MPLTEXT 1 0 12 "    \+
+end if;\n" }{MPLTEXT 1 0 26 "    ii := collect(ii, y);\n" }{MPLTEXT 1 
+0 65 "    ii := add(`algcurves/normal_tcoeff`(coeff(ii, y, i), x)*y^i,
+\n" }{MPLTEXT 1 0 33 "        i = 0 .. degree(ii, y));\n" }{MPLTEXT 1 
+0 47 "    np := `algcurves/Newtonpolygon`(ii, x, y);\n" }{MPLTEXT 1 0 
+42 "    if nops(np) = 2 and np[1][3] = 0 then\n" }{MPLTEXT 1 0 49 "   \+
+     error \"found wrong number of expansions\"\n" }{MPLTEXT 1 0 12 " \+
+   end if;\n" }{MPLTEXT 1 0 19 "    for j in np do\n" }{MPLTEXT 1 0 
+54 "        if 2 < nops(j) and 0 < j[3] and j[3] < 1 then\n" }
+{MPLTEXT 1 0 55 "            r := `algcurves/g_factors`(j[4], x, v[4])
+;\n" }{MPLTEXT 1 0 44 "            r := `algcurves/v_ext_m`(r, x);\n" 
+}{MPLTEXT 1 0 26 "            for i in r do\n" }{MPLTEXT 1 0 35 "     \+
+           j3 := j[3] - v[2];\n" }{MPLTEXT 1 0 45 "                ext
+ := [op(i[3]), op(v[4])];\n" }{MPLTEXT 1 0 51 "                n := mo
+ds(1/numer(j3), denom(j3));\n" }{MPLTEXT 1 0 43 "                ram :
+= i[1]^n*x^denom(j3);\n" }{MPLTEXT 1 0 51 "                a := v[2]*d
+enom(j3) - numer(j[3]);\n" }{MPLTEXT 1 0 64 "                res := re
+s union `algcurves/lift_exp`([collect(\n" }{MPLTEXT 1 0 40 "          \+
+          subs(x = ram, v[1])\n" }{MPLTEXT 1 0 75 "                   \+
+  + x^a*i[1]^((1 - n*numer(j3))/denom(j3)), x, normal),\n" }{MPLTEXT 
+1 0 67 "                    a + 1, normal(subs(x = ram, v[3])), ext, i
+[2],\n" }{MPLTEXT 1 0 31 "                    v[6]*i[4],\n" }{MPLTEXT 
+1 0 75 "                    (j[2] - j[1]*j[3] - a/degree(ram, x))/degr
+ee(v[3], x),\n" }{MPLTEXT 1 0 59 "                    [op(v[8]), [op(1
+ .. 4, v)]]], f, x, y)\n" }{MPLTEXT 1 0 19 "            end do\n" }
+{MPLTEXT 1 0 15 "        end if\n" }{MPLTEXT 1 0 12 "    end do;\n" }
+{MPLTEXT 1 0 8 "    res\n" }{MPLTEXT 1 0 9 "end proc:" }}}{EXCHG 
+{PARA 0 "> " 0 "" {MPLTEXT 1 0 111 "A:=a*x^4+b*x^2*y+c*x*y^2+d*y^3+e*x
+^3*y+f*x^2*y^2+g*x*y^3+h*y^4+j*x^5+k*x^4*y+l*x^3*y^2+m*x^2*y^3+n*x*y^4
++p*y^5;" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#>%\"AG,>*&%\"aG\"\"\")%\"xG
+\"\"%F(F(*(%\"bGF()%\"xG\"\"#F(%\"yGF(F(*(%\"cGF(%\"xGF()%\"yGF0F(F(*&
+%\"dGF()%\"yG\"\"$F(F(*(%\"eGF()%\"xGF;F(%\"yGF(F(*(%\"fGF()%\"xGF0F()
+%\"yGF0F(F(*(%\"gGF(%\"xGF()%\"yGF;F(F(*&%\"hGF()%\"yGF+F(F(*&%\"jGF()
+%\"xG\"\"&F(F(*(%\"kGF()%\"xGF+F(%\"yGF(F(*(%\"lGF()%\"xGF;F()%\"yGF0F
+(F(*(%\"mGF()%\"xGF0F()%\"yGF;F(F(*(%\"nGF(%\"xGF()%\"yGF+F(F(*&%\"pGF
+()%\"yGFTF(F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 21 "define polynomia
+l [1]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 19 "puiseux(A,x=0,y,0)
+;" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#<%\"\"!-%'RootOfG6#,(*&%\"pG\"\"
+\")%#_ZG\"\"#F+F+*&%\"hGF+F-F+F+%\"dGF+*&%\"xGF+-F&6#,(*&%\"dGF+)F-F.F
++F+*&%\"cGF+F-F+F+%\"bGF+F+" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 13 "di
+scrim=0 [4]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 22 "A1:=eval(A,b
+=c^2/4/d);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#>%#A1G,>*&%\"aG\"\"\")%
+\"xG\"\"%F(F(*,F+!\"\"%\"cG\"\"#%\"dGF-%\"xGF/%\"yGF(F(*(%\"cGF(%\"xGF
+()%\"yGF/F(F(*&%\"dGF()%\"yG\"\"$F(F(*(%\"eGF()%\"xGF<F(%\"yGF(F(*(%\"
+fGF()%\"xGF/F()%\"yGF/F(F(*(%\"gGF(%\"xGF()%\"yGF<F(F(*&%\"hGF()%\"yGF
++F(F(*&%\"jGF()%\"xG\"\"&F(F(*(%\"kGF()%\"xGF+F(%\"yGF(F(*(%\"lGF()%\"
+xGF<F()%\"yGF/F(F(*(%\"mGF()%\"xGF/F()%\"yGF<F(F(*(%\"nGF(%\"xGF()%\"y
+GF+F(F(*&%\"pGF()%\"yGFUF(F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 25 "r
+eevaluate polynomial [3]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 11 
+"factor(A1);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#,$*(\"\"%!\"\",>**F%
+\"\"\"%\"aGF))%\"xGF%F)%\"dGF)F)*()%\"cG\"\"#F))%\"xGF1F)%\"yGF)F)*,F%
+F)%\"cGF)%\"xGF))%\"yGF1F)%\"dGF)F)*(F%F))%\"dGF1F))%\"yG\"\"$F)F)*,F%
+F)%\"eGF))%\"xGF@F)%\"yGF)%\"dGF)F)*,F%F)%\"fGF))%\"xGF1F))%\"yGF1F)%
+\"dGF)F)*,F%F)%\"gGF)%\"xGF))%\"yGF@F)%\"dGF)F)**F%F)%\"hGF))%\"yGF%F)
+%\"dGF)F)**F%F)%\"jGF))%\"xG\"\"&F)%\"dGF)F)*,F%F)%\"kGF))%\"xGF%F)%\"
+yGF)%\"dGF)F)*,F%F)%\"lGF))%\"xGF@F))%\"yGF1F)%\"dGF)F)*,F%F)%\"mGF))%
+\"xGF1F))%\"yGF@F)%\"dGF)F)*,F%F)%\"nGF)%\"xGF))%\"yGF%F)%\"dGF)F)**F%
+F)%\"pGF))%\"yGFgnF)%\"dGF)F)F)%\"dGF&F)" }}}{EXCHG {PARA 0 "> " 0 "" 
+{MPLTEXT 1 0 20 "puiseux(A1,x=0,y,0);" }}{PARA 11 "" 1 "" {XPPMATH 20 
+"6#<%\"\"!-%'RootOfG6#,(*&%\"pG\"\"\")%#_ZG\"\"#F+F+*&%\"hGF+F-F+F+%\"
+dGF+,&*,\"#k!\"\",,*(\"#;F+)%\"dG\"\"%F+%\"aGF+F5**F.F+%\"gGF+)%\"cG\"
+\"$F+%\"dGF+F+**\"\")F+%\"eGF+%\"cGF+)%\"dGFAF+F+*&%\"hGF+)%\"cGF;F+F5
+**F;F+%\"fGF+)%\"cGF.F+)%\"dGF.F+F5F.%\"cG!\"#%\"dG!\"),$*,FDF+%\"xGF+
+,,*(F8F+)%\"dGF;F+%\"aGF+F5**F.F+%\"gGF+)%\"cGFAF+%\"dGF+F+**FDF+%\"eG
+F+%\"cGF+)%\"dGFAF+F+*&%\"hGF+)%\"cGF;F+F5**F;F+%\"fGF+)%\"cGF.F+)%\"d
+GF.F+F5F5%\"cGF+%\"dGF;F5#FAF.F+**F.F5%\"xGF+%\"cGF+%\"dGF5F5" }}}
+{EXCHG {PARA 0 "" 0 "" {TEXT -1 15 "numerator=0 [2]" }}}{EXCHG {PARA 
+0 "> " 0 "" {MPLTEXT 1 0 57 "solve(-16*d^4*a+2*g*c^3*d+8*e*c*d^3-h*c^4
+-4*f*c^2*d^2,e);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#,$**\"\")!\"\",**(
+\"#;\"\"\")%\"dG\"\"%F*%\"aGF*F***\"\"#F*%\"gGF*)%\"cG\"\"$F*%\"dGF*F&
+*&%\"hGF*)%\"cGF-F*F***F-F*%\"fGF*)%\"cGF0F*)%\"dGF0F*F*F*%\"cGF&%\"dG
+!\"$F*" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 17 "A2:=eval(A1,e=%);
+" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#>%#A2G,>*&%\"aG\"\"\")%\"xG\"\"%F
+(F(*,F+!\"\"%\"cG\"\"#%\"dGF-%\"xGF/%\"yGF(F(*(%\"cGF(%\"xGF()%\"yGF/F
+(F(*&%\"dGF()%\"yG\"\"$F(F(*.\"\")F-,**(\"#;F()%\"dGF+F(%\"aGF(F(**F/F
+(%\"gGF()%\"cGF<F(%\"dGF(F-*&%\"hGF()%\"cGF+F(F(**F+F(%\"fGF()%\"cGF/F
+()%\"dGF/F(F(F(%\"cGF-%\"dG!\"$%\"xGF<%\"yGF(F(*(%\"fGF()%\"xGF/F()%\"
+yGF/F(F(*(%\"gGF(%\"xGF()%\"yGF<F(F(*&%\"hGF()%\"yGF+F(F(*&%\"jGF()%\"
+xG\"\"&F(F(*(%\"kGF()%\"xGF+F(%\"yGF(F(*(%\"lGF()%\"xGF<F()%\"yGF/F(F(
+*(%\"mGF()%\"xGF/F()%\"yGF<F(F(*(%\"nGF(%\"xGF()%\"yGF+F(F(*&%\"pGF()%
+\"yGFfoF(F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 25 "reevaluate polynom
+ial [3]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(A2,x=0,y
+,0);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#<%\"\"!-%'RootOfG6#,(*&%\"pG
+\"\"\")%#_ZG\"\"#F+F+*&%\"hGF+F-F+F+%\"dGF+,&**F.!\"\"%\"xGF+%\"cGF+%
+\"dGF4F4*&)%\"xGF.F+-F&6#,2**\"#;F+)%\"cGF.F+)%\"dG\"\"&F+)F-F.F+F+*&,
+***F?F+%\"gGF+)%\"cG\"\"$F+)%\"dGFLF+F4**F?F+%\"fGF+)%\"cGF.F+)%\"dG\"
+\"%F+F+**\"#7F+%\"hGF+)%\"cGFUF+)%\"dGF.F+F+*(\"#kF+)%\"dG\"\"'F+%\"aG
+F+F4F+F-F+F+**\"#KF+%\"jGF+%\"cGF+)%\"dGFDF+F4**F.F+%\"nGF+)%\"cGFDF+%
+\"dGF+F4**\"\")F+%\"lGF+)%\"cGFLF+)%\"dGFLF+F4**FUF+%\"mGF+)%\"cGFUF+)
+%\"dGF.F+F+**F?F+%\"kGF+)%\"cGF.F+)%\"dGFUF+F+*&%\"pGF+)%\"cGF[oF+F+F+
+F+" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 13 "discrim=0 [4]" }}}{EXCHG 
+{PARA 0 "> " 0 "" {MPLTEXT 1 0 146 "discrim(16*c^2*d^5*_Z^2+(-16*g*c^3
+*d^3+16*f*c^2*d^4+12*h*c^4*d^2-64*d^6*a)*_Z-32*j*c*d^5-2*n*c^5*d-8*l*c
+^3*d^3+4*m*c^4*d^2+16*k*c^2*d^4+p*c^6,_Z);" }}{PARA 206 "" 1 "" 
+{XPPMATH 20 "6#,$*(\"#;\"\"\")%\"dG\"\"%F&,B**\"$G\"F&)%\"cG\"\"$F&)%
+\"dG\"\"'F&%\"jGF&F&**F%F&)%\"cGF2F&)%\"dGF/F&%\"mGF&!\"\"**\"\")F&)%
+\"cG\"\"(F&)%\"dG\"\"#F&%\"nGF&F&**\"#kF&)%\"cGF)F&)%\"dG\"\"&F&%\"kGF
+&F:**F)F&)%\"cGF<F&%\"dGF&%\"pGF&F:**\"#KF&)%\"cGFJF&)%\"dGF)F&%\"lGF&
+F&*,F,F&)%\"cGF/F&)%\"dGFJF&%\"gGF&%\"aGF&F&*,FRF&)%\"cGFJF&)%\"dGF/F&
+%\"gGF&%\"fGF&F:**F%F&)%\"cGF2F&)%\"dGFBF&)%\"gGFBF&F&*,\"#CF&)%\"cGF?
+F&%\"dGF&%\"gGF&%\"hGF&F:*,\"#'*F&)%\"cGF)F&)%\"dGF)F&%\"hGF&%\"aGF&F:
+*,FhoF&)%\"cGF2F&)%\"dGFBF&%\"hGF&%\"fGF&F&*(\"\"*F&)%\"cGF<F&)%\"hGFB
+F&F&*(\"$c#F&)%\"dGF<F&)%\"aGFBF&F&*,F,F&)%\"cGFBF&)%\"dGF2F&%\"aGF&%
+\"fGF&F:**F%F&)%\"cGF)F&)%\"dGF)F&)%\"fGFBF&F&F&F&" }}}{EXCHG {PARA 0 
+"> " 0 "" {MPLTEXT 1 0 226 "solve(128*c^3*d^6*j-16*c^6*d^3*m+8*c^7*d^2
+*n-64*c^4*d^5*k-4*c^8*d*p+32*c^5*d^4*l+128*c^3*d^5*g*a-32*c^5*d^3*g*f+
+16*c^6*d^2*g^2-24*c^7*d*g*h-96*c^4*d^4*h*a+24*c^6*d^2*h*f+9*c^8*h^2+25
+6*d^8*a^2-128*c^2*d^6*a*f+16*c^4*d^4*f^2,k);" }}{PARA 206 "" 1 "" 
+{XPPMATH 20 "6#,$**\"#k!\"\",@**\"$G\"\"\"\")%\"cG\"\"$F*)%\"dG\"\"'F*
+%\"jGF*F***\"#;F*)%\"cGF0F*)%\"dGF-F*%\"mGF*F&**\"\")F*)%\"cG\"\"(F*)%
+\"dG\"\"#F*%\"nGF*F**,\"#KF*)%\"cG\"\"&F*)%\"dGF-F*%\"gGF*%\"fGF*F&**
+\"\"%F*)%\"cGF:F*%\"dGF*%\"pGF*F&**FCF*)%\"cGFFF*)%\"dGFLF*%\"lGF*F**,
+F)F*)%\"cGF-F*)%\"dGFFF*%\"gGF*%\"aGF*F**,\"#CF*)%\"cGF0F*)%\"dGF@F*%
+\"hGF*%\"fGF*F***F3F*)%\"cGF0F*)%\"dGF@F*)%\"gGF@F*F**,FinF*)%\"cGF=F*
+%\"dGF*%\"gGF*%\"hGF*F&*,\"#'*F*)%\"cGFLF*)%\"dGFLF*%\"hGF*%\"aGF*F&**
+F3F*)%\"cGFLF*)%\"dGFLF*)%\"fGF@F*F**(\"\"*F*)%\"cGF:F*)%\"hGF@F*F**(
+\"$c#F*)%\"dGF:F*)%\"aGF@F*F**,F)F*)%\"cGF@F*)%\"dGF0F*%\"aGF*%\"fGF*F
+&F*%\"cG!\"%%\"dG!\"&F*" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 17 "
+A3:=eval(A2,k=%);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#>%#A3G,>*&%\"aG
+\"\"\")%\"xG\"\"%F(F(*,F+!\"\"%\"cG\"\"#%\"dGF-%\"xGF/%\"yGF(F(*(%\"cG
+F(%\"xGF()%\"yGF/F(F(*&%\"dGF()%\"yG\"\"$F(F(*.\"\")F-,**(\"#;F()%\"dG
+F+F(%\"aGF(F(**F/F(%\"gGF()%\"cGF<F(%\"dGF(F-*&%\"hGF()%\"cGF+F(F(**F+
+F(%\"fGF()%\"cGF/F()%\"dGF/F(F(F(%\"cGF-%\"dG!\"$%\"xGF<%\"yGF(F(*(%\"
+fGF()%\"xGF/F()%\"yGF/F(F(*(%\"gGF(%\"xGF()%\"yGF<F(F(*&%\"hGF()%\"yGF
++F(F(*&%\"jGF()%\"xG\"\"&F(F(*.\"#kF-,@**\"$G\"F()%\"cGF<F()%\"dG\"\"'
+F(%\"jGF(F(**FAF()%\"cGF`pF()%\"dGF<F(%\"mGF(F-**F>F()%\"cG\"\"(F()%\"
+dGF/F(%\"nGF(F(*,\"#KF()%\"cGFfoF()%\"dGF<F(%\"gGF(%\"fGF(F-**F+F()%\"
+cGF>F(%\"dGF(%\"pGF(F-**F`qF()%\"cGFfoF()%\"dGF+F(%\"lGF(F(*,F[pF()%\"
+cGF<F()%\"dGFfoF(%\"gGF(%\"aGF(F(*,\"#CF()%\"cGF`pF()%\"dGF/F(%\"hGF(%
+\"fGF(F(**FAF()%\"cGF`pF()%\"dGF/F()%\"gGF/F(F(*,FjrF()%\"cGF[qF(%\"dG
+F(%\"gGF(%\"hGF(F-*,\"#'*F()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-**FAF()
+%\"cGF+F()%\"dGF+F()%\"fGF/F(F(*(\"\"*F()%\"cGF>F()%\"hGF/F(F(*(\"$c#F
+()%\"dGF>F()%\"aGF/F(F(*,F[pF()%\"cGF/F()%\"dGF`pF(%\"aGF(%\"fGF(F-F(%
+\"cG!\"%%\"dG!\"&%\"xGF+%\"yGF(F(*(%\"lGF()%\"xGF<F()%\"yGF/F(F(*(%\"m
+GF()%\"xGF/F()%\"yGF<F(F(*(%\"nGF(%\"xGF()%\"yGF+F(F(*&%\"pGF()%\"yGFf
+oF(F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 25 "reevaluate polynomial [4
+]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(A3,x=0,y,0);" 
+}}{PARA 206 "" 1 "" {XPPMATH 20 "6#<%\"\"!,(**\"\"#!\"\"%\"xG\"\"\"%\"
+cGF*%\"dGF(F(*,\"\")F(%\"xGF',***\"\"%F*%\"gGF*)%\"cG\"\"$F*%\"dGF*F**
+(F6F*%\"hGF*)%\"cGF2F*F(**F2F*%\"fGF*)%\"cGF'F*)%\"dGF'F*F(*(\"#;F*)%
+\"dGF2F*%\"aGF*F*F*%\"cG!\"#%\"dG!\"$F**.\"$G\"F(FL#F*F'**%\"xGF*,fo**
+\"#KF*)%\"cG\"\"*F*)%\"gGF6F*)%\"dGF6F*F(*,\"#kF*%\"fGF*)%\"cGF.F*)%\"
+dGF2F*)%\"gGF'F*F**,FRF*)%\"fGF'F*)%\"cG\"\"(F*)%\"dG\"\"&F*%\"gGF*F(*
+,\"#[F*)%\"fGF'F*)%\"cGF.F*)%\"dGF2F*%\"hGF*F**,\"$c#F*)%\"fGF'F*)%\"c
+GF2F*)%\"dGF.F*%\"aGF*F**,\"%[?F*%\"fGF*)%\"dG\"#5F*)%\"aGF'F*)%\"cGF'
+F*F(*,FenF*%\"lGF*)%\"cGF.F*)%\"dGFeoF*%\"gGF*F(*,FhoF*%\"lGF*)%\"cGFU
+F*)%\"dGF2F*%\"hGF*F**,FenF*%\"lGF*)%\"cGFboF*)%\"dG\"\"'F*%\"fGF*F**,
+FapF*%\"lGF*)%\"cGFeoF*)%\"dGF.F*%\"aGF*F(*,\"$W\"F*)%\"hGF'F*)%\"cGF.
+F*)%\"dGF2F*%\"aGF*F(*,\"$o(F*%\"hGF*)%\"cGF2F*)%\"dGF.F*)%\"aGF'F*F(*
+,FhoF*%\"nGF*)%\"cGF^qF*%\"gGF*)%\"dGF6F*F(*,FhoF*%\"nGF*)%\"cGFUF*)%
+\"dGF2F*%\"fGF*F**,\"$#>F*%\"nGF*)%\"cGFboF*)%\"dGFgrF*%\"aGF*F(*,FapF
+*)%\"cGFgrF*)%\"dGFboF*%\"jGF*%\"gGF*F**,FauF*)%\"cGFboF*)%\"dGFgrF*%
+\"jGF*%\"hGF*F(*,FapF*)%\"cGFeoF*)%\"dGF.F*%\"jGF*%\"fGF*F(*,\"%C5F*)%
+\"cGF6F*)%\"dGF^qF*%\"jGF*%\"aGF*F**,FenF*)%\"cGFUF*)%\"dGF2F*%\"mGF*%
+\"gGF*F**,FenF*)%\"cGF.F*)%\"dGFeoF*%\"mGF*%\"fGF*F(*,FhoF*)%\"cGF^qF*
+%\"mGF*%\"hGF*)%\"dGF6F*F(*,FapF*)%\"cGFgrF*)%\"dGFboF*%\"mGF*%\"aGF*F
+**,FRF*)%\"cGF^qF*%\"pGF*%\"fGF*)%\"dGF6F*F(*,FLF*)%\"cGF.F*)%\"dGFeoF
+*%\"pGF*%\"aGF*F**,\"%O:F*)%\"cGF6F*)%\"dGFUF*%\"gGF*)%\"aGF'F*F**.Fas
+F*%\"fGF*)%\"cGFUF*%\"gGF*%\"hGF*)%\"dGF6F*F(*.FapF*%\"fGF*)%\"cGFeoF*
+)%\"dGFboF*%\"gGF*%\"aGF*F(*.FauF*%\"hGF*)%\"cGFboF*)%\"dGFeoF*%\"gGF*
+%\"aGF*F**(\"#FF*)%\"hGF6F*)%\"cG\"#7F*F**,\"#sF*%\"fGF*)%\"cGF^qF*)%
+\"hGF'F*)%\"dGF'F*F**,\"#'*F*%\"hGF*)%\"cGF^qF*)%\"gGF'F*)%\"dGF'F*F**
+,\"#!*F*)%\"hGF'F*)%\"cG\"#6F*%\"gGF*%\"dGF*F(*,\"#OF*%\"nGF*)%\"cGF_^
+lF*%\"hGF*)%\"dGF'F*F**(\"%'4%F*)%\"dGFf\\lF*)%\"aGF6F*F**,FRF*)%\"cGF
+_^lF*%\"pGF*%\"gGF*)%\"dGF'F*F**,\"#CF*)%\"cGFf\\lF*%\"pGF*%\"hGF*%\"d
+GF*F(F(%\"cGFbo%\"dGF.#FeoF',fo**FRF*)%\"cGFUF*)%\"gGF6F*)%\"dGF6F*F(*
+,FenF*%\"fGF*)%\"cGF.F*)%\"dGF2F*)%\"gGF'F*F**,FRF*)%\"fGF'F*)%\"cGFbo
+F*)%\"dGFeoF*%\"gGF*F(*,FhoF*)%\"fGF'F*)%\"cGF.F*)%\"dGF2F*%\"hGF*F**,
+FapF*)%\"fGF'F*)%\"cGF2F*)%\"dGF.F*%\"aGF*F**,FjpF*%\"fGF*)%\"dGF^qF*)
+%\"aGF'F*)%\"cGF'F*F(*,FenF*%\"lGF*)%\"cGF.F*)%\"dGFeoF*%\"gGF*F(*,Fho
+F*%\"lGF*)%\"cGFUF*)%\"dGF2F*%\"hGF*F**,FenF*%\"lGF*)%\"cGFboF*)%\"dGF
+grF*%\"fGF*F**,FapF*%\"lGF*)%\"cGFeoF*)%\"dGF.F*%\"aGF*F(*,FasF*)%\"hG
+F'F*)%\"cGF.F*)%\"dGF2F*%\"aGF*F(*,FjsF*%\"hGF*)%\"cGF2F*)%\"dGF.F*)%
+\"aGF'F*F(*,FhoF*%\"nGF*)%\"cGF^qF*%\"gGF*)%\"dGF6F*F(*,FhoF*%\"nGF*)%
+\"cGFUF*)%\"dGF2F*%\"fGF*F**,FauF*%\"nGF*)%\"cGFboF*)%\"dGFgrF*%\"aGF*
+F(*,FapF*)%\"cGFgrF*)%\"dGFboF*%\"jGF*%\"gGF*F**,FauF*)%\"cGFboF*)%\"d
+GFgrF*%\"jGF*%\"hGF*F(*,FapF*)%\"cGFeoF*)%\"dGF.F*%\"jGF*%\"fGF*F(*,F^
+wF*)%\"cGF6F*)%\"dGF^qF*%\"jGF*%\"aGF*F**,FenF*)%\"cGFUF*)%\"dGF2F*%\"
+mGF*%\"gGF*F**,FenF*)%\"cGF.F*)%\"dGFeoF*%\"mGF*%\"fGF*F(*,FhoF*)%\"cG
+F^qF*%\"mGF*%\"hGF*)%\"dGF6F*F(*,FapF*)%\"cGFgrF*)%\"dGFboF*%\"mGF*%\"
+aGF*F**,FRF*)%\"cGF^qF*%\"pGF*%\"fGF*)%\"dGF6F*F(*,FLF*)%\"cGF.F*)%\"d
+GFeoF*%\"pGF*%\"aGF*F**,F`zF*)%\"cGF6F*)%\"dGFUF*%\"gGF*)%\"aGF'F*F**.
+FasF*%\"fGF*)%\"cGFUF*%\"gGF*%\"hGF*)%\"dGF6F*F(*.FapF*%\"fGF*)%\"cGFe
+oF*)%\"dGFboF*%\"gGF*%\"aGF*F(*.FauF*%\"hGF*)%\"cGFboF*)%\"dGFeoF*%\"g
+GF*%\"aGF*F**(Fa\\lF*)%\"hGF6F*)%\"cGFf\\lF*F**,Fh\\lF*%\"fGF*)%\"cGF^
+qF*)%\"hGF'F*)%\"dGF'F*F**,Fa]lF*%\"hGF*)%\"cGF^qF*)%\"gGF'F*)%\"dGF'F
+*F**,Fj]lF*)%\"hGF'F*)%\"cGF_^lF*%\"gGF*%\"dGF*F(*,Fc^lF*%\"nGF*)%\"cG
+F_^lF*%\"hGF*)%\"dGF'F*F**(F[_lF*)%\"dGFf\\lF*)%\"aGF6F*F**,FRF*)%\"cG
+F_^lF*%\"pGF*%\"gGF*)%\"dGF'F*F**,Fh_lF*)%\"cGFf\\lF*%\"pGF*%\"hGF*%\"
+dGF*F(F6%\"cG!#@%\"dG!#CF*-%'RootOfG6#,(*&%\"pGF*)%#_ZGF'F*F**&%\"hGF*
+FhamF*F*%\"dGF*" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 16 "numerator =0 [
+2]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 614 "factor(-32*c^9*g^3*d
+^3+64*f*c^8*d^4*g^2-32*f^2*c^7*d^5*g+48*f^2*c^8*d^4*h+256*f^2*c^4*d^8*
+a-2048*f*d^10*a^2*c^2-64*l*c^8*d^5*g+48*l*c^9*d^4*h+64*l*c^7*d^6*f-256
+*l*c^5*d^8*a-144*h^2*c^8*d^4*a-768*h*c^4*d^8*a^2-48*n*c^10*g*d^3+48*n*
+c^9*d^4*f-192*n*c^7*d^6*a+256*c^6*d^7*j*g-192*c^7*d^6*j*h-256*c^5*d^8*
+j*f+1024*c^3*d^10*j*a+64*c^9*d^4*m*g-64*c^8*d^5*m*f-48*c^10*m*h*d^3+25
+6*c^6*d^7*m*a-32*c^10*p*f*d^3+128*c^8*d^5*p*a+1536*c^3*d^9*g*a^2-144*f
+*c^9*g*h*d^3-256*f*c^5*d^7*g*a+192*h*c^7*d^5*g*a+27*h^3*c^12+72*f*c^10
+*h^2*d^2+96*h*c^10*g^2*d^2-90*h^2*c^11*g*d+36*n*c^11*h*d^2+4096*d^12*a
+^3+32*c^11*p*g*d^2-24*c^12*p*h*d);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6
+#*&,***\"\"%\"\"\"%\"gGF')%\"cG\"\"$F'%\"dGF'F'*(F+F'%\"hGF')%\"cGF&F'
+!\"\"**F&F'%\"fGF')%\"cG\"\"#F')%\"dGF6F'F1*(\"#;F')%\"dGF&F'%\"aGF'F'
+F',<*(\"$c#F')%\"dG\"\")F')%\"aGF6F'F'*,\"#kF')%\"cGF6F')%\"dG\"\"'F'%
+\"aGF'%\"fGF'F1*,\"#KF')%\"cGF+F')%\"dG\"\"&F'%\"gGF'%\"aGF'F'**FGF')%
+\"cGF+F')%\"dGFLF'%\"jGF'F'**F:F')%\"cGFUF')%\"dGF&F'%\"lGF'F1**F:F')%
+\"cGFLF')%\"dGF+F'%\"mGF'F'*,FCF')%\"cGFUF')%\"dGF+F'%\"gGF'%\"fGF'F'*
+*\"#7F')%\"cG\"\"(F')%\"dGF6F'%\"nGF'F1*,F\\pF')%\"cGFLF')%\"dGF6F'%\"
+hGF'%\"fGF'F1**FCF')%\"cGFLF')%\"dGF6F')%\"gGF6F'F1*,\"#=F')%\"cGF_pF'
+%\"dGF'%\"gGF'%\"hGF'F'**FCF')%\"cGFCF'%\"dGF'%\"pGF'F'*(\"\"*F')%\"cG
+FCF')%\"hGF6F'F1F'" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 49 "B case: sho
+rt factor=0; A case: long factor=0 [7]" }}}{EXCHG {PARA 0 "> " 0 "" 
+{MPLTEXT 1 0 48 "solve(4*g*c^3*d-3*h*c^4-4*f*c^2*d^2+16*d^4*a,f);" }}
+{PARA 11 "" 1 "" {XPPMATH 20 "6#,$**\"\"%!\"\",(**F%\"\"\"%\"gGF))%\"c
+G\"\"$F)%\"dGF)F)*(F-F)%\"hGF))%\"cGF%F)F&*(\"#;F))%\"dGF%F)%\"aGF)F)F
+)%\"cG!\"#%\"dGF9F)" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 16 "B:=e
+val(A3,f=%);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#>%\"BG,>*&%\"aG\"\"\"
+)%\"xG\"\"%F(F(*,F+!\"\"%\"cG\"\"#%\"dGF-%\"xGF/%\"yGF(F(*(%\"cGF(%\"x
+GF()%\"yGF/F(F(*&%\"dGF()%\"yG\"\"$F(F(*.\"\")F-,(*(\"#KF()%\"dGF+F(%
+\"aGF(F(**F/F(%\"gGF()%\"cGF<F(%\"dGF(F(*(F/F(%\"hGF()%\"cGF+F(F-F(%\"
+cGF-%\"dG!\"$%\"xGF<%\"yGF(F(*.F+F-,(**F+F(%\"gGF()%\"cGF<F(%\"dGF(F(*
+(F<F(%\"hGF()%\"cGF+F(F-*(\"#;F()%\"dGF+F(%\"aGF(F(F(%\"cG!\"#%\"dGF^o
+%\"xGF/%\"yGF/F(*(%\"gGF(%\"xGF()%\"yGF<F(F(*&%\"hGF()%\"yGF+F(F(*&%\"
+jGF()%\"xG\"\"&F(F(*.\"#kF-,@**\"$G\"F()%\"cGF<F()%\"dG\"\"'F(%\"jGF(F
+(**FinF()%\"cGFipF()%\"dGF<F(%\"mGF(F-**F>F()%\"cG\"\"(F()%\"dGF/F(%\"
+nGF(F(*,F>F()%\"cGF<F(%\"dGF(%\"gGF(,(**F+F(%\"gGF()%\"cGF<F(%\"dGF(F(
+*(F<F(%\"hGF()%\"cGF+F(F-*(FinF()%\"dGF+F(%\"aGF(F(F(F-**F+F()%\"cGF>F
+(%\"dGF(%\"pGF(F-**FAF()%\"cGF_pF()%\"dGF+F(%\"lGF(F(*,FdpF()%\"cGF<F(
+)%\"dGF_pF(%\"gGF(%\"aGF(F(**FipF()%\"cGF+F(%\"hGF(,(**F+F(%\"gGF()%\"
+cGF<F(%\"dGF(F(*(F<F(%\"hGF()%\"cGF+F(F-*(FinF()%\"dGF+F(%\"aGF(F(F(F(
+**FinF()%\"cGFipF()%\"dGF/F()%\"gGF/F(F(*,\"#CF()%\"cGFdqF(%\"dGF(%\"g
+GF(%\"hGF(F-*,\"#'*F()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-*$),(**F+F(%
+\"gGF()%\"cGF<F(%\"dGF(F(*(F<F(%\"hGF()%\"cGF+F(F-*(FinF()%\"dGF+F(%\"
+aGF(F(F/F(F(*(\"\"*F()%\"cGF>F()%\"hGF/F(F(*(\"$c#F()%\"dGF>F()%\"aGF/
+F(F(**FAF()%\"dGF+F(%\"aGF(,(**F+F(%\"gGF()%\"cGF<F(%\"dGF(F(*(F<F(%\"
+hGF()%\"cGF+F(F-*(FinF()%\"dGF+F(%\"aGF(F(F(F-F(%\"cG!\"%%\"dG!\"&%\"x
+GF+%\"yGF(F(*(%\"lGF()%\"xGF<F()%\"yGF/F(F(*(%\"mGF()%\"xGF/F()%\"yGF<
+F(F(*(%\"nGF(%\"xGF()%\"yGF+F(F(*&%\"pGF()%\"yGF_pF(F(" }}}{EXCHG 
+{PARA 0 "" 0 "" {TEXT -1 25 "reevaluate polynomial [3]" }}}{EXCHG 
+{PARA 0 "> " 0 "" {MPLTEXT 1 0 10 "factor(B);" }}{PARA 206 "" 1 "" 
+{XPPMATH 20 "6#,$*,\"#;!\"\",&*&%\"xG\"\"\"%\"cGF*F**(\"\"#F*%\"yGF*%
+\"dGF*F*F*,J*,F%F*%\"jGF*)%\"dG\"\"%F*%\"cGF*)%\"xGF5F*F***)%\"xG\"\"$
+F*%\"yGF*%\"pGF*)%\"cG\"\"&F*F&*.F-F*)%\"xGF<F*%\"yGF*%\"dGF*%\"nGF*)%
+\"cGF5F*F**.F5F*)%\"xGF<F*%\"yGF*)%\"dGF-F*%\"mGF*)%\"cGF<F*F&*.\"\")F
+*)%\"xGF<F*%\"yGF*)%\"dGF<F*%\"lGF*)%\"cGF-F*F**,F%F*)%\"xGF<F*)%\"dGF
+5F*%\"aGF*%\"cGF*F**.F5F*)%\"xGF-F*)%\"cGF5F*%\"yGF*%\"dGF*%\"hGF*F&*.
+F-F*)%\"xGF-F*)%\"cGF5F*)%\"yGF-F*%\"dGF*%\"pGF*F**.F5F*)%\"xGF-F*)%\"
+cGF<F*)%\"yGF-F*)%\"dGF-F*%\"nGF*F&*.F5F*)%\"xGF-F*)%\"cGF<F*%\"yGF*)%
+\"dGF-F*%\"gGF*F**.FTF*)%\"xGF-F*)%\"yGF-F*)%\"dGF<F*%\"mGF*)%\"cGF-F*
+F**,\"#KF*)%\"xGF-F*%\"yGF*)%\"dGFAF*%\"aGF*F**.F5F*%\"xGF*)%\"cGF<F*)
+%\"yGF-F*)%\"dGF-F*%\"hGF*F&*.F5F*%\"xGF*)%\"cGF<F*)%\"yGF<F*)%\"dGF-F
+*%\"pGF*F&*,F5F*)%\"dGF<F*%\"yGF*)%\"cGF<F*%\"xGF*F**.FTF*%\"xGF*)%\"c
+GF-F*)%\"yGF<F*)%\"dGF<F*%\"nGF*F**.FTF*%\"xGF*)%\"cGF-F*)%\"yGF-F*)%
+\"dGF<F*%\"gGF*F***FTF*)%\"yGF-F*)%\"dGF5F*)%\"cGF-F*F**,FTF*)%\"cGF-F
+*)%\"yGF<F*)%\"dGF<F*%\"hGF*F**,FTF*)%\"cGF-F*)%\"yGF5F*)%\"dGF<F*%\"p
+GF*F*F*%\"cG!\"#%\"dG!\"%F*" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 42 "po
+lynomial factors, so case B complete [5]" }}}{EXCHG {PARA 0 "> " 0 "" 
+{MPLTEXT 1 0 179 "solve(256*d^8*a^2-64*c^2*d^6*a*f+32*c^3*d^5*g*a+64*c
+^3*d^6*j-16*c^5*d^4*l+16*c^6*d^3*m+8*c^5*d^3*g*f-12*c^7*d^2*n-12*c^6*d
+^2*h*f-8*c^6*d^2*g^2+18*c^7*d*g*h+8*c^8*d*p-9*c^8*h^2,l);" }}{PARA 
+206 "" 1 "" {XPPMATH 20 "6#,$**\"#;!\"\",:*(\"$c#\"\"\")%\"dG\"\")F*)%
+\"aG\"\"#F*F**,\"#kF*)%\"cGF0F*)%\"dG\"\"'F*%\"aGF*%\"fGF*F&*,\"#KF*)%
+\"cG\"\"$F*)%\"dG\"\"&F*%\"gGF*%\"aGF*F***F2F*)%\"cGF>F*)%\"dGF7F*%\"j
+GF*F**,\"#7F*)%\"cGF7F*)%\"dGF0F*%\"hGF*%\"fGF*F&**F%F*)%\"cGF7F*)%\"d
+GF>F*%\"mGF*F**,F-F*)%\"cGFAF*)%\"dGF>F*%\"gGF*%\"fGF*F***FKF*)%\"cG\"
+\"(F*)%\"dGF0F*%\"nGF*F&*(\"\"*F*)%\"cGF-F*)%\"hGF0F*F&**F-F*)%\"cGF7F
+*)%\"dGF0F*)%\"gGF0F*F&*,\"#=F*)%\"cGF\\oF*%\"dGF*%\"gGF*%\"hGF*F***F-
+F*)%\"cGF-F*%\"dGF*%\"pGF*F*F*%\"cG!\"&%\"dG!\"%F*" }}}{EXCHG {PARA 0 
+"" 0 "" {TEXT -1 14 "back to case A" }}}{EXCHG {PARA 0 "> " 0 "" 
+{MPLTEXT 1 0 17 "A4:=eval(A3,l=%);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6
+#>%#A4G,>*&%\"aG\"\"\")%\"xG\"\"%F(F(*,F+!\"\"%\"cG\"\"#%\"dGF-%\"xGF/
+%\"yGF(F(*(%\"cGF(%\"xGF()%\"yGF/F(F(*&%\"dGF()%\"yG\"\"$F(F(*.\"\")F-
+,**(\"#;F()%\"dGF+F(%\"aGF(F(**F/F(%\"gGF()%\"cGF<F(%\"dGF(F-*&%\"hGF(
+)%\"cGF+F(F(**F+F(%\"fGF()%\"cGF/F()%\"dGF/F(F(F(%\"cGF-%\"dG!\"$%\"xG
+F<%\"yGF(F(*(%\"fGF()%\"xGF/F()%\"yGF/F(F(*(%\"gGF(%\"xGF()%\"yGF<F(F(
+*&%\"hGF()%\"yGF+F(F(*&%\"jGF()%\"xG\"\"&F(F(*.\"#kF-,:**\"$c#F()%\"cG
+F<F()%\"dG\"\"'F(%\"jGF(F(**FAF()%\"cGF`pF()%\"dGF<F(%\"mGF(F(**FAF()%
+\"cG\"\"(F()%\"dGF/F(%\"nGF(F-**\"#7F()%\"cGF>F(%\"dGF(%\"pGF(F(*(\"\"
+*F()%\"cGF>F()%\"hGF/F(F-*(\"$o(F()%\"dGF>F()%\"aGF/F(F(**FAF()%\"cGF+
+F()%\"dGF+F()%\"fGF/F(F(*,F`qF()%\"cGF[qF(%\"dGF(%\"gGF(%\"hGF(F(*,\"$
+#>F()%\"cGF<F()%\"dGFfoF(%\"gGF(%\"aGF(F(*,FAF()%\"cGFfoF()%\"dGF<F(%
+\"gGF(%\"fGF(F-*,\"#'*F()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-*,F[pF()%
+\"cGF/F()%\"dGF`pF(%\"aGF(%\"fGF(F-F(%\"cG!\"%%\"dG!\"&%\"xGF+%\"yGF(F
+(*.FAF-,:*(F[pF()%\"dGF>F()%\"aGF/F(F(*,FhoF()%\"cGF/F()%\"dGF`pF(%\"a
+GF(%\"fGF(F-*,\"#KF()%\"cGF<F()%\"dGFfoF(%\"gGF(%\"aGF(F(**FhoF()%\"cG
+F<F()%\"dGF`pF(%\"jGF(F(*,F`qF()%\"cGF`pF()%\"dGF/F(%\"hGF(%\"fGF(F-**
+FAF()%\"cGF`pF()%\"dGF<F(%\"mGF(F(*,F>F()%\"cGFfoF()%\"dGF<F(%\"gGF(%
+\"fGF(F(**F`qF()%\"cGF[qF()%\"dGF/F(%\"nGF(F-*(FfqF()%\"cGF>F()%\"hGF/
+F(F-**F>F()%\"cGF`pF()%\"dGF/F()%\"gGF/F(F-*,\"#=F()%\"cGF[qF(%\"dGF(%
+\"gGF(%\"hGF(F(**F>F()%\"cGF>F(%\"dGF(%\"pGF(F(F(%\"cGF_u%\"dGF]u%\"xG
+F<%\"yGF/F(*(%\"mGF()%\"xGF/F()%\"yGF<F(F(*(%\"nGF(%\"xGF()%\"yGF+F(F(
+*&%\"pGF()%\"yGFfoF(F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 25 "reevalu
+ate polynomial [3]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puise
+ux(A4,x=0,y,0);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#<%\"\"!,(**\"\"#!
+\"\"%\"xG\"\"\"%\"cGF*%\"dGF(F(*,\"\")F(%\"xGF',***\"\"%F*%\"gGF*)%\"c
+G\"\"$F*%\"dGF*F**(F6F*%\"hGF*)%\"cGF2F*F(**F2F*%\"fGF*)%\"cGF'F*)%\"d
+GF'F*F(*(\"#;F*)%\"dGF2F*%\"aGF*F*F*%\"cG!\"#%\"dG!\"$F**&)%\"xGF6F*-%
+'RootOfG6#,\\t*&,2*,\"%[?F*)%\"cG\"\"(F*)%\"dG\"#6F*%\"aGF*%\"fGF*F***
+\"$)GF*)%\"hGF'F*)%\"cG\"#8F*)%\"dG\"\"&F*F***\"%#>)F*)%\"cGFaoF*)%\"d
+GF^oF*)%\"aGF'F*F(**\"$c#F*)%\"cGFenF*)%\"dGFXF*)%\"gGF'F*F**,\"$%QF*%
+\"hGF*)%\"cGFenF*)%\"dGFXF*%\"fGF*F**,F[pF*)%\"cG\"#5F*)%\"dGF.F*%\"gG
+F*%\"fGF*F(*,\"%C5F*)%\"cGF.F*)%\"dGF]qF*%\"gGF*%\"aGF*F(*,\"$w&F*%\"h
+GF*)%\"cG\"#7F*)%\"dG\"\"'F*%\"gGF*F(F*%#_ZGF*F**,\"&_\"\\F*%\"gGF*)%
+\"dGF^oF*)%\"aGF6F*)%\"cGF6F*F(**\"$7&F*)%\"cGF]qF*)%\"dGF]qF*)FdrF'F*
+F**,\"&)G7F*)%\"dGF_rF*)%\"aGF'F*)%\"fGF'F*)%\"cGF2F*F(*,\"#kF*%\"hGF*
+)%\"cGF]qF*)%\"dGFbrF*)%\"fGF6F*F(*,\"&g4%F*%\"hGF*)%\"dGF_rF*)%\"aGF6
+F*)%\"cGF2F*F**,\"%;#*F*)%\"hGF'F*)%\"cGF.F*)%\"dGF.F*)%\"aGF'F*F(*,\"
+$#>F*%\"nGF*)%\"cGFenF*)%\"dGFbrF*)%\"fGF'F*F(*,\"%sIF*%\"nGF*)%\"cGFX
+F*)%\"dGF]qF*)%\"aGF'F*F(*,F\\vF*%\"pGF*)%\"cGF_rF*)%\"fGF'F*)%\"dGFao
+F*F**,FevF*%\"pGF*)%\"cGF.F*)%\"dG\"\"*F*)%\"aGF'F*F**,FcqF*)%\"gGF6F*
+)%\"cGF[xF*)%\"dGFXF*%\"aGF*F(*,FfsF*)%\"gGF'F*)%\"cGFbrF*)%\"dGF]qF*)
+%\"aGF'F*F(*,\"$G\"F*%\"mGF*)%\"cGF_rF*)%\"gGF'F*)%\"dGFaoF*F**,F`yF*%
+\"mGF*)%\"cGF]qF*)%\"dGFXF*)%\"fGF'F*F**,FUF*%\"mGF*)%\"cGFbrF*)%\"dGF
+enF*)%\"aGF'F*F**,FcqF*)%\"dGF.F*)%\"cGF[xF*%\"jGF*)%\"gGF'F*F(*,F[rF*
+)%\"dGFbrF*)%\"cGFenF*%\"jGF*)%\"hGF'F*F(*,FcqF*)%\"dGF]qF*)%\"cGFXF*%
+\"jGF*)%\"fGF'F*F(*,FcqF*)%\"dGF]qF*)%\"cGFbrF*%\"aGF*)%\"fGF6F*F**.\"
+%O:F*)%\"dGFXF*)%\"cGF]qF*%\"jGF*%\"gGF*%\"hGF*F**.\"&/:#F*%\"hGF*)%\"
+cGFXF*)%\"dGF[xF*%\"gGF*)%\"aGF'F*F**.FevF*%\"hGF*)%\"cGF]qF*)%\"dGFbr
+F*)%\"gGF'F*%\"aGF*F**.F\\vF*%\"hGF*)%\"cGFenF*%\"gGF*)%\"fGF'F*)%\"dG
+FaoF*F**.FevF*%\"hGF*)%\"cGF.F*)%\"dGF.F*)%\"fGF'F*%\"aGF*F**.Fb]lF*%
+\"hGF*)%\"cGFbrF*)%\"dGF]qF*%\"fGF*)%\"aGF'F*F(*.\"%!)GF*)%\"hGF'F*)%
+\"cGFenF*%\"gGF*%\"aGF*)%\"dGFaoF*F(*0\"%WhF*%\"hGF*)%\"cGF[xF*)%\"dGF
+XF*%\"gGF*%\"fGF*%\"aGF*F(*.F``lF*)%\"hGF'F*)%\"cGF]qF*)%\"dGFbrF*%\"f
+GF*%\"aGF*F**.FcpF*%\"nGF*)%\"cGF_rF*%\"gGF*%\"fGF*)%\"dGFaoF*F**.Fi\\
+lF*%\"nGF*)%\"cGF]qF*)%\"dGFXF*%\"gGF*%\"aGF*F(*.\"%_6F*%\"nGF*)%\"cGF
+enF*)%\"dGFbrF*%\"hGF*%\"aGF*F**.Fi\\lF*%\"nGF*)%\"cGF[xF*)%\"dGF.F*%
+\"fGF*%\"aGF*F**.Fi\\lF*%\"pGF*)%\"cGFenF*)%\"dGFbrF*%\"gGF*%\"aGF*F**
+.F]clF*%\"pGF*)%\"cGF_rF*%\"hGF*%\"aGF*)%\"dGFaoF*F(*.Fi\\lF*%\"pGF*)%
+\"cGF]qF*)%\"dGFXF*%\"fGF*%\"aGF*F(*.FevF*%\"gGF*)%\"cGFXF*)%\"dGF[xF*
+)%\"fGF'F*%\"aGF*F(*.\"&wX#F*%\"gGF*)%\"cGFaoF*)%\"dGFenF*%\"fGF*)%\"a
+GF'F*F**.FevF*)%\"gGF'F*)%\"cGF.F*)%\"dGF.F*%\"fGF*%\"aGF*F**.F[pF*%\"
+mGF*)%\"cGFenF*)%\"dGFbrF*%\"gGF*%\"fGF*F(*.FcqF*%\"mGF*)%\"cGF[xF*)%
+\"dGF.F*%\"gGF*%\"aGF*F**.F\\vF*%\"mGF*)%\"cGF_rF*%\"hGF*%\"fGF*)%\"dG
+FaoF*F**.\"$o(F*%\"mGF*)%\"cGF]qF*)%\"dGFXF*%\"hGF*%\"aGF*F(*.FcqF*%\"
+mGF*)%\"cGF.F*)%\"dGF[xF*%\"fGF*%\"aGF*F(*.FUF*)%\"dGF[xF*)%\"cGF.F*%
+\"jGF*%\"gGF*%\"fGF*F**.FcoF*)%\"dGFenF*)%\"cGFbrF*%\"jGF*%\"gGF*%\"aG
+F*F(*.Fi\\lF*)%\"dGF.F*)%\"cGF[xF*%\"jGF*%\"hGF*%\"fGF*F(*.Fj`lF*)%\"d
+GF]qF*)%\"cGFXF*%\"jGF*%\"hGF*%\"aGF*F**.FcoF*)%\"dGF_rF*)%\"cGFaoF*%
+\"jGF*%\"fGF*%\"aGF*F**(\"&Ob'F*)%\"dGFCF*)%\"aGF2F*F(*(\"#FF*)%\"hGF2
+F*)%\"cGFCF*F(*.FinF*%\"pGF*)%\"cG\"#:F*%\"gGF*%\"hGF*)%\"dGF'F*F(*,F`
+tF*%\"hGF*)%\"cGF^oF*)%\"gGF6F*)%\"dGF6F*F**,\"$W\"F*)%\"hGF'F*)%\"cG
+\"#9F*)%\"gGF'F*)%\"dGF'F*F(*,\"$3\"F*)%\"hGF6F*)%\"cGFb]mF*%\"gGF*%\"
+dGF*F**,F[_mF*)%\"hGF6F*)%\"cGFe^mF*%\"fGF*)%\"dGF'F*F(*,\"$k)F*)%\"hG
+F6F*)%\"cGF_rF*%\"aGF*)%\"dGF2F*F**,F`^mF*)%\"hGF'F*)%\"cGF_rF*)%\"fGF
+'F*)%\"dGF2F*F(*,F\\vF*%\"nGF*)%\"cGF^oF*)%\"gGF'F*)%\"dGF2F*F(*,F[_mF
+*%\"nGF*)%\"cGFb]mF*)%\"hGF'F*)%\"dGF'F*F(*,F\\vF*%\"pGF*)%\"cGFe^mF*)
+%\"gGF'F*)%\"dGF6F*F**,F[_mF*%\"pGF*)%\"cGFCF*)%\"hGF'F*%\"dGF*F**,\"#
+sF*%\"mGF*)%\"cGFe^mF*)%\"hGF'F*)%\"dGF6F*F**,\"&%Q;F*)%\"dGFe^mF*%\"j
+GF*)%\"aGF'F*)%\"cGF6F*F(*,FfrF*)%\"dGFe^mF*)%\"aGF6F*%\"fGF*)%\"cGF'F
+*F**.F\\vF*%\"hGF*)%\"cGF_rF*)%\"gGF'F*%\"fGF*)%\"dGF2F*F(*.FinF*)%\"h
+GF'F*)%\"cGF^oF*%\"gGF*%\"fGF*)%\"dGF6F*F**.FinF*%\"nGF*)%\"cGFe^mF*%
+\"gGF*%\"hGF*)%\"dGF6F*F**.FinF*%\"nGF*)%\"cGF^oF*%\"hGF*%\"fGF*)%\"dG
+F2F*F(*.FcpF*%\"pGF*)%\"cGF^oF*%\"gGF*%\"fGF*)%\"dGF2F*F(*.FinF*%\"pGF
+*)%\"cGFe^mF*%\"hGF*%\"fGF*)%\"dGF6F*F**.F\\vF*%\"mGF*)%\"cGF^oF*%\"gG
+F*%\"hGF*)%\"dGF2F*F(F*F*-FO6#,(*&%\"pGF*)FdrF'F*F**&%\"hGF*FdrF*F*%\"
+dGF*" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 13 "discrim=0 [4]" }}}{EXCHG 
+{PARA 0 "> " 0 "" {MPLTEXT 1 0 1556 "discrim((2048*c^7*d^11*a*f+288*h^
+2*c^13*d^5-8192*c^5*d^13*a^2+256*c^11*d^7*g^2+384*h*c^11*d^7*f-256*c^1
+0*d^8*g*f-1024*c^8*d^10*g*a-576*h*c^12*d^6*g)*_Z-49152*g*d^13*a^3*c^3+
+512*c^10*d^10*_Z^2-12288*d^12*a^2*f^2*c^4-64*h*c^10*d^6*f^3+40960*h*d^
+12*a^3*c^4-9216*h^2*c^8*d^8*a^2-192*n*c^11*d^6*f^2-3072*n*c^7*d^10*a^2
++192*p*c^12*f^2*d^5+3072*p*c^8*d^9*a^2-1024*g^3*c^9*d^7*a-12288*g^2*c^
+6*d^10*a^2+128*m*c^12*g^2*d^5+128*m*c^10*d^7*f^2+2048*m*c^6*d^11*a^2-1
+024*d^8*c^9*j*g^2-576*d^6*c^11*j*h^2-1024*d^10*c^7*j*f^2+1024*d^10*c^6
+*a*f^3+1536*d^7*c^10*j*g*h+21504*h*c^7*d^9*g*a^2+3072*h*c^10*d^6*g^2*a
++192*h*c^11*g*f^2*d^5+3072*h*c^8*d^8*f^2*a-21504*h*c^6*d^10*f*a^2-2880
+*h^2*c^11*g*a*d^5-6144*h*c^9*d^7*g*f*a+2880*h^2*c^10*d^6*f*a+384*n*c^1
+2*g*f*d^5-1536*n*c^10*d^7*g*a+1152*n*c^11*d^6*h*a+1536*n*c^9*d^8*f*a+1
+536*p*c^11*d^6*g*a-1152*p*c^12*h*a*d^5-1536*p*c^10*d^7*f*a-3072*g*c^7*
+d^9*f^2*a+24576*g*c^5*d^11*f*a^2+3072*g^2*c^8*d^8*f*a-256*m*c^11*d^6*g
+*f+1024*m*c^9*d^8*g*a+192*m*c^12*h*f*d^5-768*m*c^10*d^7*h*a-1024*m*c^8
+*d^9*f*a+2048*d^9*c^8*j*g*f-8192*d^11*c^6*j*g*a-1536*d^8*c^9*j*h*f+614
+4*d^10*c^7*j*h*a+8192*d^12*c^5*j*f*a-65536*d^16*a^4-27*h^4*c^16-288*p*
+c^15*g*h*d^2+64*h*c^13*g^3*d^3-144*h^2*c^14*g^2*d^2+108*h^3*c^15*g*d-1
+08*h^3*c^14*f*d^2+864*h^3*c^12*a*d^4-144*h^2*c^12*f^2*d^4-192*n*c^13*g
+^2*d^4-108*n*c^15*h^2*d^2+192*p*c^14*g^2*d^3+108*p*c^16*h^2*d+72*m*c^1
+4*h^2*d^3-16384*d^14*j*a^2*c^3+49152*d^14*a^3*f*c^2-192*h*c^12*g^2*f*d
+^4+288*h^2*c^13*g*f*d^3+288*n*c^14*g*h*d^3-288*n*c^13*h*f*d^4-384*p*c^
+13*g*f*d^4+288*p*c^14*h*f*d^3-192*m*c^13*g*h*d^4,_Z);" }}{PARA 206 "" 
+1 "" {XPPMATH 20 "6#,$**\"%C5\"\"\")%\"cG\"#5F&)%\"dGF)F&,^t*,\"')o9\"
+F&%\"gGF&)%\"dG\"#8F&)%\"aG\"\"$F&)%\"cGF5F&F&**\"#kF&)%\"dG\"\"%F&)%
+\"cG\"#7F&)%\"gGF<F&F&*,F9F&)%\"dG\"\"'F&)%\"cGF)F&)%\"gG\"\"#F&)%\"fG
+FJF&F&*,\"$G\"F&)%\"dG\"\"&F&)%\"cG\"#6F&)%\"gGF5F&%\"fGF&!\"\"*,\"&s'
+GF&)%\"dGF?F&)%\"aGFJF&)%\"fGFJF&)%\"cGF<F&F&*,FNF&%\"hGF&)%\"cGF)F&)%
+\"dGFEF&)%\"fGF5F&F&*,\"&?>)F&%\"hGF&)%\"dGF?F&)%\"aGF5F&)%\"cGF<F&FX*
+,\"&CQ\"F&)%\"hGFJF&)%\"cG\"\")F&)%\"dGFdpF&)%\"aGFJF&F&*,\"$%QF&%\"nG
+F&)%\"cGFTF&)%\"dGFEF&)%\"fGFJF&F&*,\"%WhF&%\"nGF&)%\"cG\"\"(F&)%\"dGF
+)F&)%\"aGFJF&F&*,FjpF&%\"pGF&)%\"cGF?F&)%\"fGFJF&)%\"dGFQF&FX*,FcqF&%
+\"pGF&)%\"cGFdpF&)%\"dG\"\"*F&)%\"aGFJF&FX*,\"%O:F&)%\"gGF5F&)%\"cGFjr
+F&)%\"dGFgqF&%\"aGF&F&*,\"&/:#F&)%\"gGFJF&)%\"cGFEF&)%\"dGF)F&)%\"aGFJ
+F&F&*,\"$c#F&%\"mGF&)%\"cGF?F&)%\"gGFJF&)%\"dGFQF&FX*,FatF&%\"mGF&)%\"
+cGF)F&)%\"dGFgqF&)%\"fGFJF&FX*,\"%'4%F&%\"mGF&)%\"cGFEF&)%\"dGFTF&)%\"
+aGFJF&FX*,\"%[?F&)%\"dGFdpF&)%\"cGFjrF&%\"jGF&)%\"gGFJF&F&*,\"%_6F&)%
+\"dGFEF&)%\"cGFTF&%\"jGF&)%\"hGFJF&F&*,F[vF&)%\"dGF)F&)%\"cGFgqF&%\"jG
+F&)%\"fGFJF&F&*,F[vF&)%\"dGF)F&)%\"cGFEF&%\"aGF&)%\"fGF5F&FX*.\"%sIF&)
+%\"dGFgqF&)%\"cGF)F&%\"jGF&%\"gGF&%\"hGF&FX*.\"&#zLF&%\"hGF&)%\"cGFgqF
+&)%\"dGFjrF&%\"gGF&)%\"aGFJF&FX*.\"%#*\\F&%\"hGF&)%\"cGF)F&)%\"dGFEF&)
+%\"gGFJF&%\"aGF&FX*.\"$w&F&%\"hGF&)%\"cGFTF&%\"gGF&)%\"fGFJF&)%\"dGFQF
+&FX*.\"%3YF&%\"hGF&)%\"cGFdpF&)%\"dGFdpF&)%\"fGFJF&%\"aGF&FX*.\"&ko$F&
+%\"hGF&)%\"cGFEF&)%\"dGF)F&%\"fGF&)%\"aGFJF&F&*.\"%%=&F&)%\"hGFJF&)%\"
+cGFTF&%\"gGF&%\"aGF&)%\"dGFQF&F&*0\"%;#*F&%\"hGF&)%\"cGFjrF&)%\"dGFgqF
+&%\"gGF&%\"fGF&%\"aGF&F&*.FdzF&)%\"hGFJF&)%\"cGF)F&)%\"dGFEF&%\"fGF&%
+\"aGF&FX*.\"$o(F&%\"nGF&)%\"cGF?F&%\"gGF&%\"fGF&)%\"dGFQF&FX*.F]xF&%\"
+nGF&)%\"cGF)F&)%\"dGFgqF&%\"gGF&%\"aGF&F&*.\"%/BF&%\"nGF&)%\"cGFTF&)%
+\"dGFEF&%\"hGF&%\"aGF&FX*.F]xF&%\"nGF&)%\"cGFjrF&)%\"dGFdpF&%\"fGF&%\"
+aGF&FX*.F]xF&%\"pGF&)%\"cGFTF&)%\"dGFEF&%\"gGF&%\"aGF&FX*.Ff^lF&%\"pGF
+&)%\"cGF?F&%\"hGF&%\"aGF&)%\"dGFQF&F&*.F]xF&%\"pGF&)%\"cGF)F&)%\"dGFgq
+F&%\"fGF&%\"aGF&F&*.\"%?^F&%\"gGF&)%\"cGFgqF&)%\"dGFjrF&)%\"fGFJF&%\"a
+GF&F&*.\"&_\"\\F&%\"gGF&)%\"cGFQF&)%\"dGFTF&%\"fGF&)%\"aGFJF&FX*.FdzF&
+)%\"gGFJF&)%\"cGFdpF&)%\"dGFdpF&%\"fGF&%\"aGF&FX*.\"$7&F&%\"mGF&)%\"cG
+FTF&)%\"dGFEF&%\"gGF&%\"fGF&F&*.F[vF&%\"mGF&)%\"cGFjrF&)%\"dGFdpF&%\"g
+GF&%\"aGF&FX*.FjpF&%\"mGF&)%\"cGF?F&%\"hGF&%\"fGF&)%\"dGFQF&FX*.F^sF&%
+\"mGF&)%\"cGF)F&)%\"dGFgqF&%\"hGF&%\"aGF&F&*.F[vF&%\"mGF&)%\"cGFdpF&)%
+\"dGFjrF&%\"fGF&%\"aGF&F&*.FbuF&)%\"dGFjrF&)%\"cGFdpF&%\"jGF&%\"gGF&%
+\"fGF&FX*.\"&%Q;F&)%\"dGFTF&)%\"cGFEF&%\"jGF&%\"gGF&%\"aGF&F&*.F]xF&)%
+\"dGFdpF&)%\"cGFjrF&%\"jGF&%\"hGF&%\"fGF&F&*.\"&)G7F&)%\"dGF)F&)%\"cGF
+gqF&%\"jGF&%\"hGF&%\"aGF&FX*.F]flF&)%\"dGF?F&)%\"cGFQF&%\"jGF&%\"fGF&%
+\"aGF&FX*(\"'3m>F&)%\"dG\"#;F&)%\"aGF<F&F&*(\"$N\"F&)%\"hGF<F&)%\"cGFb
+hlF&F&*.FjyF&%\"pGF&)%\"cG\"#:F&%\"gGF&%\"hGF&)%\"dGFJF&F&*,\"$;%F&%\"
+hGF&)%\"cGF2F&)%\"gGF5F&)%\"dGF5F&FX*,\"$c(F&)%\"hGFJF&)%\"cG\"#9F&)%
+\"gGFJF&)%\"dGFJF&F&*,\"$S&F&)%\"hGF5F&)%\"cGF_ilF&%\"gGF&%\"dGF&FX*,
+\"$K%F&)%\"hGF5F&)%\"cGFcjlF&%\"fGF&)%\"dGFJF&F&*,\"%G<F&)%\"hGF5F&)%
+\"cGF?F&%\"aGF&)%\"dGF<F&FX*,Fa[mF&)%\"hGFJF&)%\"cGF?F&)%\"fGFJF&)%\"d
+GF<F&F&*,FjpF&%\"nGF&)%\"cGF2F&)%\"gGFJF&)%\"dGF<F&F&*,\"$;#F&%\"nGF&)
+%\"cGF_ilF&)%\"hGFJF&)%\"dGFJF&F&*,FjpF&%\"pGF&)%\"cGFcjlF&)%\"gGFJF&)
+%\"dGF5F&FX*,Fd]mF&%\"pGF&)%\"cGFbhlF&)%\"hGFJF&%\"dGF&FX*,\"$W\"F&%\"
+mGF&)%\"cGFcjlF&)%\"hGFJF&)%\"dGF5F&FX*,\"&oF$F&)%\"dGFcjlF&%\"jGF&)%
+\"aGFJF&)%\"cGF5F&F&*,\"'s58F&)%\"dGFcjlF&)%\"aGF5F&%\"fGF&)%\"cGFJF&F
+X*.\"$k)F&%\"hGF&)%\"cGF?F&)%\"gGFJF&%\"fGF&)%\"dGF<F&F&*.FdvF&)%\"hGF
+JF&)%\"cGF2F&%\"gGF&%\"fGF&)%\"dGF5F&FX*.FjyF&%\"nGF&)%\"cGFcjlF&%\"gG
+F&%\"hGF&)%\"dGF5F&FX*.FjyF&%\"nGF&)%\"cGF2F&%\"hGF&%\"fGF&)%\"dGF<F&F
+&*.Fe]lF&%\"pGF&)%\"cGF2F&%\"gGF&%\"fGF&)%\"dGF<F&F&*.FjyF&%\"pGF&)%\"
+cGFcjlF&%\"hGF&%\"fGF&)%\"dGF5F&FX*.FjpF&%\"mGF&)%\"cGF2F&%\"gGF&%\"hG
+F&)%\"dGF<F&F&F&F&" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 10 "facto
+r(%);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#,$*,\"%C5\"\"\")%\"cG\"#5F&)
+%\"dGF)F&),***\"\"%F&%\"gGF&)%\"cG\"\"$F&%\"dGF&F&*(F3F&%\"hGF&)%\"cGF
+/F&!\"\"**F/F&%\"fGF&)%\"cG\"\"#F&)%\"dGF>F&F9*(\"#;F&)%\"dGF/F&%\"aGF
+&F&F>F&,:*(\"$o(F&)%\"dG\"\")F&)%\"aGF>F&F&*,\"$G\"F&)%\"cGF>F&)%\"dG
+\"\"'F&%\"aGF&%\"fGF&F9*,\"#kF&)%\"cGF3F&)%\"dG\"\"&F&%\"gGF&%\"aGF&F&
+*,\"#KF&)%\"cGF/F&)%\"dGF/F&%\"hGF&%\"aGF&F9**FOF&)%\"cGF3F&)%\"dGFTF&
+%\"jGF&F&**FBF&)%\"cGFTF&)%\"dGF3F&%\"mGF&F9**F/F&)%\"cGFTF&)%\"dGF>F&
+)%\"gGF>F&F&**\"#CF&)%\"cG\"\"(F&)%\"dGF>F&%\"nGF&F&*,FKF&)%\"cGFTF&)%
+\"dGF>F&%\"hGF&%\"fGF&F&**FfpF&)%\"cGFKF&%\"dGF&%\"pGF&F9*,\"#?F&)%\"c
+GFipF&%\"dGF&%\"gGF&%\"hGF&F9*(\"#:F&)%\"cGFKF&)%\"hGF>F&F&F&F&" }}}
+{EXCHG {PARA 0 "" 0 "" {TEXT -1 84 "The shorter factor is the same as \+
+in case B, so it need not be considered again [7]." }}}{EXCHG {PARA 0 
+"> " 0 "" {MPLTEXT 1 0 170 "solve(768*d^8*a^2-128*c^2*d^6*a*f+64*c^3*d
+^5*g*a-32*c^4*d^4*h*a+128*c^3*d^6*j-16*c^6*d^3*m+4*c^6*d^2*g^2+24*c^7*
+d^2*n+8*c^6*d^2*h*f-24*c^8*d*p-20*c^7*d*g*h+15*c^8*h^2,j);" }}{PARA 
+11 "" 1 "" {XPPMATH 20 "6#,$**\"$G\"!\"\",8*(\"$o(\"\"\")%\"dG\"\")F*)
+%\"aG\"\"#F*F**,F%F*)%\"cGF0F*)%\"dG\"\"'F*%\"aGF*%\"fGF*F&*,\"#kF*)%
+\"cG\"\"$F*)%\"dG\"\"&F*%\"gGF*%\"aGF*F**,\"#KF*)%\"cG\"\"%F*)%\"dGFGF
+*%\"hGF*%\"aGF*F&*,F-F*)%\"cGF6F*)%\"dGF0F*%\"hGF*%\"fGF*F***\"#;F*)%
+\"cGF6F*)%\"dGF=F*%\"mGF*F&**FGF*)%\"cGF6F*)%\"dGF0F*)%\"gGF0F*F***\"#
+CF*)%\"cG\"\"(F*)%\"dGF0F*%\"nGF*F***F\\oF*)%\"cGF-F*%\"dGF*%\"pGF*F&*
+,\"#?F*)%\"cGF_oF*%\"dGF*%\"gGF*%\"hGF*F&*(\"#:F*)%\"cGF-F*)%\"hGF0F*F
+*F*%\"cG!\"$%\"dG!\"'F&" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 17 "
+A5:=eval(A4,j=%);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#>%#A5G,>*&%\"aG
+\"\"\")%\"xG\"\"%F(F(*,F+!\"\"%\"cG\"\"#%\"dGF-%\"xGF/%\"yGF(F(*(%\"cG
+F(%\"xGF()%\"yGF/F(F(*&%\"dGF()%\"yG\"\"$F(F(*.\"\")F-,**(\"#;F()%\"dG
+F+F(%\"aGF(F(**F/F(%\"gGF()%\"cGF<F(%\"dGF(F-*&%\"hGF()%\"cGF+F(F(**F+
+F(%\"fGF()%\"cGF/F()%\"dGF/F(F(F(%\"cGF-%\"dG!\"$%\"xGF<%\"yGF(F(*(%\"
+fGF()%\"xGF/F()%\"yGF/F(F(*(%\"gGF(%\"xGF()%\"yGF<F(F(*&%\"hGF()%\"yGF
++F(F(*,\"$G\"F-,8*(\"$o(F()%\"dGF>F()%\"aGF/F(F(*,FcoF()%\"cGF/F()%\"d
+G\"\"'F(%\"aGF(%\"fGF(F-*,\"#kF()%\"cGF<F()%\"dG\"\"&F(%\"gGF(%\"aGF(F
+(*,\"#KF()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-*,F>F()%\"cGF`pF()%\"dGF/
+F(%\"hGF(%\"fGF(F(**FAF()%\"cGF`pF()%\"dGF<F(%\"mGF(F-**F+F()%\"cGF`pF
+()%\"dGF/F()%\"gGF/F(F(**\"#CF()%\"cG\"\"(F()%\"dGF/F(%\"nGF(F(**FirF(
+)%\"cGF>F(%\"dGF(%\"pGF(F-*,\"#?F()%\"cGF\\sF(%\"dGF(%\"gGF(%\"hGF(F-*
+(\"#:F()%\"cGF>F()%\"hGF/F(F(F(%\"cGFV%\"dG!\"'%\"xGFipF-*.FdpF-,:*(Ff
+oF()%\"dGF>F()%\"aGF/F(F-*,FdpF()%\"cGF<F()%\"dGFipF(%\"gGF(%\"aGF(F(*
+,F]qF()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-*,FAF()%\"cGF`pF()%\"dGF/F(%
+\"hGF(%\"fGF(F-**\"#[F()%\"cGF`pF()%\"dGF<F(%\"mGF(F(**F>F()%\"cGF`pF(
+)%\"dGF/F()%\"gGF/F(F-**FdpF()%\"cGF\\sF()%\"dGF/F(%\"nGF(F-**\"#gF()%
+\"cGF>F(%\"dGF(%\"pGF(F(*,\"#_F()%\"cGF\\sF(%\"dGF(%\"gGF(%\"hGF(F(*(
+\"#RF()%\"cGF>F()%\"hGF/F(F-**FAF()%\"cGF+F()%\"dGF+F()%\"fGF/F(F(*,FA
+F()%\"cGFipF()%\"dGF<F(%\"gGF(%\"fGF(F-F(%\"cG!\"%%\"dG!\"&%\"xGF+%\"y
+GF(F(*.FAF-,6*(FcoF()%\"dGF>F()%\"aGF/F(F-*,FAF()%\"cGF+F()%\"dGF+F(%
+\"hGF(%\"aGF(F(*,FAF()%\"cGF`pF()%\"dGF/F(%\"hGF(%\"fGF(F-**FirF()%\"c
+GF`pF()%\"dGF<F(%\"mGF(F(**\"#5F()%\"cGF`pF()%\"dGF/F()%\"gGF/F(F-**Fi
+rF()%\"cGF\\sF()%\"dGF/F(%\"nGF(F-**FfsF()%\"cGF>F(%\"dGF(%\"pGF(F(*,
+\"#GF()%\"cGF\\sF(%\"dGF(%\"gGF(%\"hGF(F(**\"#LF(F/F-%\"cGF>%\"hGF/F-*
+,F>F()%\"cGFipF()%\"dGF<F(%\"gGF(%\"fGF(F(F(%\"cGFjy%\"dGFhy%\"xGF<%\"
+yGF/F(*(%\"mGF()%\"xGF/F()%\"yGF<F(F(*(%\"nGF(%\"xGF()%\"yGF+F(F(*&%\"
+pGF()%\"yGFipF(F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 25 "reevaluate p
+olynomail [3]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(A5
+,x=0,y,0);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#<%\"\"!-%'RootOfG6#,(*&
+%\"pG\"\"\")%#_ZG\"\"#F+F+*&%\"hGF+F-F+F+%\"dGF+,***F.!\"\"%\"xGF+%\"c
+GF+%\"dGF4F4*,\"\")F4%\"xGF.,***\"\"%F+%\"gGF+)%\"cG\"\"$F+%\"dGF+F+*(
+FAF+%\"hGF+)%\"cGF=F+F4**F=F+%\"fGF+)%\"cGF.F+)%\"dGF.F+F4*(\"#;F+)%\"
+dGF=F+%\"aGF+F+F+%\"cG!\"#%\"dG!\"$F+*,\"#KF4%\"xGFA,2*,\"#7F+)%\"cG\"
+\"'F+)%\"dGF.F+%\"hGF+%\"fGF+F4**F9F+)%\"cGFhnF+)%\"dGF.F+)%\"gGF.F+F4
+*(\"\"*F+)%\"cGF9F+)%\"hGF.F+F4*(\"$c#F+)%\"dGF9F+)%\"aGF.F+F+*,\"#=F+
+)%\"cG\"\"(F+%\"dGF+%\"gGF+%\"hGF+F+*,FWF+)%\"cGFAF+)%\"dG\"\"&F+%\"gG
+F+%\"aGF+F+*,\"#kF+)%\"cGF.F+)%\"dGFhnF+%\"aGF+%\"fGF+F4*,F9F+)%\"cGF]
+qF+)%\"dGFAF+%\"gGF+%\"fGF+F+F+%\"dG!\"&%\"cGF`rF+*.\"%'4%F4Fcr#F+F.**
+%\"xGF+,\\y*,\"%!3\"F+%\"pGF+)%\"cG\"#?F+)%\"hGFAF+%\"dGF+F4*,\"&Ob'F+
+%\"mGF+)%\"dG\"#:F+)%\"aGFAF+)%\"cGFhnF+F+*,\"$K%F+%\"mGF+)%\"cGFapF+)
+%\"hGFAF+)%\"dGFAF+F4*(\"$n&F+)%\"cGF]sF+)%\"hGF]qF+F+*0\"%;#*F+)%\"cG
+FNF+%\"nGF+%\"fGF+%\"gGF+%\"hGF+)%\"dGF]qF+F4*,\"%[?F+)%\"cGFNF+%\"nGF
++)%\"gGFAF+)%\"dGF]qF+F4*0\"&?:\"F+%\"pGF+)%\"cG\"#<F+%\"gGF+%\"hGF+%
+\"fGF+)%\"dGF=F+F+*,\"%gDF+%\"pGF+)%\"cGFbvF+)%\"gGFAF+)%\"dGF=F+F+*,
+\"&%Q;F+)%\"dG\"#9F+)%\"fGFAF+)%\"aGF.F+)%\"cGFhnF+F4*(\"(w&[5F+)%\"dG
+F]sF+)%\"aGF]qF+F+*,\"$k)F+)%\"cG\"#>F+%\"nGF+)%\"hGFAF+)%\"dGF.F+F+**
+F[pF+)%\"cGFfsF+)%\"gGF]qF+)%\"dGF]qF+F4*.\"&gX$F+)%\"cGFfsF+)%\"hGFAF
++%\"aGF+%\"gGF+)%\"dGF]qF+F+*,\"'C)*eF+)%\"dGFNF+%\"hGF+)%\"aGF=F+)%\"
+cGF=F+F4*,\"'C-=F+)%\"dGFewF+)%\"aGFAF+)%\"gGF.F+)%\"cGFhnF+F+*,FcrF+)
+%\"dG\"#6F+)%\"cGFeoF+)%\"gGFAF+)%\"aGF.F+F+*,\"%sIF+)%\"dGF9F+)%\"cGF
+enF+)%\"gGF=F+%\"aGF+F4*,\"&s9%F+)%\"dGF9F+)%\"cGFenF+)%\"hGFAF+)%\"aG
+F.F+F+*,\"%C5F+%\"mGF+)%\"cGFfsF+)%\"gGFAF+)%\"dGFhnF+F+*,F^]lF+%\"mGF
++)%\"cGFenF+)%\"dGFeoF+)%\"fGFAF+F4*,\"'s58F+)%\"dGFewF+%\"nGF+)%\"aGF
+AF+)%\"cGFdpF+F4*,FeuF+%\"nGF+)%\"cG\"#8F+)%\"dGF9F+)%\"fGFAF+F+*,\"$7
+&F+%\"hGF+)%\"cGFenF+)%\"dGF9F+)%\"fGF=F+F+*,\"'SQ;F+%\"pGF+)%\"cGF9F+
+)%\"dGF[_lF+)%\"aGFAF+F+*,FivF+%\"pGF+)%\"cGFewF+)%\"dGFdpF+)%\"fGFAF+
+F4*,\"$o(F+)%\"dGFdpF+)%\"cGF[_lF+)%\"fGF.F+)%\"gGFAF+F4*,F[pF+)%\"dGF
+9F+)%\"cGFenF+)%\"fGFAF+)%\"gGF.F+F+*,\"&wX#F+)%\"dGFenF+)%\"cGF9F+)%
+\"aGFAF+)%\"hGF.F+F+*,F[alF+)%\"cGFewF+%\"fGF+)%\"gGF=F+)%\"dGFhnF+F+*
+,\"%'\\#F+)%\"cGFewF+)%\"fGFAF+)%\"hGF.F+)%\"dGFhnF+F+*.F[\\lF+)%\"dG
+\"#5F+)%\"cGF\\dlF+)%\"fGF.F+)%\"gGF.F+%\"aGF+F4*0\"&K%=F+%\"mGF+)%\"c
+GFenF+)%\"dGFeoF+%\"hGF+%\"fGF+%\"aGF+F+*0\"&!3YF+%\"pGF+)%\"cGFfsF+%
+\"hGF+%\"gGF+%\"aGF+)%\"dGFhnF+F4*0FedlF+%\"mGF+)%\"cGF[_lF+)%\"dGF9F+
+%\"gGF+%\"hGF+%\"aGF+F4*.F[\\lF+)%\"dGFdpF+)%\"cGF[_lF+)%\"fGFAF+%\"gG
+F+%\"hGF+F4*0F_elF+%\"pGF+)%\"cGFewF+)%\"dGFdpF+%\"hGF+%\"aGF+%\"fGF+F
++*0\"&S9'F+%\"pGF+)%\"cGF[_lF+)%\"dGF9F+%\"gGF+%\"aGF+%\"fGF+F4*.\"&g@
+*F+%\"pGF+)%\"cGFenF+)%\"dGFeoF+%\"hGF+)%\"aGF.F+F4*.\"'!)G7F+%\"pGF+)
+%\"cGF\\dlF+)%\"dGFc[lF+%\"fGF+)%\"aGF.F+F4*.\"&?2$F+%\"pGF+)%\"cGFenF
++)%\"dGFeoF+)%\"fGF.F+%\"aGF+F+*.\"%!o(F+%\"pGF+)%\"cGFfsF+)%\"fGF.F+%
+\"gGF+)%\"dGFhnF+F+*.FbilF+%\"pGF+)%\"cGFewF+)%\"dGFdpF+)%\"gGF.F+%\"a
+GF+F+*.\"%WhF+)%\"dGFeoF+)%\"cGFc[lF+%\"fGF+)%\"gGFAF+%\"aGF+F+*.\"&'H
+bF+)%\"dGF\\dlF+)%\"cGF\\dlF+%\"fGF+)%\"hGF.F+)%\"aGF.F+F+*0\"&?\"pF+)
+%\"dGFdpF+)%\"cGF[_lF+%\"fGF+)%\"hGF.F+%\"gGF+%\"aGF+F+*.\"&W`#F+)%\"d
+GF9F+)%\"cGFenF+)%\"fGF.F+)%\"hGF.F+%\"aGF+F4*.\"&)G7F+)%\"dGFenF+)%\"
+cGF9F+)%\"fGF.F+%\"hGF+)%\"aGF.F+F4*0FbilF+)%\"dGFeoF+)%\"cGFc[lF+)%\"
+fGF.F+%\"hGF+%\"gGF+%\"aGF+F+*.F_[mF+)%\"dGF\\dlF+)%\"cGF\\dlF+)%\"fGF
+AF+%\"hGF+%\"aGF+F4*0F^blF+)%\"dGFc[lF+)%\"cGFeoF+%\"fGF+)%\"aGF.F+%\"
+gGF+%\"hGF+F4*.F_elF+)%\"dGF\\dlF+)%\"cGF\\dlF+%\"hGF+)%\"gGF.F+)%\"aG
+F.F+F+*.\"&SI#F+)%\"dGFdpF+)%\"cGF[_lF+%\"hGF+)%\"gGFAF+%\"aGF+F+*0\"&
+;w%F+)%\"dGF9F+)%\"cGFenF+%\"hGF+)%\"gGF.F+%\"aGF+%\"fGF+F4*.F^hlF+)%
+\"dGFeoF+)%\"cGFc[lF+)%\"hGF.F+%\"gGF+)%\"aGF.F+F4*.\"&/b%F+)%\"cGFewF
++)%\"hGF.F+)%\"gGF.F+%\"aGF+)%\"dGFhnF+F4*.\"%?nF+)%\"cGFewF+)%\"fGF.F
++)%\"gGF.F+%\"hGF+)%\"dGFhnF+F+*.\"'3m>F+)%\"dGF[_lF+)%\"aGFAF+%\"gGF+
+%\"hGF+)%\"cGFdpF+F4*.F[\\lF+%\"mGF+)%\"cGFewF+)%\"dGFdpF+)%\"gGF.F+%
+\"fGF+F4*.F[\\lF+%\"mGF+)%\"cGF[_lF+)%\"dGF9F+%\"gGF+)%\"fGF.F+F+*.\"&
+_\"\\F+%\"mGF+)%\"cGFeoF+)%\"dGFenF+%\"gGF+)%\"aGF.F+F+*.\"%7pF+%\"mGF
++)%\"cGFewF+)%\"dGFdpF+)%\"hGF.F+%\"aGF+F+*.\"%/BF+%\"mGF+)%\"cGFewF+)
+%\"dGFdpF+%\"hGF+)%\"fGF.F+F4*.\"&ko$F+%\"mGF+)%\"cGF\\dlF+)%\"dGFc[lF
++%\"hGF+)%\"aGF.F+F4*.Fj]mF+%\"mGF+)%\"cGF\\dlF+)%\"dGFc[lF+)%\"fGF.F+
+%\"aGF+F+*.F]fmF+%\"mGF+)%\"cGF9F+)%\"dGF[_lF+%\"fGF+)%\"aGF.F+F4*.F]f
+mF+%\"gGF+)%\"dGF[_lF+)%\"fGF.F+)%\"aGF.F+)%\"cGFdpF+F+*.\"&[w#F+)%\"c
+GFewF+)%\"hGFAF+%\"aGF+%\"fGF+)%\"dGFhnF+F4*0F^blF+)%\"dGF\\dlF+)%\"cG
+Fc[lF+%\"mGF+%\"fGF+%\"gGF+%\"aGF+F4*.F_[mF+)%\"dGFdpF+)%\"cGFewF+%\"n
+GF+)%\"fGF.F+%\"gGF+F4*.F_[mF+)%\"cGFfsF+%\"nGF+%\"fGF+)%\"gGF.F+)%\"d
+GFhnF+F+*.\"%3YF+)%\"cGFfsF+%\"nGF+)%\"fGF.F+%\"hGF+)%\"dGFhnF+F+*.F^b
+lF+)%\"dGF\\dlF+)%\"cGFc[lF+%\"nGF+)%\"fGF.F+%\"aGF+F4*.\"&/$)*F+)%\"d
+GFenF+)%\"cGFeoF+%\"nGF+%\"fGF+)%\"aGF.F+F+*.\"&CQ\"F+)%\"cGFfsF+%\"nG
+F+)%\"hGF.F+%\"aGF+)%\"dGFhnF+F4*.\"&GP(F+)%\"dGF\\dlF+)%\"cGFc[lF+%\"
+nGF+%\"hGF+)%\"aGF.F+F+*.Fi]nF+)%\"dGFc[lF+)%\"cGF\\dlF+%\"nGF+%\"gGF+
+)%\"aGF.F+F4*0F]fmF+)%\"dGFeoF+)%\"cGFenF+%\"nGF+%\"fGF+%\"gGF+%\"aGF+
+F+*0F[hmF+)%\"dGFdpF+)%\"cGFewF+%\"nGF+%\"hGF+%\"gGF+%\"aGF+F+*.FhhlF+
+)%\"dGF\\dlF+)%\"cGFc[lF+%\"pGF+%\"gGF+)%\"aGF.F+F+*.F^blF+%\"nGF+)%\"
+cGF[_lF+)%\"dGF9F+)%\"gGF.F+%\"aGF+F4*0F[hmF+%\"nGF+)%\"cGF[_lF+)%\"dG
+F9F+%\"hGF+%\"fGF+%\"aGF+F4*0Ff\\nF+%\"mGF+)%\"cGFfsF+%\"gGF+%\"hGF+%
+\"fGF+)%\"dGFhnF+F+*.F[hmF+)%\"dGFenF+)%\"cGF9F+%\"fGF+)%\"gGF.F+)%\"a
+GF.F+F4*.Fj]mF+%\"mGF+)%\"cGFenF+)%\"dGFeoF+)%\"gGF.F+%\"aGF+F+*.\"%#z
+*F+)%\"cGFfsF+)%\"fGF.F+%\"gGF+)%\"hGF.F+)%\"dGF]qF+F4*.\"&GD\"F+)%\"c
+GFNF+%\"fGF+)%\"gGF.F+)%\"hGF.F+)%\"dGF=F+F+*.\"%G<F+%\"mGF+)%\"cGFbvF
++%\"gGF+)%\"hGF.F+)%\"dGF=F+F+*.\"%?VF+%\"pGF+)%\"cGFfxF+%\"gGF+)%\"hG
+F.F+)%\"dGF.F+F+*.\"%gdF+%\"pGF+)%\"cGFapF+)%\"gGF.F+%\"hGF+)%\"dGFAF+
+F4*.F\\jlF+%\"pGF+)%\"cGFNF+)%\"gGF.F+%\"fGF+)%\"dGF]qF+F4*.FifnF+%\"p
+GF+)%\"cGFapF+)%\"hGF.F+%\"fGF+)%\"dGFAF+F4*.FcgnF+%\"pGF+)%\"cGFNF+)%
+\"fGF.F+%\"hGF+)%\"dGF]qF+F4*.\"&!G<F+%\"pGF+)%\"cGFNF+%\"aGF+)%\"hGF.
+F+)%\"dGF]qF+F+*.\"%siF+)%\"cGFfsF+%\"fGF+)%\"gGFAF+%\"hGF+)%\"dGF]qF+
+F4*.\"%/&*F+)%\"cGFbvF+%\"fGF+)%\"hGFAF+%\"gGF+)%\"dGFAF+F4*.\"';KRF+)
+%\"dGFfsF+)%\"aGFAF+%\"gGF+%\"fGF+)%\"cGF]qF+F4*.F_fnF+%\"mGF+)%\"cGFN
+F+)%\"hGF.F+%\"fGF+)%\"dGF]qF+F4*.\"'W@EF+)%\"dGFewF+%\"hGF+)%\"aGFAF+
+%\"fGF+)%\"cGFhnF+F+*.\"%cMF+)%\"cGFbvF+%\"nGF+%\"fGF+)%\"hGF.F+)%\"dG
+F=F+F+*.Ff\\nF+)%\"cGFbvF+%\"nGF+%\"hGF+)%\"gGF.F+)%\"dGF=F+F+*.Fc]oF+
+)%\"cGFapF+%\"nGF+)%\"hGF.F+%\"gGF+)%\"dGFAF+F4*,\"'KkyF+)%\"dGFbvF+)%
+\"aGF=F+%\"gGF+)%\"cGFAF+F+*,F__oF+)%\"dGFapF+)%\"aGF=F+%\"fGF+)%\"cGF
+.F+F4*,\"%))QF+)%\"cGFNF+)%\"fGF.F+)%\"hGFAF+)%\"dGF=F+F+*,\"%%[#F+)%
+\"cGFapF+%\"fGF+)%\"hGF=F+)%\"dGF.F+F+*,FadmF+)%\"dGFNF+)%\"fGF.F+)%\"
+aGFAF+)%\"cGF=F+F+*,\"%7@F+)%\"cGFNF+%\"hGF+)%\"gGF=F+)%\"dGF=F+F+*,\"
+%CdF+)%\"cGFapF+)%\"hGFAF+)%\"gGF.F+)%\"dGF.F+F+*,\"%K_F+)%\"cGFbvF+)%
+\"hGF.F+)%\"gGFAF+)%\"dGFAF+F4*,\"%;HF+)%\"cGFfxF+)%\"hGF=F+%\"gGF+%\"
+dGF+F4*,\"%s!*F+)%\"cGFNF+)%\"hGF=F+%\"aGF+)%\"dGF=F+F4*.FagmF+%\"mGF+
+)%\"cGFNF+)%\"gGF.F+%\"hGF+)%\"dGF]qF+F4F4%\"cGF[_l%\"dGFen#FdpF.,\\y*
+,FirF+%\"pGF+)%\"cGF]sF+)%\"hGFAF+%\"dGF+F4*,FbsF+%\"mGF+)%\"dGFfsF+)%
+\"aGFAF+)%\"cGFhnF+F+*,F\\tF+%\"mGF+)%\"cGFapF+)%\"hGFAF+)%\"dGFAF+F4*
+(FetF+)%\"cGF]sF+)%\"hGF]qF+F+*0F[uF+)%\"cGFNF+%\"nGF+%\"fGF+%\"gGF+%
+\"hGF+)%\"dGF]qF+F4*,FeuF+)%\"cGFNF+%\"nGF+)%\"gGFAF+)%\"dGF]qF+F4*0F^
+vF+%\"pGF+)%\"cGFbvF+%\"gGF+%\"hGF+%\"fGF+)%\"dGF=F+F+*,FivF+%\"pGF+)%
+\"cGFbvF+)%\"gGFAF+)%\"dGF=F+F+*,FbwF+)%\"dGFewF+)%\"fGFAF+)%\"aGF.F+)
+%\"cGFhnF+F4*(F]xF+)%\"dGF]sF+)%\"aGF]qF+F+*,FcxF+)%\"cGFfxF+%\"nGF+)%
+\"hGFAF+)%\"dGF.F+F+**F[pF+)%\"cGFfsF+)%\"gGF]qF+)%\"dGF]qF+F4*.FdyF+)
+%\"cGFfsF+)%\"hGFAF+%\"aGF+%\"gGF+)%\"dGF]qF+F+*,F^zF+)%\"dGFNF+%\"hGF
++)%\"aGF=F+)%\"cGF=F+F4*,FgzF+)%\"dGFewF+)%\"aGFAF+)%\"gGF.F+)%\"cGFhn
+F+F+*,FcrF+)%\"dGFc[lF+)%\"cGFeoF+)%\"gGFAF+)%\"aGF.F+F+*,F[\\lF+)%\"d
+GF9F+)%\"cGFenF+)%\"gGF=F+%\"aGF+F4*,Fd\\lF+)%\"dGF9F+)%\"cGFenF+)%\"h
+GFAF+)%\"aGF.F+F+*,F^]lF+%\"mGF+)%\"cGFfsF+)%\"gGFAF+)%\"dGFhnF+F+*,F^
+]lF+%\"mGF+)%\"cGFenF+)%\"dGFeoF+)%\"fGFAF+F4*,F_^lF+)%\"dGFewF+%\"nGF
++)%\"aGFAF+)%\"cGFdpF+F4*,FeuF+%\"nGF+)%\"cGF[_lF+)%\"dGF9F+)%\"fGFAF+
+F+*,Fa_lF+%\"hGF+)%\"cGFenF+)%\"dGF9F+)%\"fGF=F+F+*,Fj_lF+%\"pGF+)%\"c
+GF9F+)%\"dGF[_lF+)%\"aGFAF+F+*,FivF+%\"pGF+)%\"cGFewF+)%\"dGFdpF+)%\"f
+GFAF+F4*,F[alF+)%\"dGFdpF+)%\"cGF[_lF+)%\"fGF.F+)%\"gGFAF+F4*,F[pF+)%
+\"dGF9F+)%\"cGFenF+)%\"fGFAF+)%\"gGF.F+F+*,F^blF+)%\"dGFenF+)%\"cGF9F+
+)%\"aGFAF+)%\"hGF.F+F+*,F[alF+)%\"cGFewF+%\"fGF+)%\"gGF=F+)%\"dGFhnF+F
++*,F`clF+)%\"cGFewF+)%\"fGFAF+)%\"hGF.F+)%\"dGFhnF+F+*.F[\\lF+)%\"dGF
+\\dlF+)%\"cGF\\dlF+)%\"fGF.F+)%\"gGF.F+%\"aGF+F4*0FedlF+%\"mGF+)%\"cGF
+enF+)%\"dGFeoF+%\"hGF+%\"fGF+%\"aGF+F+*0F_elF+%\"pGF+)%\"cGFfsF+%\"hGF
++%\"gGF+%\"aGF+)%\"dGFhnF+F4*0FedlF+%\"mGF+)%\"cGF[_lF+)%\"dGF9F+%\"gG
+F+%\"hGF+%\"aGF+F4*.F[\\lF+)%\"dGFdpF+)%\"cGF[_lF+)%\"fGFAF+%\"gGF+%\"
+hGF+F4*0F_elF+%\"pGF+)%\"cGFewF+)%\"dGFdpF+%\"hGF+%\"aGF+%\"fGF+F+*0Fd
+glF+%\"pGF+)%\"cGF[_lF+)%\"dGF9F+%\"gGF+%\"aGF+%\"fGF+F4*.F^hlF+%\"pGF
++)%\"cGFenF+)%\"dGFeoF+%\"hGF+)%\"aGF.F+F4*.FhhlF+%\"pGF+)%\"cGF\\dlF+
+)%\"dGFc[lF+%\"fGF+)%\"aGF.F+F4*.FbilF+%\"pGF+)%\"cGFenF+)%\"dGFeoF+)%
+\"fGF.F+%\"aGF+F+*.F\\jlF+%\"pGF+)%\"cGFfsF+)%\"fGF.F+%\"gGF+)%\"dGFhn
+F+F+*.FbilF+%\"pGF+)%\"cGFewF+)%\"dGFdpF+)%\"gGF.F+%\"aGF+F+*.F_[mF+)%
+\"dGFeoF+)%\"cGFc[lF+%\"fGF+)%\"gGFAF+%\"aGF+F+*.Fi[mF+)%\"dGF\\dlF+)%
+\"cGF\\dlF+%\"fGF+)%\"hGF.F+)%\"aGF.F+F+*0Fd\\mF+)%\"dGFdpF+)%\"cGF[_l
+F+%\"fGF+)%\"hGF.F+%\"gGF+%\"aGF+F+*.F_]mF+)%\"dGF9F+)%\"cGFenF+)%\"fG
+F.F+)%\"hGF.F+%\"aGF+F4*.Fj]mF+)%\"dGFenF+)%\"cGF9F+)%\"fGF.F+%\"hGF+)
+%\"aGF.F+F4*0FbilF+)%\"dGFeoF+)%\"cGFc[lF+)%\"fGF.F+%\"hGF+%\"gGF+%\"a
+GF+F+*.F_[mF+)%\"dGF\\dlF+)%\"cGF\\dlF+)%\"fGFAF+%\"hGF+%\"aGF+F4*0F^b
+lF+)%\"dGFc[lF+)%\"cGFeoF+%\"fGF+)%\"aGF.F+%\"gGF+%\"hGF+F4*.F_elF+)%
+\"dGF\\dlF+)%\"cGF\\dlF+%\"hGF+)%\"gGF.F+)%\"aGF.F+F+*.F\\amF+)%\"dGFd
+pF+)%\"cGF[_lF+%\"hGF+)%\"gGFAF+%\"aGF+F+*0FfamF+)%\"dGF9F+)%\"cGFenF+
+%\"hGF+)%\"gGF.F+%\"aGF+%\"fGF+F4*.F^hlF+)%\"dGFeoF+)%\"cGFc[lF+)%\"hG
+F.F+%\"gGF+)%\"aGF.F+F4*.F[cmF+)%\"cGFewF+)%\"hGF.F+)%\"gGF.F+%\"aGF+)
+%\"dGFhnF+F4*.FfcmF+)%\"cGFewF+)%\"fGF.F+)%\"gGF.F+%\"hGF+)%\"dGFhnF+F
++*.FadmF+)%\"dGF[_lF+)%\"aGFAF+%\"gGF+%\"hGF+)%\"cGFdpF+F4*.F[\\lF+%\"
+mGF+)%\"cGFewF+)%\"dGFdpF+)%\"gGF.F+%\"fGF+F4*.F[\\lF+%\"mGF+)%\"cGF[_
+lF+)%\"dGF9F+%\"gGF+)%\"fGF.F+F+*.F]fmF+%\"mGF+)%\"cGFeoF+)%\"dGFenF+%
+\"gGF+)%\"aGF.F+F+*.FgfmF+%\"mGF+)%\"cGFewF+)%\"dGFdpF+)%\"hGF.F+%\"aG
+F+F+*.FagmF+%\"mGF+)%\"cGFewF+)%\"dGFdpF+%\"hGF+)%\"fGF.F+F4*.F[hmF+%
+\"mGF+)%\"cGF\\dlF+)%\"dGFc[lF+%\"hGF+)%\"aGF.F+F4*.Fj]mF+%\"mGF+)%\"c
+GF\\dlF+)%\"dGFc[lF+)%\"fGF.F+%\"aGF+F+*.F]fmF+%\"mGF+)%\"cGF9F+)%\"dG
+F[_lF+%\"fGF+)%\"aGF.F+F4*.F]fmF+%\"gGF+)%\"dGF[_lF+)%\"fGF.F+)%\"aGF.
+F+)%\"cGFdpF+F+*.FajmF+)%\"cGFewF+)%\"hGFAF+%\"aGF+%\"fGF+)%\"dGFhnF+F
+4*0F^blF+)%\"dGF\\dlF+)%\"cGFc[lF+%\"mGF+%\"fGF+%\"gGF+%\"aGF+F4*.F_[m
+F+)%\"dGFdpF+)%\"cGFewF+%\"nGF+)%\"fGF.F+%\"gGF+F4*.F_[mF+)%\"cGFfsF+%
+\"nGF+%\"fGF+)%\"gGF.F+)%\"dGFhnF+F+*.Ff\\nF+)%\"cGFfsF+%\"nGF+)%\"fGF
+.F+%\"hGF+)%\"dGFhnF+F+*.F^blF+)%\"dGF\\dlF+)%\"cGFc[lF+%\"nGF+)%\"fGF
+.F+%\"aGF+F4*.Fi]nF+)%\"dGFenF+)%\"cGFeoF+%\"nGF+%\"fGF+)%\"aGF.F+F+*.
+Fc^nF+)%\"cGFfsF+%\"nGF+)%\"hGF.F+%\"aGF+)%\"dGFhnF+F4*.F]_nF+)%\"dGF
+\\dlF+)%\"cGFc[lF+%\"nGF+%\"hGF+)%\"aGF.F+F+*.Fi]nF+)%\"dGFc[lF+)%\"cG
+F\\dlF+%\"nGF+%\"gGF+)%\"aGF.F+F4*0F]fmF+)%\"dGFeoF+)%\"cGFenF+%\"nGF+
+%\"fGF+%\"gGF+%\"aGF+F+*0F[hmF+)%\"dGFdpF+)%\"cGFewF+%\"nGF+%\"hGF+%\"
+gGF+%\"aGF+F+*.FhhlF+)%\"dGF\\dlF+)%\"cGFc[lF+%\"pGF+%\"gGF+)%\"aGF.F+
+F+*.F^blF+%\"nGF+)%\"cGF[_lF+)%\"dGF9F+)%\"gGF.F+%\"aGF+F4*0F[hmF+%\"n
+GF+)%\"cGF[_lF+)%\"dGF9F+%\"hGF+%\"fGF+%\"aGF+F4*0Ff\\nF+%\"mGF+)%\"cG
+FfsF+%\"gGF+%\"hGF+%\"fGF+)%\"dGFhnF+F+*.F[hmF+)%\"dGFenF+)%\"cGF9F+%
+\"fGF+)%\"gGF.F+)%\"aGF.F+F4*.Fj]mF+%\"mGF+)%\"cGFenF+)%\"dGFeoF+)%\"g
+GF.F+%\"aGF+F+*.FidnF+)%\"cGFfsF+)%\"fGF.F+%\"gGF+)%\"hGF.F+)%\"dGF]qF
++F4*.FdenF+)%\"cGFNF+%\"fGF+)%\"gGF.F+)%\"hGF.F+)%\"dGF=F+F+*.F_fnF+%
+\"mGF+)%\"cGFbvF+%\"gGF+)%\"hGF.F+)%\"dGF=F+F+*.FifnF+%\"pGF+)%\"cGFfx
+F+%\"gGF+)%\"hGF.F+)%\"dGF.F+F+*.FcgnF+%\"pGF+)%\"cGFapF+)%\"gGF.F+%\"
+hGF+)%\"dGFAF+F4*.F\\jlF+%\"pGF+)%\"cGFNF+)%\"gGF.F+%\"fGF+)%\"dGF]qF+
+F4*.FifnF+%\"pGF+)%\"cGFapF+)%\"hGF.F+%\"fGF+)%\"dGFAF+F4*.FcgnF+%\"pG
+F+)%\"cGFNF+)%\"fGF.F+%\"hGF+)%\"dGF]qF+F4*.FhinF+%\"pGF+)%\"cGFNF+%\"
+aGF+)%\"hGF.F+)%\"dGF]qF+F+*.FbjnF+)%\"cGFfsF+%\"fGF+)%\"gGFAF+%\"hGF+
+)%\"dGF]qF+F4*.F\\[oF+)%\"cGFbvF+%\"fGF+)%\"hGFAF+%\"gGF+)%\"dGFAF+F4*
+.Ff[oF+)%\"dGFfsF+)%\"aGFAF+%\"gGF+%\"fGF+)%\"cGF]qF+F4*.F_fnF+%\"mGF+
+)%\"cGFNF+)%\"hGF.F+%\"fGF+)%\"dGF]qF+F4*.Fi\\oF+)%\"dGFewF+%\"hGF+)%
+\"aGFAF+%\"fGF+)%\"cGFhnF+F+*.Fc]oF+)%\"cGFbvF+%\"nGF+%\"fGF+)%\"hGF.F
++)%\"dGF=F+F+*.Ff\\nF+)%\"cGFbvF+%\"nGF+%\"hGF+)%\"gGF.F+)%\"dGF=F+F+*
+.Fc]oF+)%\"cGFapF+%\"nGF+)%\"hGF.F+%\"gGF+)%\"dGFAF+F4*,F__oF+)%\"dGFb
+vF+)%\"aGF=F+%\"gGF+)%\"cGFAF+F+*,F__oF+)%\"dGFapF+)%\"aGF=F+%\"fGF+)%
+\"cGF.F+F4*,F``oF+)%\"cGFNF+)%\"fGF.F+)%\"hGFAF+)%\"dGF=F+F+*,Fj`oF+)%
+\"cGFapF+%\"fGF+)%\"hGF=F+)%\"dGF.F+F+*,FadmF+)%\"dGFNF+)%\"fGF.F+)%\"
+aGFAF+)%\"cGF=F+F+*,F\\boF+)%\"cGFNF+%\"hGF+)%\"gGF=F+)%\"dGF=F+F+*,Fe
+boF+)%\"cGFapF+)%\"hGFAF+)%\"gGF.F+)%\"dGF.F+F+*,F_coF+)%\"cGFbvF+)%\"
+hGF.F+)%\"gGFAF+)%\"dGFAF+F4*,FicoF+)%\"cGFfxF+)%\"hGF=F+%\"gGF+%\"dGF
++F4*,FadoF+)%\"cGFNF+)%\"hGF=F+%\"aGF+)%\"dGF=F+F4*.FagmF+%\"mGF+)%\"c
+GFNF+)%\"gGF.F+%\"hGF+)%\"dGF]qF+F4F=%\"cG!#_%\"dG!#[F+" }}}{EXCHG 
+{PARA 0 "" 0 "" {TEXT -1 15 "numerator=0 [2]" }}}{EXCHG {PARA 0 "> " 
+0 "" {MPLTEXT 1 0 2513 "factor(-1080*p*c^20*h^3*d+65536*m*d^15*a^3*c^6
+-432*m*c^18*h^3*d^3+567*c^20*h^5-9216*c^16*n*f*g*h*d^5-2048*c^16*n*g^3
+*d^5+11520*p*c^17*g*h*f*d^4+2560*p*c^17*g^3*d^4-16384*d^14*f^3*a^2*c^6
++1048576*d^20*a^5+864*c^19*n*h^3*d^2-256*c^15*g^5*d^5+34560*c^15*h^3*a
+*g*d^5-589824*d^16*h*a^4*c^4+180224*d^14*a^3*g^2*c^6+4096*d^11*c^9*g^3
+*a^2-3072*d^8*c^12*g^4*a+41472*d^8*c^12*h^3*a^2+1024*m*c^15*g^3*d^6-10
+24*m*c^12*d^9*f^3-131072*d^14*n*a^3*c^7+2048*n*c^13*d^8*f^3+512*h*c^12
+*d^8*f^4+163840*p*c^8*d^13*a^3-2560*p*c^14*d^7*f^3-768*d^7*c^13*f^2*g^
+3+256*d^8*c^12*f^3*g^2+24576*d^12*c^8*a^3*h^2+768*c^14*f*g^4*d^6+2496*
+c^14*f^3*h^2*d^6-3072*d^10*c^10*f^2*g^2*a+18432*m*c^12*d^9*h*f*a-46080
+*p*c^15*h*g*a*d^6-18432*m*c^13*d^8*g*h*a-3072*d^7*c^13*f^3*g*h+46080*p
+*c^14*d^7*h*a*f-61440*p*c^13*d^8*g*a*f-92160*p*c^12*d^9*h*a^2-122880*p
+*c^10*d^11*f*a^2+30720*p*c^12*d^9*f^2*a+7680*p*c^15*f^2*g*d^6+30720*p*
+c^14*d^7*g^2*a+6144*d^9*c^11*f*g^3*a+55296*d^10*c^10*f*h^2*a^2+69120*d
+^7*c^13*f*h^2*g*a-25344*d^8*c^12*f^2*h^2*a-12288*d^12*c^8*f^2*h*a^2+30
+720*d^9*c^11*f^2*h*g*a-6144*d^10*c^10*f^3*h*a-24576*d^11*c^9*f*a^2*g*h
++46080*d^10*c^10*h*g^2*a^2+23040*d^7*c^13*h*g^3*a-47616*d^8*c^12*h*g^2
+*a*f-92160*d^9*c^11*h^2*g*a^2-45504*c^14*h^2*g^2*a*d^6+6720*c^14*f^2*g
+^2*h*d^6-196608*d^13*a^3*g*h*c^7-3072*m*c^14*d^7*g^2*f+3072*m*c^13*d^8
+*g*f^2+49152*m*c^9*d^12*g*a^2+6912*m*c^14*d^7*h^2*a-2304*m*c^14*d^7*h*
+f^2-36864*m*c^10*d^11*h*a^2+12288*m*c^10*d^11*f^2*a-49152*m*c^8*d^13*f
+*a^2+49152*g*d^13*f^2*a^2*c^7-27648*c^14*h^3*a*f*d^6-24576*d^10*c^11*m
+*f*g*a-6144*d^7*c^14*n*f^2*g+6144*c^15*n*f*g^2*d^6+4608*c^15*n*f^2*h*d
+^6-24576*d^10*c^11*n*f^2*a+98304*d^12*c^9*n*f*a^2-13824*c^15*n*h^2*a*d
+^6+73728*d^10*c^11*n*h*a^2-98304*d^11*c^10*n*g*a^2+49152*d^9*c^12*n*f*
+g*a+36864*d^7*c^14*n*h*g*a+122880*d^10*c^11*p*g*a^2-24576*n*c^13*d^8*g
+^2*a-36864*n*c^13*d^8*h*f*a+4608*m*c^15*g*h*f*d^6-36864*d^12*c^8*f*g^2
+*a^2+12288*m*c^12*d^9*g^2*a-9792*c^15*f^2*g*h^2*d^5+12528*c^16*f*g^2*h
+^2*d^4+1728*m*c^17*g*h^2*d^4+4320*p*c^19*g*h^2*d^2-5760*p*c^18*g^2*h*d
+^3-7680*p*c^16*g^2*f*d^5-4320*p*c^18*h^2*f*d^3-5760*p*c^16*f^2*h*d^5+1
+7280*p*c^16*a*h^2*d^5-6272*c^15*f*g^3*h*d^5-9504*c^17*f*h^3*g*d^3-3932
+16*d^15*a^3*g*f*c^5-1728*m*c^16*h^2*f*d^5+262144*d^14*h*a^3*f*c^6+3456
+*c^17*n*f*h^2*d^4+4608*c^17*n*h*g^2*d^4-3456*c^18*n*h^2*g*d^3+786432*d
+^17*a^4*g*c^3-786432*d^18*a^4*f*c^2+3888*c^16*f^2*h^3*d^4+2484*c^18*f*
+h^4*d^2+196608*d^16*f^2*a^3*c^4+2112*c^16*h*g^4*d^4+5724*c^18*h^3*g^2*
+d^2-5232*c^17*h^2*g^3*d^3-2916*c^19*h^4*g*d-9072*c^16*h^4*a*d^4-2304*m
+*c^16*g^2*h*d^5);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#*&),***\"\"%\"\"
+\"%\"gGF()%\"cG\"\"$F(%\"dGF(F(*(F,F(%\"hGF()%\"cGF'F(!\"\"**F'F(%\"fG
+F()%\"cG\"\"#F()%\"dGF7F(F2*(\"#;F()%\"dGF'F(%\"aGF(F(F,F(,2*(\"$c#F()
+%\"dG\"\")F()%\"aGF7F(F(**F;F()%\"cG\"\"'F()%\"dGF,F(%\"mGF(F(**\"#KF(
+)%\"cG\"\"(F()%\"dGF7F(%\"nGF(F2*,FDF()%\"cGFJF()%\"dGF7F(%\"hGF(%\"fG
+F(F2**F'F()%\"cGFJF()%\"dGF7F()%\"gGF7F(F2**\"#SF()%\"cGFDF(%\"dGF(%\"
+pGF(F(*,\"#CF()%\"cGFRF(%\"dGF(%\"gGF(%\"hGF(F(*(\"#@F()%\"cGFDF()%\"h
+GF7F(F2F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 96 "As previously, the s
+horter factor is the same as in case B and need not be considered agai
+n [7]." }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 110 "solve(256*d^8*a^
+2+16*c^6*d^3*m-32*c^7*d^2*n-8*c^6*d^2*h*f-4*c^6*d^2*g^2+40*c^8*d*p+24*
+c^7*d*g*h-21*c^8*h^2,m);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#,$**\"#;!
+\"\",0*(\"$c#\"\"\")%\"dG\"\")F*)%\"aG\"\"#F*F***\"#SF*)%\"cGF-F*%\"dG
+F*%\"pGF*F***\"#KF*)%\"cG\"\"(F*)%\"dGF0F*%\"nGF*F&*,F-F*)%\"cG\"\"'F*
+)%\"dGF0F*%\"hGF*%\"fGF*F&**\"\"%F*)%\"cGFBF*)%\"dGF0F*)%\"gGF0F*F&*,
+\"#CF*)%\"cGF;F*%\"dGF*%\"gGF*%\"hGF*F**(\"#@F*)%\"cGF-F*)%\"hGF0F*F&F
+*%\"dG!\"$%\"cG!\"'F&" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 17 "A6
+:=eval(A5,m=%);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#>%#A6G,>*&%\"aG\"
+\"\")%\"xG\"\"%F(F(*,F+!\"\"%\"cG\"\"#%\"dGF-%\"xGF/%\"yGF(F(*(%\"cGF(
+%\"xGF()%\"yGF/F(F(*&%\"dGF()%\"yG\"\"$F(F(*.\"\")F-,**(\"#;F()%\"dGF+
+F(%\"aGF(F(**F/F(%\"gGF()%\"cGF<F(%\"dGF(F-*&%\"hGF()%\"cGF+F(F(**F+F(
+%\"fGF()%\"cGF/F()%\"dGF/F(F(F(%\"cGF-%\"dG!\"$%\"xGF<%\"yGF(F(*(%\"fG
+F()%\"xGF/F()%\"yGF/F(F(*(%\"gGF(%\"xGF()%\"yGF<F(F(*&%\"hGF()%\"yGF+F
+(F(*,\"$G\"F-,2*(\"%C5F()%\"dGF>F()%\"aGF/F(F(*,FcoF()%\"cGF/F()%\"dG
+\"\"'F(%\"aGF(%\"fGF(F-*,\"#kF()%\"cGF<F()%\"dG\"\"&F(%\"gGF(%\"aGF(F(
+*,\"#KF()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-**FAF()%\"cGF>F(%\"dGF(%\"
+pGF(F(**F>F()%\"cG\"\"(F()%\"dGF/F(%\"nGF(F-*,F+F()%\"cGF\\rF(%\"dGF(%
+\"gGF(%\"hGF(F(*(F`pF()%\"cGF>F()%\"hGF/F(F-F(%\"cGFV%\"dG!\"'%\"xGFip
+F-*.FdpF-,8*(\"%O:F()%\"dGF>F()%\"aGF/F(F-*,FdpF()%\"cGF<F()%\"dGFipF(
+%\"gGF(%\"aGF(F(*,F]qF()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-*,F>F()%\"c
+GF`pF()%\"dGF/F(%\"hGF(%\"fGF(F(**\"#gF()%\"cGF>F(%\"dGF(%\"pGF(F-**F]
+qF()%\"cGF\\rF()%\"dGF/F(%\"nGF(F(**F+F()%\"cGF`pF()%\"dGF/F()%\"gGF/F
+(F(*,\"#?F()%\"cGF\\rF(%\"dGF(%\"gGF(%\"hGF(F-*(\"#CF()%\"cGF>F()%\"hG
+F/F(F(**FAF()%\"cGF+F()%\"dGF+F()%\"fGF/F(F(*,FAF()%\"cGFipF()%\"dGF<F
+(%\"gGF(%\"fGF(F-F(%\"cG!\"%%\"dG!\"&%\"xGF+%\"yGF(F(*.FAF-,4*(\"$7&F(
+)%\"dGF>F()%\"aGF/F(F-*,FAF()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F(*,F+F(
+)%\"cGF`pF()%\"dGF/F(%\"hGF(%\"fGF(F-**\"#SF()%\"cGF>F(%\"dGF(%\"pGF(F
+-**FgvF()%\"cGF\\rF()%\"dGF/F(%\"nGF(F(**F+F()%\"cGF`pF()%\"dGF/F()%\"
+gGF/F(F-*,F>F()%\"cGF\\rF(%\"dGF(%\"gGF(%\"hGF(F-*(\"#:F()%\"cGF>F()%
+\"hGF/F(F(*,F>F()%\"cGFipF()%\"dGF<F(%\"gGF(%\"fGF(F(F(%\"cGF]x%\"dGF[
+x%\"xGF<%\"yGF/F(*.FAF-,0*(\"$c#F()%\"dGF>F()%\"aGF/F(F(**FgyF()%\"cGF
+>F(%\"dGF(%\"pGF(F(**F]qF()%\"cGF\\rF()%\"dGF/F(%\"nGF(F-*,F>F()%\"cGF
+`pF()%\"dGF/F(%\"hGF(%\"fGF(F-**F+F()%\"cGF`pF()%\"dGF/F()%\"gGF/F(F-*
+,FgvF()%\"cGF\\rF(%\"dGF(%\"gGF(%\"hGF(F(*(\"#@F()%\"cGF>F()%\"hGF/F(F
+-F(%\"dGFV%\"cGF]s%\"xGF/%\"yGF<F-*(%\"nGF(%\"xGF()%\"yGF+F(F(*&%\"pGF
+()%\"yGFipF(F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 25 "reevaluate poly
+nomial [3]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(A6,x=
+0,y,0);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#<%\"\"!-%'RootOfG6#,(*&%\"
+pG\"\"\")%#_ZG\"\"#F+F+*&%\"hGF+F-F+F+%\"dGF+,***F.!\"\"%\"xGF+%\"cGF+
+%\"dGF4F4*,\"\")F4%\"xGF.,***\"\"%F+%\"gGF+)%\"cG\"\"$F+%\"dGF+F+*(FAF
++%\"hGF+)%\"cGF=F+F4**F=F+%\"fGF+)%\"cGF.F+)%\"dGF.F+F4*(\"#;F+)%\"dGF
+=F+%\"aGF+F+F+%\"cG!\"#%\"dG!\"$F+*,\"#KF4%\"xGFA,2*,\"#7F+)%\"cG\"\"'
+F+)%\"dGF.F+%\"hGF+%\"fGF+F4**F9F+)%\"cGFhnF+)%\"dGF.F+)%\"gGF.F+F4*(
+\"\"*F+)%\"cGF9F+)%\"hGF.F+F4*(\"$c#F+)%\"dGF9F+)%\"aGF.F+F+*,\"#=F+)%
+\"cG\"\"(F+%\"dGF+%\"gGF+%\"hGF+F+*,FWF+)%\"cGFAF+)%\"dG\"\"&F+%\"gGF+
+%\"aGF+F+*,\"#kF+)%\"cGF.F+)%\"dGFhnF+%\"aGF+%\"fGF+F4*,F9F+)%\"cGF]qF
++)%\"dGFAF+%\"gGF+%\"fGF+F+F+%\"dG!\"&%\"cGF`rF+*&)%\"xGF=F+-F&6#,^]l*
+.\"&oF$F+)%\"dG\"#9F+)%\"cG\"#5F+)%\"aGF.F+)%\"fGFAF+%\"hGF+F4*.\"'3m>
+F+)%\"dGF\\sF+)%\"cGF_sF+)%\"aGF.F+)%\"fGF.F+)%\"gGF.F+F4*.\"';KRF+)%
+\"dGF\\sF+)%\"cGF_sF+)%\"aGFAF+%\"fGF+)%\"hGF.F+F+*.\"'s58F+)%\"dG\"#:
+F+)%\"aGF.F+)%\"fGFAF+%\"gGF+)%\"cGFeoF+F+*.\"&Ob'F+)%\"dG\"#6F+)%\"cG
+\"#8F+%\"hGF+)%\"gGFAF+)%\"aGF.F+F4*.\"(?2J\"F+%\"pGF+)%\"cGF\\vF+)%\"
+dGF\\sF+)%\"aGFAF+%\"gGF+F+*,\"%[?F+%\"nGF+)%\"cGF`uF+)%\"dGF_sF+)%\"f
+GF=F+F4*.\"&ko$F+)%\"dGF_sF+)%\"cGF\\sF+)%\"hGF.F+)%\"gGF.F+)%\"aGF.F+
+F+*0\"%#>)F+)%\"dGFeoF+)%\"cGF`uF+%\"hGF+)%\"gGFAF+%\"aGF+%\"fGF+F+*.
+\"&'HbF+)%\"dGFeoF+)%\"cGF`uF+)%\"hGFAF+%\"gGF+)%\"aGF.F+F+*.\"%gDF+)%
+\"cGFNF+%\"hGF+)%\"gGF=F+%\"aGF+)%\"dGF9F+F+*,\"')GC&F+)%\"dGF`uF+)%\"
+gGFAF+)%\"aGFAF+)%\"cGFeoF+F4*.\"&[w#F+)%\"cGFNF+)%\"hGFAF+)%\"fGF.F+%
+\"aGF+)%\"dGF9F+F+*0\"&/*fF+)%\"cGFNF+)%\"hGF.F+)%\"gGF.F+%\"aGF+%\"fG
+F+)%\"dGF9F+F+*.FezF+)%\"dGF`uF+)%\"cGF_sF+%\"nGF+%\"gGF+)%\"aGFAF+F4*
+.FfsF+)%\"dGFenF+)%\"cGF_vF+%\"nGF+)%\"gGF.F+)%\"aGF.F+F4*0\"(3]$=F+)%
+\"dGF`uF+)%\"aGFAF+%\"fGF+%\"gGF+%\"hGF+)%\"cGFeoF+F4*,F`wF+)%\"dGFeoF
++)%\"cGF`uF+)%\"gGF]qF+%\"aGF+F+*0\"'SI)*F+%\"pGF+)%\"cGF_vF+)%\"dGFen
+F+)%\"aGF.F+%\"gGF+%\"fGF+F4*.\"&)G7F+)%\"cG\"#<F+%\"nGF+)%\"gGF.F+)%
+\"fGF.F+)%\"dGF9F+F4*.FexF+)%\"dGFeoF+)%\"cGFNF+%\"nGF+)%\"fGFAF+%\"gG
+F+F+*.FirF+)%\"cGFNF+)%\"dGFeoF+%\"nGF+)%\"gGFAF+%\"aGF+F4*0\"&K%=F+)%
+\"dGFeoF+)%\"cGF`uF+)%\"hGF.F+)%\"fGF.F+%\"gGF+%\"aGF+F4*.FexF+)%\"dGF
+enF+)%\"cGFenF+)%\"gGF.F+)%\"fGFAF+%\"aGF+F4*0\"'!)G7F+)%\"dGFenF+)%\"
+cGFenF+)%\"gGF.F+)%\"aGF.F+%\"hGF+%\"fGF+F+*0\"&/$)*F+)%\"dGF_sF+)%\"c
+GF`uF+%\"nGF+)%\"gGF.F+%\"fGF+%\"aGF+F+*0FgclF+)%\"dGF\\vF+)%\"cGF\\sF
++%\"nGF+%\"gGF+)%\"fGF.F+%\"aGF+F4*0\"'?V=F+%\"pGF+)%\"cGFNF+)%\"dGFeo
+F+)%\"fGF.F+%\"aGF+%\"hGF+F4*0\"'gdCF+%\"pGF+)%\"cGF`uF+)%\"dGF_sF+)%
+\"fGF.F+%\"gGF+%\"aGF+F+*2\"'S'o$F+%\"pGF+)%\"cGFj_lF+%\"hGF+%\"aGF+%
+\"gGF+%\"fGF+)%\"dGF9F+F+*.\"&%Q;F+)%\"dGF\\vF+)%\"cGF_vF+)%\"gGFAF+)%
+\"fGF.F+%\"aGF+F+*.\"%%e$F+)%\"cGFNF+)%\"gGF.F+)%\"fGFAF+%\"hGF+)%\"dG
+F9F+F4*.FiuF+)%\"dGF_vF+)%\"cGF\\vF+)%\"gGFAF+%\"fGF+)%\"aGF.F+F+*0Fge
+lF+%\"pGF+)%\"cGFNF+)%\"dGFeoF+)%\"gGF.F+%\"aGF+%\"fGF+F4*.\"'?:\\F+%
+\"pGF+)%\"cGF\\sF+)%\"dGF\\vF+)%\"gGF.F+)%\"aGF.F+F+*0\"'!GP(F+%\"pGF+
+)%\"cGF\\sF+)%\"dGF\\vF+)%\"aGF.F+%\"hGF+%\"fGF+F+*0F`yF+)%\"cGFj_lF+%
+\"nGF+)%\"hGF.F+%\"aGF+%\"fGF+)%\"dGF9F+F+*0\"&GP(F+)%\"cGFj_lF+%\"nGF
++%\"hGF+)%\"gGF.F+%\"aGF+)%\"dGF9F+F+*.Fg[mF+)%\"dGFenF+)%\"aGF.F+)%\"
+cGFenF+)%\"hGF.F+)%\"fGF.F+F+*0FbjlF+%\"pGF+)%\"cGF`uF+)%\"dGF_sF+)%\"
+aGF.F+%\"gGF+%\"hGF+F4*0\"'7\\HF+)%\"dGFenF+)%\"cGF_vF+%\"nGF+%\"hGF+%
+\"fGF+)%\"aGF.F+F4*0Fg[mF+)%\"dGF_sF+)%\"cGF`uF+%\"nGF+%\"hGF+)%\"fGF.
+F+%\"aGF+F+*.\"&S-\"F+)%\"dGF_sF+)%\"cGF\\sF+)%\"gGF=F+%\"fGF+%\"aGF+F
+4*0\"'cu9F+)%\"dGF\\vF+)%\"cGF_vF+)%\"hGF.F+)%\"aGF.F+%\"gGF+%\"fGF+F4
+*.\"%WhF+)%\"dGF_sF+)%\"cGF\\sF+)%\"hGF.F+)%\"fGFAF+%\"aGF+F4*.FezF+)%
+\"dGFNF+%\"nGF+)%\"aGFAF+%\"fGF+)%\"cGFeoF+F+*.\"&?>)F+%\"pGF+)%\"cGFj
+_lF+)%\"gGFAF+%\"aGF+)%\"dGF9F+F+*.FbtF+)%\"dGF\\sF+)%\"cGF\\vF+%\"nGF
++%\"hGF+)%\"aGFAF+F+*.Fb`mF+)%\"cGFj_lF+%\"nGF+)%\"fGFAF+%\"hGF+)%\"dG
+F9F+F4*.\"%C5F+)%\"dGFeoF+)%\"cGF`uF+%\"hGF+)%\"fGF=F+%\"gGF+F+*,F[pF+
+)%\"cGFNF+)%\"gGF=F+)%\"fGF.F+)%\"dGF9F+F+*,\"%'4%F+)%\"dGFenF+)%\"cGF
+enF+)%\"gGF=F+)%\"aGF.F+F+*,\"&gX$F+)%\"cGFNF+)%\"hGF=F+)%\"aGF.F+)%\"
+dGF9F+F4*,\"%?^F+%\"pGF+)%\"cGFNF+)%\"dGFeoF+)%\"fGF=F+F+*.FfsF+)%\"dG
+F_vF+)%\"cGF\\vF+)%\"hGF.F+)%\"aGFAF+%\"gGF+F4*0FirF+)%\"dGF\\vF+)%\"c
+GF_vF+%\"hGF+%\"gGF+)%\"fGFAF+%\"aGF+F+*.FexF+)%\"dGFenF+)%\"cGFenF+%
+\"hGF+)%\"fGF=F+%\"aGF+F4*.FirF+)%\"dGFenF+)%\"cGF_vF+%\"nGF+)%\"fGFAF
++%\"aGF+F+*0FiwF+)%\"dGF_sF+)%\"cGF\\sF+%\"hGF+)%\"gGF.F+)%\"fGF.F+%\"
+aGF+F4*.\"'![w#F+%\"pGF+)%\"cGFNF+)%\"dGFeoF+)%\"hGF.F+)%\"aGF.F+F+*0F
+g]mF+)%\"dGF\\vF+)%\"cGF\\sF+%\"nGF+%\"gGF+%\"hGF+)%\"aGF.F+F+*&,F*,\"
+&wX#F+)%\"dGF\\vF+)%\"cGFNF+)%\"hGF.F+%\"aGF+F4**\"%;#*F+)%\"cG\"#?F+)
+%\"hGFAF+)%\"dGFdpF+F+*,FedmF+)%\"dGF\\vF+)%\"cGFNF+)%\"fGF.F+%\"hGF+F
++*,F]glF+)%\"gGF.F+)%\"cGF\\sF+)%\"dGF_vF+%\"aGF+F4*,FiuF+)%\"dGF`uF+)
+%\"cGFenF+)%\"fGF.F+%\"aGF+F4*.FirF+)%\"dGFenF+)%\"cGF`uF+%\"hGF+%\"gG
+F+%\"aGF+F+**FedmF+)%\"dGF_sF+)%\"cGFj_lF+)%\"gGFAF+F4*,\"&g`\"F+)%\"d
+GFeoF+)%\"cGFapF+%\"fGF+)%\"hGF.F+F+*,FezF+)%\"dGFNF+)%\"cGF\\vF+%\"gG
+F+)%\"aGF.F+F4*,\"&c%>F+)%\"dGFeoF+)%\"cGFapF+%\"hGF+)%\"gGF.F+F+*,Fed
+mF+)%\"dGF\\vF+)%\"cGFNF+%\"fGF+)%\"gGF.F+F+*,FjjmF+)%\"cG\"#>F+)%\"hG
+F.F+%\"gGF+)%\"dGF9F+F4*.FiuF+)%\"dGF\\sF+)%\"cGF_vF+%\"fGF+%\"gGF+%\"
+aGF+F+*,\"'KkyF+)%\"dGFj_lF+)%\"cGF_sF+%\"fGF+)%\"aGF.F+F+*.FirF+)%\"d
+GF_vF+)%\"cGF\\sF+%\"hGF+%\"fGF+%\"aGF+F4*.\"&![?F+)%\"dGF_sF+)%\"cGFj
+_lF+%\"fGF+%\"gGF+%\"hGF+F4**\"(_r4#F+)%\"dGFg`nF+)%\"aGFAF+)%\"cGF9F+
+F4*,\"'W@EF+)%\"dGF`uF+)%\"cGFenF+%\"hGF+)%\"aGF.F+F+F+F-F+F+*.FfamF+%
+\"pGF+)%\"cGF\\sF+)%\"dGF\\vF+)%\"fGFAF+%\"aGF+F4*.FgbnF+%\"pGF+)%\"cG
+Fj_lF+)%\"fGFAF+%\"gGF+)%\"dGF9F+F4*.FfsF+)%\"dGF\\sF+)%\"cGF\\vF+%\"n
+GF+)%\"fGF.F+)%\"aGF.F+F4*0FbtF+)%\"dGF_vF+)%\"cGFenF+%\"nGF+%\"gGF+%
+\"fGF+)%\"aGF.F+F+*.\"'#f5\"F+)%\"dGF_sF+)%\"cGF`uF+%\"nGF+)%\"hGF.F+)
+%\"aGF.F+F4*.\"''*3sF+)%\"dGF\\sF+)%\"cGF_sF+)%\"gGF.F+)%\"aGFAF+%\"hG
+F+F+*2Ff_mF+)%\"dGFeoF+)%\"cGFNF+%\"nGF+%\"gGF+%\"hGF+%\"aGF+%\"fGF+F4
+*.FgilF+%\"pGF+)%\"cGFenF+)%\"dGF_vF+)%\"fGF.F+)%\"aGF.F+F+*.FfvF+%\"p
+GF+)%\"cGF_sF+)%\"dGF`uF+)%\"aGFAF+%\"fGF+F4*.F\\_lF+%\"pGF+)%\"cGFenF
++)%\"dGF_vF+%\"hGF+)%\"aGFAF+F4*.\"(/V>%F+)%\"dGFg`nF+)%\"aGF=F+%\"fGF
++%\"gGF+)%\"cGF]qF+F4*.FezF+)%\"dGFj_lF+)%\"aGFAF+)%\"fGF.F+%\"gGF+)%
+\"cGFdpF+F4**F]glF+)%\"dGF\\sF+)%\"cGFNF+)F-F.F+F+*0\"&WH)F+)%\"cGFj_l
+F+)%\"hGFAF+%\"gGF+%\"aGF+%\"fGF+)%\"dGFdpF+F4*.\"%7pF+)%\"cGFg`nF+)%
+\"hGFAF+)%\"fGF.F+%\"gGF+)%\"dGF]qF+F+*.\"&%Q[F+)%\"cGFapF+)%\"hGFAF+)
+%\"gGF.F+%\"aGF+)%\"dGFhnF+F+*.\"$'*)F+)%\"cGFapF+%\"hGF+)%\"gGF=F+%\"
+fGF+)%\"dGFhnF+F+*.\"%cMF+)%\"cG\"#@F+)%\"hGF=F+%\"gGF+%\"fGF+)%\"dGFA
+F+F4*.\"&?2$F+)%\"cGFj_lF+)%\"hGF.F+)%\"gGFAF+%\"aGF+)%\"dGFdpF+F4*(\"
+)[;L]F+)%\"dG\"#CF+)%\"aGFhnF+F+*.\"%#f#F+)%\"cGFf[nF+)%\"hGFAF+)%\"gG
+F.F+%\"fGF+)%\"dGF=F+F+*.\"$o(F+)%\"cGFg`nF+)%\"hGF.F+)%\"gGFAF+%\"fGF
++)%\"dGF]qF+F4*,\"%?;F+%\"pGF+)%\"cGFa`oF+)%\"hGF=F+%\"dGF+F+*,FiemF+%
+\"pGF+)%\"cGFf[nF+)%\"gGF=F+)%\"dGF]qF+F+*0\"&!3YF+%\"pGF+)%\"cGFg`nF+
+)%\"fGF.F+%\"gGF+%\"hGF+)%\"dGFhnF+F4*0F\\elF+%\"pGF+)%\"cGFapF+%\"hGF
++%\"aGF+)%\"gGF.F+)%\"dGFdpF+F4*0\"'S#Q\"F+%\"pGF+)%\"cGFg`nF+)%\"hGF.
+F+%\"gGF+%\"aGF+)%\"dGFhnF+F+*0F`yF+)%\"cGFapF+%\"nGF+%\"gGF+%\"aGF+)%
+\"hGF.F+)%\"dGFdpF+F4*,Fh\\oF+)%\"cGF[_oF+)%\"hGFAF+)%\"gGFAF+)%\"dGFA
+F+F4*.Fc^nF+%\"pGF+)%\"cGFapF+)%\"fGFAF+%\"hGF+)%\"dGFdpF+F+*,\"$['F+)
+%\"cG\"#BF+%\"nGF+)%\"hGF=F+)%\"dGF.F+F4*,\"%kNF+)%\"cGFjfoF+)%\"hGF]q
+F+%\"gGF+%\"dGF+F4*.\"&!G<F+%\"pGF+)%\"cG\"#AF+)%\"gGF.F+)%\"hGF.F+)%
+\"dGFAF+F+*0F[coF+%\"pGF+)%\"cGFf[nF+)%\"gGF.F+%\"hGF+%\"fGF+)%\"dGF]q
+F+F+*.FexF+)%\"cGFapF+%\"nGF+)%\"gGFAF+%\"fGF+)%\"dGFdpF+F+*,FcjnF+)%
+\"dGFf[nF+)%\"aGF]qF+%\"hGF+)%\"cGF=F+F4*(\"$H(F+)%\"cGFa`oF+)%\"hGFhn
+F+F+*,\"(w&[5F+)%\"dGFapF+)%\"gGF.F+)%\"aGF=F+)%\"cGFhnF+F4*,\");sx;F+
+)%\"dGF[_oF+%\"gGF+)%\"aGF]qF+)%\"cGFAF+F+*,\"(ciP\"F+)%\"dGFNF+)%\"hG
+F.F+)%\"aGF=F+)%\"cGF9F+F4*,\"$7&F+)%\"cGFj_lF+)%\"gGF]qF+%\"fGF+)%\"d
+GFdpF+F4*,\"%39F+)%\"cGFg`nF+%\"hGF+)%\"gGF]qF+)%\"dGF]qF+F4*,\")KWbLF
++)%\"dGF]hoF+)%\"aGF]qF+%\"fGF+)%\"cGF.F+F4*,\"(K+M(F+)%\"dGFf[nF+)%\"
+aGF=F+)%\"fGF.F+)%\"cGF=F+F+*,\"%%=&F+)%\"cGFf[nF+)%\"hGF]qF+%\"aGF+)%
+\"dGF=F+F+*.\"%sIF+)%\"cGFj_lF+)%\"gGFAF+)%\"fGF.F+%\"hGF+)%\"dGFdpF+F
++*,\"%%)RF+)%\"cGFf[nF+)%\"hGF.F+)%\"gGF=F+)%\"dGF=F+F+*.\"%!o(F+)%\"c
+GFj_lF+)%\"hGF.F+)%\"fGFAF+%\"gGF+)%\"dGFdpF+F+*,FezF+)%\"dGFapF+)%\"a
+GFAF+)%\"fGFAF+)%\"cGFhnF+F4*0F`doF+%\"pGF+)%\"cGFapF+)%\"hGF.F+%\"aGF
++%\"fGF+)%\"dGFdpF+F4*0F_emF+%\"pGF+)%\"cGF[_oF+)%\"hGF.F+%\"gGF+%\"fG
+F+)%\"dGF=F+F4*.Fb`mF+)%\"cGFf[nF+%\"nGF+)%\"gGFAF+%\"hGF+)%\"dGF]qF+F
++*,Fh^oF+)%\"cGFapF+)%\"hGFAF+)%\"fGFAF+)%\"dGFhnF+F4**F[pF+)%\"cGFapF
++)%\"gGFhnF+)%\"dGFhnF+F+*,FezF+)%\"dGFapF+%\"nGF+)%\"aGF=F+)%\"cGFdpF
++F4*.\"(syS$F+)%\"dGFj_lF+)%\"aGF=F+%\"gGF+%\"hGF+)%\"cGFdpF+F+*.Fc^nF
++%\"pGF+)%\"cGF[_oF+)%\"gGFAF+%\"hGF+)%\"dGF=F+F4*.FgbnF+%\"pGF+)%\"cG
+Fg`nF+)%\"gGFAF+%\"fGF+)%\"dGFhnF+F4*.\"&CQ\"F+)%\"cGFg`nF+%\"nGF+)%\"
+hGFAF+%\"aGF+)%\"dGFhnF+F+*.F_[lF+)%\"cGFg`nF+)%\"hGF=F+%\"gGF+%\"aGF+
+)%\"dGF]qF+F4*,FfvF+%\"pGF+)%\"dGFj_lF+)%\"aGF=F+)%\"cGF9F+F+*.Fh\\oF+
+)%\"cGFg`nF+%\"nGF+)%\"hGF.F+)%\"fGF.F+)%\"dGFhnF+F4*,\"%'H\"F+)%\"cGF
+f[nF+)%\"hGF=F+)%\"fGF.F+)%\"dGF=F+F4*.\"%S')F+%\"pGF+)%\"cGFjfoF+)%\"
+hGFAF+%\"gGF+)%\"dGF.F+F4*0FealF+)%\"cGFg`nF+%\"nGF+)%\"gGF.F+%\"hGF+%
+\"fGF+)%\"dGFhnF+F4*.FfjoF+)%\"dGFapF+)%\"aGF=F+%\"hGF+%\"fGF+)%\"cGFh
+nF+F4*.\"(#zT9F+)%\"dGFNF+)%\"aGFAF+%\"fGF+)%\"gGF.F+)%\"cGF9F+F+*.F_[
+lF+)%\"cGFapF+)%\"hGF=F+%\"aGF+%\"fGF+)%\"dGFhnF+F+*.FjipF+%\"pGF+)%\"
+cGF]hoF+)%\"hGFAF+%\"fGF+)%\"dGFAF+F+*.FfanF+)%\"dGFNF+)%\"aGFAF+)%\"f
+GF.F+%\"hGF+)%\"cGF9F+F+*.Fh^oF+)%\"cGF]hoF+%\"nGF+%\"gGF+)%\"hGFAF+)%
+\"dGFAF+F+*.Fh\\oF+)%\"cGF[_oF+%\"nGF+)%\"gGF.F+)%\"hGF.F+)%\"dGF=F+F4
+*.Fc_oF+%\"pGF+)%\"cGFapF+)%\"fGF.F+)%\"gGF.F+)%\"dGFdpF+F+*.FigoF+%\"
+pGF+)%\"cGFf[nF+)%\"fGF.F+)%\"hGF.F+)%\"dGF]qF+F+*.Fc[nF+)%\"cGFapF+)%
+\"hGF.F+)%\"fGF.F+)%\"gGF.F+)%\"dGFhnF+F4*,F`ipF+)%\"cGF]hoF+)%\"hGF]q
+F+%\"fGF+)%\"dGF.F+F+*,Fh\\oF+)%\"cGF]hoF+)%\"hGF=F+)%\"gGF.F+)%\"dGF.
+F+F+*0F[gpF+)%\"cGFf[nF+%\"nGF+%\"gGF+)%\"hGF.F+%\"fGF+)%\"dGF]qF+F+*,
+F`wF+)%\"cGFg`nF+%\"nGF+)%\"gGF=F+)%\"dGFhnF+F4*.Fh^oF+)%\"cGF[_oF+%\"
+nGF+)%\"hGFAF+%\"fGF+)%\"dGF=F+F4*0FealF+)%\"cGFapF+%\"nGF+%\"gGF+)%\"
+fGF.F+%\"hGF+)%\"dGFdpF+F+*.F_emF+%\"pGF+)%\"cGFf[nF+)%\"hGFAF+%\"aGF+
+)%\"dGF]qF+F4*,\"%O:F+)%\"cGFNF+)%\"hGF.F+)%\"fGF=F+)%\"dGF9F+F4F+F+" 
+}}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 13 "discrim=0 [4]" }}}{EXCHG {PARA 
+0 "> " 0 "" {MPLTEXT 1 0 3880 "discrim(-32768*d^14*c^10*a^2*f^3*h-1966
+08*d^14*c^10*a^2*f^2*g^2+393216*d^14*c^10*a^3*f*h^2+131072*d^15*a^2*f^
+3*g*c^9-65536*d^11*c^13*h*g^3*a^2+1310720*p*c^11*d^14*a^3*g-2048*n*c^1
+5*d^10*f^4+36864*d^10*c^14*h^2*g^2*a^2+8192*d^9*c^15*h*g^3*a*f+55296*d
+^9*c^15*h^3*g*a^2+2560*c^16*h*g^4*a*d^8-524288*d^15*g^3*a^3*c^9+27648*
+c^16*h^3*f^2*a*d^8+59904*c^16*h^2*g^2*a*f*d^8-524288*d^15*c^10*n*g*a^3
+-196608*d^12*c^13*n*g^2*a^2-1835008*d^15*a^3*f*g*h*c^9+2048*d^9*c^15*g
+^5*a-983040*p*c^13*d^12*a^2*g*f-12288*c^17*n*g^2*f^2*d^8+8192*d^9*c^16
+*n*f^3*g-32768*c^16*d^9*n*g^3*a-18432*d^9*c^15*h^2*f^2*g*a-8192*d^12*c
+^12*g^2*f^3*a+122880*d^12*c^12*g^2*a^2*h*f+98304*d^10*c^15*n*g^2*f*a-9
+8304*d^11*c^14*n*g*f^2*a-184320*p*c^16*d^9*f^2*a*h+245760*p*c^15*d^10*
+f^2*g*a+368640*p*c^17*h*a*g*f*d^8+16384*d^11*c^13*g^3*f^2*a-3584*c^16*
+g^2*f^3*h*d^8+65536*d^13*c^11*g^3*f*a^2-245760*p*c^16*d^9*g^2*a*f+4915
+20*p*c^14*d^11*g^2*a^2+737280*p*c^14*d^11*a^2*h*f+55296*c^17*n*h^2*a*f
+*d^8+73728*c^17*n*h*g^2*a*d^8+73728*d^12*a^2*c^12*h^2*f^2-737280*p*c^1
+5*d^10*a^2*g*h-294912*d^12*c^13*n*h*f*a^2+73728*d^10*c^15*n*h*f^2*a-10
+240*d^10*c^14*g^4*f*a-147456*d^11*c^13*h^2*a^2*g*f-6144*d^10*c^14*h^2*
+f^3*a+524288*d^16*n*a^3*f*c^9+81920*p*c^17*g^3*a*d^8+393216*d^14*c^11*
+n*h*a^3-6144*c^17*n*f^3*h*d^8+1024*d^9*c^15*h*f^4*g+256*c^16*g^4*f^2*d
+^8+4096*d^12*c^12*g^4*a^2-34560*c^16*h^4*a^2*d^8+5120*p*c^16*d^9*f^4-1
+96608*d^13*c^11*h^2*a^3*g+32768*d^11*c^13*h*g*f^3*a-8192*d^12*c^12*h*f
+^4*a+32768*d^12*c^13*n*f^3*a-36864*d^10*c^14*h*g^2*f^2*a+276480*p*c^16
+*d^9*h^2*a^2+294912*d^11*c^14*n*g*h*a^2+(-24576*d^11*c^16*h^2*a+9216*c
+^20*h^3*d^7+4096*d^11*c^16*f^2*h-16384*g^2*c^14*d^13*a-65536*d^15*c^12
+*f^2*a+32768*d^12*c^15*h*g*a-4096*d^10*c^17*g^3+15360*d^9*c^18*f*h^2-5
+24288*d^16*c^11*g*a^2+19456*d^9*c^18*h*g^2+4096*d^11*c^16*f*g^2-24576*
+c^19*h^2*g*d^8+65536*d^14*c^13*f*g*a+786432*d^17*c^10*f*a^2-32768*d^13
+*c^14*h*f*a-20480*d^10*c^17*f*g*h-2097152*d^19*a^3*c^8+262144*d^15*c^1
+2*h*a^2)*_Z-81920*p*c^14*d^11*f^3*a-20480*p*c^17*f^3*g*d^8-196608*d^14
+*c^11*n*f^2*a^2+393216*d^13*c^12*n*g*f*a^2-110592*d^10*c^15*n*h^2*a^2+
+720896*d^14*c^10*g^2*a^3*h-147456*d^9*c^16*n*g*h*a*f+491520*p*c^12*d^1
+3*f^2*a^2-1310720*p*c^10*d^15*a^3*f-983040*p*c^12*d^13*h*a^3-4194304*d
+^19*a^4*f*g*c^5-524288*d^17*a^3*f^2*g*c^7+16384*d^14*c^16*_Z^2-82944*c
+^17*h^3*g*a*f*d^7+6912*c^19*h^3*f^2*g*d^5+48384*c^18*h^3*g^2*a*d^6+896
+*c^18*h*g^4*f*d^6-3456*c^21*h^4*g*f*d^3-30720*c^17*h^2*g^3*a*d^7+50331
+648*d^24*a^6+2592*c^20*h^3*g^2*f*d^4-768*c^19*h^2*g^3*f*d^5+1620*p*c^2
+4*h^4*d+5120*p*c^20*g^4*d^5-46080*p*c^19*f^2*g*h*d^6-184320*p*c^18*h*a
+*g^2*d^7+138240*p*c^19*h^2*g*a*d^6-55296*c^18*n*g*a*h^2*d^7-6912*c^21*
+h^3*g^3*d^3+15360*p*c^18*f^3*h*d^7-648*c^23*n*h^4*d^2-3564*c^23*h^5*g*
+d+17280*p*c^22*g^2*h^2*d^3+46080*p*c^20*g^2*h*f*d^5+8192*c^18*n*g^3*f*
+d^7-4194304*d^20*a^5*h*c^4+729*c^24*h^6-1048576*d^18*g^2*a^4*c^6+16777
+216*d^21*g*a^5*c^3-1376256*d^16*h^2*a^4*c^8-512*c^17*g^5*f*d^7-1408*c^
+19*h*g^5*d^5-33554432*d^22*a^5*f*c^2+7340032*d^20*a^4*f^2*c^4+5184*c^2
+0*h^5*a*d^4+3072*c^17*g^3*f^2*h*d^7+3984*c^20*h^2*g^4*d^4+7680*c^17*h^
+2*f^3*g*d^7-524288*d^18*a^3*f^3*c^6-138240*p*c^18*h^2*a*f*d^7-34560*p*
+c^21*h^2*g*f*d^4+6144*c^20*n*g^3*h*d^5-3456*c^18*h^3*f^3*d^6+256*c^18*
+g^6*d^6-524288*d^18*n*a^4*c^7+3407872*d^17*a^4*g*h*c^7-15360*p*c^21*g^
+3*h*d^4-20480*p*c^19*g^3*f*d^6+13824*c^19*n*h^3*a*d^6-27648*c^19*h^4*g
+*a*d^5+1310720*p*d^17*a^4*c^8-6912*c^19*n*h^2*f^2*d^6-1296*c^20*h^4*f^
+2*d^4-8640*p*c^23*h^3*g*d^2-18432*c^19*n*g^2*h*f*d^6-1048576*d^18*a^4*
+h*f*c^6+1441792*d^16*a^3*f*g^2*c^8+27648*c^18*h^4*a*f*d^6+8640*p*c^22*
+h^3*f*d^3+786432*d^16*a^3*f^2*h*c^8+3456*c^22*n*g*h^3*d^3-6912*c^21*n*
+g^2*h^2*d^4+30720*p*c^18*f^2*g^2*d^7+17280*p*c^20*f^2*h^2*d^5-9216*c^1
+8*h^2*f^2*g^2*d^6+1296*c^22*h^5*f*d^2+6912*c^22*h^4*g^2*d^2+13824*c^20
+*n*g*h^2*f*d^5-2048*c^19*n*g^4*d^6-3456*c^21*n*h^3*f*d^4+18432*c^18*n*
+g*f^2*h*d^7-34560*p*c^20*h^3*a*d^5-1536*c^16*h^2*f^4*d^8,_Z);" }}
+{PARA 206 "" 1 "" {XPPMATH 20 "6#,$**\"&Ob'\"\"\")%\"dG\"#9F&)%\"cG\"#
+;F&,b\\l*.\"'3m>F&)%\"dGF)F&)%\"cG\"#5F&)%\"aG\"\"#F&)%\"fG\"\"$F&%\"h
+GF&F&*.\"';KRF&)%\"dGF)F&)%\"cGF4F&)%\"aGF7F&)%\"fGF7F&)%\"gGF7F&F&*.
+\"(C#GAF&)%\"dGF)F&)%\"cGF4F&)%\"aGF:F&%\"fGF&)%\"hGF7F&!\"\"*.\"'W@EF
+&)%\"dG\"#:F&)%\"aGF7F&)%\"fGF:F&%\"gGF&)%\"cG\"\"*F&FS*.\"'7\\HF&)%\"
+dG\"#6F&)%\"cG\"#8F&%\"hGF&)%\"gGF:F&)%\"aGF7F&FS*.\"(?2J\"F&%\"pGF&)%
+\"cGF_oF&)%\"dGF)F&)%\"aGF:F&%\"gGF&FS*,\"%[?F&%\"nGF&)%\"cGFXF&)%\"dG
+F4F&)%\"fG\"\"%F&F&*.\"'s1aF&)%\"dGF4F&)%\"cGF)F&)%\"hGF7F&)%\"gGF7F&)
+%\"aGF7F&F&*0\"&_\"\\F&)%\"dGFjnF&)%\"cGFXF&%\"hGF&)%\"gGF:F&%\"aGF&%
+\"fGF&F&*.\"'ORUF&)%\"dGFjnF&)%\"cGFXF&)%\"hGF:F&%\"gGF&)%\"aGF7F&FS*.
+\"&%Q;F&)%\"cGF,F&%\"hGF&)%\"gGF[qF&%\"aGF&)%\"dG\"\")F&FS*,\"(w&[5F&)
+%\"dGFXF&)%\"gGF:F&)%\"aGF:F&)%\"cGFjnF&F&*.\"&7X'F&)%\"cGF,F&)%\"hGF:
+F&)%\"fGF7F&%\"aGF&)%\"dGFhsF&FS*0\"'W(f\"F&)%\"cGF,F&)%\"hGF7F&)%\"gG
+F7F&%\"aGF&%\"fGF&)%\"dGFhsF&FS*.\"')GC&F&)%\"dGFXF&)%\"cGF4F&%\"nGF&%
+\"gGF&)%\"aGF:F&F&*.F/F&)%\"dG\"#7F&)%\"cGFboF&%\"nGF&)%\"gGF7F&)%\"aG
+F7F&F&*0\"(O2)\\F&)%\"dGFXF&)%\"aGF:F&%\"fGF&%\"gGF&%\"hGF&)%\"cGFjnF&
+F&*0\"'SI)*F&%\"pGF&)%\"cGFboF&)%\"dGFgvF&)%\"aGF7F&%\"gGF&%\"fGF&F&*.
+\"&)G7F&)%\"cG\"#<F&%\"nGF&)%\"gGF7F&)%\"fGF7F&)%\"dGFhsF&F&*.\"%#>)F&
+)%\"dGFjnF&)%\"cGF,F&%\"nGF&)%\"fGF:F&%\"gGF&FS*.\"&oF$F&)%\"cGF,F&)%
+\"dGFjnF&%\"nGF&)%\"gGF:F&%\"aGF&F&*0\"'!)G7F&)%\"dGFjnF&)%\"cGFXF&)%
+\"hGF7F&)%\"fGF7F&%\"gGF&%\"aGF&F&*0\"'KkyF&)%\"dGFgvF&)%\"cGFgvF&)%\"
+gGF7F&)%\"aGF7F&%\"hGF&%\"fGF&F&*0\"&/$)*F&)%\"dGF4F&)%\"cGFXF&%\"nGF&
+)%\"gGF7F&%\"fGF&%\"aGF&FS*0F^\\lF&)%\"dGF_oF&)%\"cGF)F&%\"nGF&%\"gGF&
+)%\"fGF7F&%\"aGF&F&*0\"'?V=F&%\"pGF&)%\"cGF,F&)%\"dGFjnF&)%\"fGF7F&%\"
+aGF&%\"hGF&F&*0\"'gdCF&%\"pGF&)%\"cGFXF&)%\"dGF4F&)%\"fGF7F&%\"gGF&%\"
+aGF&FS*2\"'S'o$F&%\"pGF&)%\"cGFixF&%\"hGF&%\"aGF&%\"gGF&%\"fGF&)%\"dGF
+hsF&FS*.\"%'4%F&)%\"cGF,F&)%\"gGF7F&)%\"fGF:F&%\"hGF&)%\"dGFhsF&F&*.FU
+F&)%\"dGFboF&)%\"cGF_oF&)%\"gGF:F&%\"fGF&)%\"aGF7F&FS*0F^^lF&%\"pGF&)%
+\"cGF,F&)%\"dGFjnF&)%\"gGF7F&%\"aGF&%\"fGF&F&*.\"'?:\\F&%\"pGF&)%\"cGF
+)F&)%\"dGF_oF&)%\"gGF7F&)%\"aGF7F&FS*0\"'!GP(F&%\"pGF&)%\"cGF)F&)%\"dG
+F_oF&)%\"aGF7F&%\"hGF&%\"fGF&FS*0\"&'HbF&)%\"cGFixF&%\"nGF&)%\"hGF7F&%
+\"aGF&%\"fGF&)%\"dGFhsF&FS*0\"&GP(F&)%\"cGFixF&%\"nGF&%\"hGF&)%\"gGF7F
+&%\"aGF&)%\"dGFhsF&FS*.F=F&)%\"dGFgvF&)%\"aGF7F&)%\"cGFgvF&)%\"hGF7F&)
+%\"fGF7F&F&*0F^blF&%\"pGF&)%\"cGFXF&)%\"dGF4F&)%\"aGF7F&%\"gGF&%\"hGF&
+F&*0F\\oF&)%\"dGFgvF&)%\"cGFboF&%\"nGF&%\"hGF&%\"fGF&)%\"aGF7F&F&*0Fdc
+lF&)%\"dGF4F&)%\"cGFXF&%\"nGF&%\"hGF&)%\"fGF7F&%\"aGF&FS*0\"'))Q$*F&)%
+\"dGF_oF&)%\"cGFboF&)%\"hGF7F&)%\"aGF7F&%\"gGF&%\"fGF&FS*.\"&s'GF&)%\"
+dGF4F&)%\"cGF)F&)%\"hGF7F&)%\"fGF:F&%\"aGF&FS*.F[vF&)%\"dGF,F&%\"nGF&)
+%\"aGF:F&%\"fGF&)%\"cGFjnF&FS*.\"&?>)F&%\"pGF&)%\"cGFixF&)%\"gGF:F&%\"
+aGF&)%\"dGFhsF&FS*.F=F&)%\"dGF)F&)%\"cGF_oF&%\"nGF&%\"hGF&)%\"aGF:F&FS
+*.\"%WhF&)%\"cGFixF&%\"nGF&)%\"fGF:F&%\"hGF&)%\"dGFhsF&F&*.\"%C5F&)%\"
+dGFjnF&)%\"cGFXF&%\"hGF&)%\"fGF[qF&%\"gGF&FS*,F%F&)%\"dGFgvF&)%\"cGFgv
+F&)%\"gGF[qF&)%\"aGF7F&F&*,\"'/v6F&)%\"cGF,F&)%\"hGF[qF&)%\"aGF7F&)%\"
+dGFhsF&F&*,\"%?^F&%\"pGF&)%\"cGF,F&)%\"dGFjnF&)%\"fGF[qF&FS*.\"(K[U#F&
+)%\"dGFboF&)%\"cGF_oF&)%\"hGF7F&)%\"aGF:F&%\"gGF&F&*0F_sF&)%\"dGF_oF&)
+%\"cGFboF&%\"hGF&%\"gGF&)%\"fGF:F&%\"aGF&F&*.F\\zF&)%\"dGFgvF&)%\"cGFb
+oF&%\"nGF&)%\"fGF:F&%\"aGF&FS*0FiqF&)%\"dGF4F&)%\"cGF)F&%\"hGF&)%\"gGF
+7F&)%\"fGF7F&%\"aGF&FS*.\"'![w#F&%\"pGF&)%\"cGF,F&)%\"dGFjnF&)%\"hGF7F
+&)%\"aGF7F&FS*0F\\oF&)%\"dGF_oF&)%\"cGF)F&%\"nGF&%\"gGF&%\"hGF&)%\"aGF
+7F&FS*.FhhlF&%\"pGF&)%\"cGF)F&)%\"dGF_oF&)%\"fGF:F&%\"aGF&F&*.\"&![?F&
+%\"pGF&)%\"cGFixF&)%\"fGF:F&%\"gGF&)%\"dGFhsF&F&*.F/F&)%\"dGF)F&)%\"cG
+F_oF&%\"nGF&)%\"fGF7F&)%\"aGF7F&F&*0F=F&)%\"dGFboF&)%\"cGFgvF&%\"nGF&%
+\"gGF&%\"fGF&)%\"aGF7F&FS*.\"'#f5\"F&)%\"dGF4F&)%\"cGFXF&%\"nGF&)%\"hG
+F7F&)%\"aGF7F&F&*.\"(S9i#F&)%\"dGF)F&)%\"cGF4F&)%\"gGF7F&)%\"aGF:F&%\"
+hGF&FS*2\"'cu9F&)%\"dGFjnF&)%\"cGF,F&%\"nGF&%\"gGF&%\"hGF&%\"aGF&%\"fG
+F&F&*.FcalF&%\"pGF&)%\"cGFgvF&)%\"dGFboF&)%\"fGF7F&)%\"aGF7F&FS*.FioF&
+%\"pGF&)%\"cGF4F&)%\"dGFXF&)%\"aGF:F&%\"fGF&F&*.F[xF&%\"pGF&)%\"cGFgvF
+&)%\"dGFboF&%\"hGF&)%\"aGF:F&F&*.\")7He7F&)%\"dG\"#>F&)%\"aGF[qF&%\"fG
+F&%\"gGF&)%\"cG\"\"&F&FS*.\"(Gd9$F&)%\"dGFixF&)%\"aGF:F&)%\"fGF7F&%\"g
+GF&)%\"cG\"\"(F&F&*0\"'sm:F&)%\"cGFixF&)%\"hGF:F&%\"gGF&%\"aGF&%\"fGF&
+)%\"dGFchmF&F&*.\"&%e>F&)%\"cGF`gmF&)%\"hGF:F&)%\"fGF7F&%\"gGF&)%\"dGF
+ggmF&FS*.\"&g@*F&)%\"cG\"#=F&)%\"hGF:F&)%\"gGF7F&%\"aGF&)%\"dG\"\"'F&F
+S*.Fd_lF&)%\"cGF^jmF&%\"hGF&)%\"gGF[qF&%\"fGF&)%\"dGFfjmF&F&*.\"&CQ\"F
+&)%\"cG\"#@F&)%\"hGF[qF&%\"gGF&%\"fGF&)%\"dGF:F&FS*.F%F&)%\"cGFixF&)%
+\"hGF7F&)%\"gGF:F&%\"aGF&)%\"dGFchmF&F&*(\");sx;F&)%\"dG\"#CF&)%\"aGFf
+jmF&F&*.\"&SI#F&)%\"cG\"#?F&)%\"hGF:F&)%\"gGF7F&%\"fGF&)%\"dGF[qF&F&*.
+F_sF&)%\"cGF`gmF&)%\"hGF7F&)%\"gGF:F&%\"fGF&)%\"dGFggmF&FS*,\"%?;F&%\"
+pGF&)%\"cGFi\\nF&)%\"hGF[qF&%\"dGF&FS*,Fb\\mF&%\"pGF&)%\"cGF`]nF&)%\"g
+GF[qF&)%\"dGFggmF&FS*0\"&!3YF&%\"pGF&)%\"cGF`gmF&)%\"fGF7F&%\"gGF&%\"h
+GF&)%\"dGFfjmF&F&*0Fc]lF&%\"pGF&)%\"cGF^jmF&%\"hGF&%\"aGF&)%\"gGF7F&)%
+\"dGFchmF&F&*0\"'S#Q\"F&%\"pGF&)%\"cGF`gmF&)%\"hGF7F&%\"gGF&%\"aGF&)%
+\"dGFfjmF&FS*0FiblF&)%\"cGF^jmF&%\"nGF&%\"gGF&%\"aGF&)%\"hGF7F&)%\"dGF
+chmF&F&*,\"%K))F&)%\"cGFd[nF&)%\"hGF:F&)%\"gGF:F&)%\"dGF:F&FS*.\"&g`\"
+F&%\"pGF&)%\"cGF^jmF&)%\"fGF:F&%\"hGF&)%\"dGFchmF&FS*,\"$['F&)%\"cG\"#
+BF&%\"nGF&)%\"hGF[qF&)%\"dGF7F&F&*,\"%[LF&)%\"cGFdcnF&)%\"hGFggmF&%\"g
+GF&%\"dGF&FS*.\"&!G<F&%\"pGF&)%\"cG\"#AF&)%\"gGF7F&)%\"hGF7F&)%\"dGF:F
+&FS*0Fc_nF&%\"pGF&)%\"cGF`]nF&)%\"gGF7F&%\"hGF&%\"fGF&)%\"dGFggmF&FS*.
+FbyF&)%\"cGF^jmF&%\"nGF&)%\"gGF:F&%\"fGF&)%\"dGFchmF&FS*,F]gmF&)%\"dGF
+`]nF&)%\"aGFggmF&%\"hGF&)%\"cGF[qF&FS*(\"$n&F&)%\"cGFi\\nF&)%\"hGFfjmF
+&F&*,\"(c9H'F&)%\"dGF^jmF&)%\"gGF7F&)%\"aGF[qF&)%\"cGFfjmF&F&*,Ff\\nF&
+)%\"dGFd[nF&%\"gGF&)%\"aGFggmF&)%\"cGF:F&F&*,\"('p(*RF&)%\"dGF,F&)%\"h
+GF7F&)%\"aGF[qF&)%\"cGFhsF&F&*,FejlF&)%\"cGF`gmF&%\"hGF&)%\"gGFggmF&)%
+\"dGFggmF&FS*,Ff\\nF&)%\"dGFgdnF&)%\"aGFggmF&%\"fGF&)%\"cGF7F&FS*,F`gn
+F&)%\"dGF`]nF&)%\"aGF[qF&)%\"fGF7F&)%\"cGF[qF&F&*,\"&'47F&)%\"cGF`]nF&
+)%\"hGFggmF&%\"aGF&)%\"dGF[qF&FS*.F[jlF&)%\"cGFixF&)%\"gGF:F&)%\"fGF7F
+&%\"hGF&)%\"dGFchmF&FS*,\"%k[F&)%\"cGF`]nF&)%\"hGF7F&)%\"gGF[qF&)%\"dG
+F[qF&F&*.\"&S-\"F&)%\"cGFixF&)%\"hGF7F&)%\"fGF:F&%\"gGF&)%\"dGFchmF&FS
+*,FjsF&)%\"dGF^jmF&)%\"aGF:F&)%\"fGF:F&)%\"cGFfjmF&FS*0Fh`nF&%\"pGF&)%
+\"cGF^jmF&)%\"hGF7F&%\"aGF&%\"fGF&)%\"dGFchmF&F&*0\"&gX$F&%\"pGF&)%\"c
+GFd[nF&)%\"hGF7F&%\"gGF&%\"fGF&)%\"dGF[qF&F&*.F[jlF&)%\"cGF`]nF&%\"nGF
+&)%\"gGF:F&%\"hGF&)%\"dGFggmF&FS*,\"%w`F&)%\"cGF^jmF&)%\"hGF:F&)%\"fGF
+:F&)%\"dGFfjmF&F&*,F[vF&)%\"dGF^jmF&%\"nGF&)%\"aGF[qF&)%\"cGFchmF&F&*.
+\"(G$*p*F&)%\"dGFixF&)%\"aGF[qF&%\"gGF&%\"hGF&)%\"cGFchmF&FS*.FgbnF&%
+\"pGF&)%\"cGFd[nF&)%\"gGF:F&%\"hGF&)%\"dGF[qF&F&*.FbamF&%\"pGF&)%\"cGF
+`gmF&)%\"gGF:F&%\"fGF&)%\"dGFfjmF&F&*.Fa[nF&)%\"cGF`gmF&%\"nGF&)%\"hGF
+:F&%\"aGF&)%\"dGFfjmF&FS*.FiblF&)%\"cGF`gmF&)%\"hGF[qF&%\"gGF&%\"aGF&)
+%\"dGFggmF&F&*,FioF&%\"pGF&)%\"dGFixF&)%\"aGF[qF&)%\"cGFhsF&FS*.\"%7pF
+&)%\"cGF`gmF&%\"nGF&)%\"hGF7F&)%\"fGF7F&)%\"dGFfjmF&F&*,\"%[gF&)%\"cGF
+`]nF&)%\"hGF[qF&)%\"fGF7F&)%\"dGF[qF&F&*.\"%S')F&%\"pGF&)%\"cGFdcnF&)%
+\"hGF:F&%\"gGF&)%\"dGF7F&F&*0\"&K%=F&)%\"cGF`gmF&%\"nGF&)%\"gGF7F&%\"h
+GF&%\"fGF&)%\"dGFfjmF&F&*.\"(%=P%*F&)%\"dGF^jmF&)%\"aGF[qF&%\"hGF&%\"f
+GF&)%\"cGFfjmF&F&*0\"'G\")oF&)%\"dGFboF&)%\"cGF_oF&%\"hGF&%\"gGF&)%\"a
+GF7F&)%\"fGF7F&FS*.Fi^lF&)%\"dGF4F&)%\"cGF)F&)%\"hGF:F&%\"fGF&)%\"aGF7
+F&F&*.FigmF&)%\"dGF,F&)%\"aGF:F&%\"fGF&)%\"gGF7F&)%\"cGFhsF&FS*.\"&%Q[
+F&)%\"cGF^jmF&)%\"hGF[qF&%\"aGF&%\"fGF&)%\"dGFfjmF&FS*.FaeoF&%\"pGF&)%
+\"cGFgdnF&)%\"hGF:F&%\"fGF&)%\"dGF:F&FS*.\"('HfBF&)%\"dGF,F&)%\"aGF:F&
+)%\"fGF7F&%\"hGF&)%\"cGFhsF&FS*.\"%cMF&)%\"cGFgdnF&%\"nGF&%\"gGF&)%\"h
+GF:F&)%\"dGF:F&FS*.F\\doF&)%\"cGFd[nF&%\"nGF&)%\"gGF7F&)%\"hGF7F&)%\"d
+GF[qF&F&*.\"&?2$F&%\"pGF&)%\"cGF^jmF&)%\"fGF7F&)%\"gGF7F&)%\"dGFchmF&F
+S*.FcdnF&%\"pGF&)%\"cGF`]nF&)%\"fGF7F&)%\"hGF7F&)%\"dGFggmF&FS*.\"&o*>
+F&)%\"cGF^jmF&)%\"hGF7F&)%\"fGF7F&)%\"gGF7F&)%\"dGFfjmF&F&*,\"%CIF&)%
+\"cGFgdnF&)%\"hGFggmF&%\"fGF&)%\"dGF7F&F&*,\"%wxF&)%\"cGFgdnF&)%\"hGF[
+qF&)%\"gGF7F&)%\"dGF7F&F&*0Fa[nF&)%\"cGF`]nF&%\"nGF&%\"gGF&)%\"hGF7F&%
+\"fGF&)%\"dGFggmF&FS*,FcpF&)%\"cGF`gmF&%\"nGF&)%\"gGF[qF&)%\"dGFfjmF&F
+&*,F%F&)%\"dGF,F&)%\"cGFhsF&)%\"fGF[qF&)%\"aGF7F&F&*.F^[pF&)%\"cGFd[nF
+&%\"nGF&)%\"hGF:F&%\"fGF&)%\"dGF[qF&F&*0F[foF&)%\"cGF^jmF&%\"nGF&%\"gG
+F&)%\"fGF7F&%\"hGF&)%\"dGFchmF&FS*.F`^oF&%\"pGF&)%\"cGF`]nF&)%\"hGF:F&
+%\"aGF&)%\"dGFggmF&F&*,\"%#z\"F&)%\"cGF,F&)%\"hGF7F&)%\"fGF[qF&)%\"dGF
+hsF&F&*,Fb[lF&)%\"dGFgvF&)%\"cGFgvF&)%\"hGF:F&)%\"aGF:F&FSF&F&" }}}
+{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 10 "factor(%);" }}{PARA 11 "" 1 
+"" {XPPMATH 20 "6#,$*,\"&Ob'\"\"\")%\"dG\"#9F&)%\"cG\"#;F&),***\"\"%F&
+%\"gGF&)%\"cG\"\"$F&%\"dGF&F&*(F4F&%\"hGF&)%\"cGF0F&!\"\"**F0F&%\"fGF&
+)%\"cG\"\"#F&)%\"dGF?F&F:*(F,F&)%\"dGF0F&%\"aGF&F&F0F&,,*(\"$c#F&)%\"d
+G\"\")F&)%\"aGF?F&F&**FKF&)%\"cG\"\"(F&)%\"dGF?F&%\"nGF&F&*,F0F&)%\"cG
+FQF&%\"dGF&%\"gGF&%\"hGF&F:**\"#?F&)%\"cGFKF&%\"dGF&%\"pGF&F:*(FQF&)%
+\"cGFKF&)%\"hGF?F&F&F&F&" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 45 "The s
+horter factor is the same as case B [7]." }}}{EXCHG {PARA 0 "> " 0 "" 
+{MPLTEXT 1 0 66 "solve(256*d^8*a^2+8*c^7*d^2*n-4*c^7*d*g*h-20*c^8*d*p+
+7*c^8*h^2,n);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#,$**\"\")!\"\",**(\"$
+c#\"\"\")%\"dGF%F*)%\"aG\"\"#F*F**,\"\"%F*)%\"cG\"\"(F*%\"dGF*%\"gGF*%
+\"hGF*F&**\"#?F*)%\"cGF%F*%\"dGF*%\"pGF*F&*(F4F*)%\"cGF%F*)%\"hGF/F*F*
+F*%\"cG!\"(%\"dG!\"#F&" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 17 "A
+7:=eval(A6,n=%);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#>%#A7G,>*&%\"aG\"
+\"\")%\"xG\"\"%F(F(*,F+!\"\"%\"cG\"\"#%\"dGF-%\"xGF/%\"yGF(F(*(%\"cGF(
+%\"xGF()%\"yGF/F(F(*&%\"dGF()%\"yG\"\"$F(F(*.\"\")F-,**(\"#;F()%\"dGF+
+F(%\"aGF(F(**F/F(%\"gGF()%\"cGF<F(%\"dGF(F-*&%\"hGF()%\"cGF+F(F(**F+F(
+%\"fGF()%\"cGF/F()%\"dGF/F(F(F(%\"cGF-%\"dG!\"$%\"xGF<%\"yGF(F(*(%\"fG
+F()%\"xGF/F()%\"yGF/F(F(*(%\"gGF(%\"xGF()%\"yGF<F(F(*&%\"hGF()%\"yGF+F
+(F(*,\"$G\"F-,.*(\"%!G\"F()%\"dGF>F()%\"aGF/F(F(*,FcoF()%\"cGF/F()%\"d
+G\"\"'F(%\"aGF(%\"fGF(F-*,\"#kF()%\"cGF<F()%\"dG\"\"&F(%\"gGF(%\"aGF(F
+(*,\"#KF()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-**F+F()%\"cGF>F(%\"dGF(%
+\"pGF(F-*&)%\"cGF>F()%\"hGF/F(F(F(%\"cGFV%\"dG!\"'%\"xGFipF-*.FdpF-,6*
+(\"%gDF()%\"dGF>F()%\"aGF/F(F-*,FdpF()%\"cGF<F()%\"dGFipF(%\"gGF(%\"aG
+F(F(*,F]qF()%\"cGF+F()%\"dGF+F(%\"hGF(%\"aGF(F-*,F>F()%\"cGF`pF()%\"dG
+F/F(%\"hGF(%\"fGF(F(**\"#?F()%\"cGF>F(%\"dGF(%\"pGF(F(*,F+F()%\"cG\"\"
+(F(%\"dGF(%\"gGF(%\"hGF(F-*(F+F()%\"cGF>F()%\"hGF/F(F-**F+F()%\"cGF`pF
+()%\"dGF/F()%\"gGF/F(F(**FAF()%\"cGF+F()%\"dGF+F()%\"fGF/F(F(*,FAF()%
+\"cGFipF()%\"dGF<F(%\"gGF(%\"fGF(F-F(%\"cG!\"%%\"dG!\"&%\"xGF+%\"yGF(F
+(*.FAF-,2*(FfoF()%\"dGF>F()%\"aGF/F(F-*,FAF()%\"cGF+F()%\"dGF+F(%\"hGF
+(%\"aGF(F(*,F+F()%\"cGF`pF()%\"dGF/F(%\"hGF(%\"fGF(F-**F`tF()%\"cGF>F(
+%\"dGF(%\"pGF(F(*,F+F()%\"cGFhtF(%\"dGF(%\"gGF(%\"hGF(F(*(F`pF()%\"cGF
+>F()%\"hGF/F(F-**F+F()%\"cGF`pF()%\"dGF/F()%\"gGF/F(F-*,F>F()%\"cGFipF
+()%\"dGF<F(%\"gGF(%\"fGF(F(F(%\"cGFiv%\"dGFgv%\"xGF<%\"yGF/F(*.FAF-,.*
+(FfoF()%\"dGF>F()%\"aGF/F(F(**\"#SF()%\"cGF>F(%\"dGF(%\"pGF(F-*,F>F()%
+\"cGFhtF(%\"dGF(%\"gGF(%\"hGF(F(*(FhtF()%\"cGF>F()%\"hGF/F(F(*,F>F()%
+\"cGF`pF()%\"dGF/F(%\"hGF(%\"fGF(F-**F+F()%\"cGF`pF()%\"dGF/F()%\"gGF/
+F(F-F(%\"dGFV%\"cGF`r%\"xGF/%\"yGF<F-*.F>F-,**(\"$c#F()%\"dGF>F()%\"aG
+F/F(F(*,F+F()%\"cGFhtF(%\"dGF(%\"gGF(%\"hGF(F-**F`tF()%\"cGF>F(%\"dGF(
+%\"pGF(F-*(FhtF()%\"cGF>F()%\"hGF/F(F(F(%\"cG!\"(%\"dG!\"#%\"xGF(%\"yG
+F+F-*&%\"pGF()%\"yGFipF(F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 25 "ree
+valuate polynomial [3]" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "p
+uiseux(A7,x=0,y,0);" }}{PARA 206 "" 1 "" {XPPMATH 20 "6#<%\"\"!-%'Root
+OfG6#,(*&%\"pG\"\"\")%#_ZG\"\"#F+F+*&%\"hGF+F-F+F+%\"dGF+,,**F.!\"\"%
+\"xGF+%\"cGF+%\"dGF4F4*,\"\")F4%\"xGF.,***\"\"%F+%\"gGF+)%\"cG\"\"$F+%
+\"dGF+F+*(FAF+%\"hGF+)%\"cGF=F+F4**F=F+%\"fGF+)%\"cGF.F+)%\"dGF.F+F4*(
+\"#;F+)%\"dGF=F+%\"aGF+F+F+%\"cG!\"#%\"dG!\"$F+*,\"#KF4%\"xGFA,2*,\"#7
+F+)%\"cG\"\"'F+)%\"dGF.F+%\"hGF+%\"fGF+F4**F9F+)%\"cGFhnF+)%\"dGF.F+)%
+\"gGF.F+F4*(\"\"*F+)%\"cGF9F+)%\"hGF.F+F4*(\"$c#F+)%\"dGF9F+)%\"aGF.F+
+F+*,\"#=F+)%\"cG\"\"(F+%\"dGF+%\"gGF+%\"hGF+F+*,FWF+)%\"cGFAF+)%\"dG\"
+\"&F+%\"gGF+%\"aGF+F+*,\"#kF+)%\"cGF.F+)%\"dGFhnF+%\"aGF+%\"fGF+F4*,F9
+F+)%\"cGF]qF+)%\"dGFAF+%\"gGF+%\"fGF+F+F+%\"dG!\"&%\"cGF`rF+*,FWF4%\"x
+GF=,F*,FNF+)%\"gGF.F+)%\"cGFhnF+)%\"dGFhnF+%\"aGF+F+*.FWF+)%\"dGFhnF+)
+%\"cGFhnF+%\"hGF+%\"aGF+%\"fGF+F+**F=F+)%\"cGFeoF+)%\"gGFAF+)%\"dGFAF+
+F+*,F=F+%\"fGF+)%\"cGF9F+)%\"dGF=F+)%\"gGF.F+F4*,F=F+)%\"fGF.F+)%\"cGF
+9F+)%\"dGF=F+%\"hGF+F4*,FaqF+)%\"fGF.F+)%\"cGF=F+)%\"dGF9F+%\"aGF+F+*,
+\"$o(F+%\"fGF+)%\"dG\"#5F+)%\"aGF.F+)%\"cGF.F+F4*,\"#CF+)%\"hGF.F+)%\"
+cGF9F+)%\"dGF=F+%\"aGF+F+*,F[pF+%\"hGF+)%\"cGF=F+)%\"dGF9F+)%\"aGF.F+F
+4*,\"$7&F+)%\"cGFAF+)%\"dGFeoF+%\"gGF+)%\"aGF.F+F+*.\"#?F+%\"fGF+)%\"c
+GFeoF+%\"gGF+%\"hGF+)%\"dGFAF+F+*.FaqF+%\"fGF+)%\"cGF]qF+)%\"dGFdpF+%
+\"gGF+%\"aGF+F4*.FWF+%\"hGF+)%\"cGFdpF+)%\"dGF]qF+%\"gGF+%\"aGF+F4*(Fe
+oF+)%\"hGFAF+)%\"cGFenF+F4*,\"#:F+%\"fGF+)%\"cGFiuF+)%\"hGF.F+)%\"dGF.
+F+F4*,\"#>F+%\"hGF+)%\"cGFiuF+)%\"gGF.F+)%\"dGF.F+F4*,F_vF+)%\"hGF.F+)
+%\"cG\"#6F+%\"gGF+%\"dGF+F+*(\"%[?F+)%\"dGFenF+)%\"aGFAF+F+F+%\"cG!\")
+%\"dG!\"(F+*.\"&Ob'F4F[\\l#F+F.**%\"xGF+,d]l*0\"&?>)F+%\"fGF+)%\"cGF`z
+F+)%\"hGF.F+)%\"gGFAF+%\"aGF+)%\"dGFeoF+F+*,\"%'4%F+%\"pGF+)%\"cGFapF+
+)%\"dGF][lF+)%\"fGF]qF+F4*,\")!o6n\"F+)%\"cGFenF+)%\"dGFNF+)%\"hGFAF+)
+%\"aGF=F+F4*,\"(S-H\"F+)%\"cGFNF+)%\"dGFenF+)%\"aGFAF+)%\"hGF=F+F+*,\"
+)SI%>%F+)%\"dGF`zF+)%\"aGF=F+)%\"gGFAF+)%\"cGFeoF+F+*,\")kKK$*F+)%\"dG
+FiwF+)%\"aGF]qF+)%\"hGF.F+)%\"cGF9F+F+*.Fa\\lF+%\"pGF+)%\"cGFiwF+)%\"g
+GF=F+%\"aGF+)%\"dGFeoF+F+*2\"'!GP(F+%\"pGF+)%\"cGFiwF+)%\"gGF.F+%\"hGF
++%\"aGF+%\"fGF+)%\"dGFeoF+F+*.\"&g4%F+%\"pGF+)%\"cGFiwF+)%\"fGFAF+)%\"
+gGF.F+)%\"dGFeoF+F4*.\"&g`\"F+%\"pGF+)%\"cGFiwF+)%\"fGF=F+%\"hGF+)%\"d
+GFeoF+F4*0\"&g@*F+)%\"cG\"#AF+%\"pGF+%\"hGF+)%\"fGF.F+)%\"gGF.F+)%\"dG
+FdpF+F4*0\"&S9'F+)%\"cG\"#BF+%\"pGF+%\"hGF+%\"fGF+)%\"gGFAF+)%\"dGFhnF
++F+*0\"&?\"pF+)%\"cGFhclF+%\"pGF+)%\"hGF.F+)%\"fGF.F+%\"gGF+)%\"dGFhnF
++F+*2\"'gHbF+)%\"cG\"#@F+%\"pGF+)%\"hGF.F+%\"fGF+%\"gGF+%\"aGF+)%\"dGF
+9F+F4*0FadlF+)%\"cGF_vF+%\"pGF+)%\"hGF.F+%\"fGF+)%\"gGF.F+)%\"dGF]qF+F
+4*0\"&gX$F+)%\"cG\"#DF+%\"pGF+)%\"hGFAF+%\"fGF+%\"gGF+)%\"dGF=F+F+*.Fc
+alF+)%\"cGF`elF+%\"pGF+)%\"gGFAF+)%\"fGF.F+)%\"dGF9F+F+*.\"&SI#F+)%\"c
+GF[clF+%\"pGF+)%\"hGF.F+)%\"fGFAF+)%\"dGFdpF+F4*.\"%!['F+)%\"cG\"#EF+%
+\"pGF+)%\"hGF=F+%\"fGF+)%\"dGFAF+F4*.\"&!G<F+)%\"cGF_vF+%\"pGF+)%\"hGF
+AF+)%\"fGF.F+)%\"dGF]qF+F4*.\"&![?F+)%\"cGF[clF+%\"pGF+)%\"gGF=F+%\"fG
+F+)%\"dGFdpF+F4*.FailF+)%\"cGFihlF+%\"pGF+)%\"gGF.F+)%\"hGFAF+)%\"dGFA
+F+F4*.F^blF+)%\"cGF_vF+%\"pGF+)%\"gGF=F+%\"hGF+)%\"dGF]qF+F4*.F[hlF+)%
+\"cGFhflF+%\"pGF+)%\"gGFAF+)%\"hGF.F+)%\"dGF=F+F+*.\"&?f#F+)%\"cGF_vF+
+%\"pGF+)%\"hGF=F+%\"aGF+)%\"dGF]qF+F+*,\"$s*F+)%\"cG\"#GF+%\"pGF+)%\"h
+GF]qF+%\"dGF+F4*,F]]lF+)%\"cGFhclF+%\"pGF+)%\"gGF]qF+)%\"dGFhnF+F+*,\"
+(/V>%F+)%\"dGF`elF+%\"pGF+)%\"aGF]qF+)%\"cGF9F+F+*.\"*?\"He7F+%\"fGF+)
+%\"dGFiwF+)%\"gGF.F+)%\"aGF=F+)%\"cGF9F+F4*.F^blF+%\"fGF+)%\"cGFhclF+)
+%\"gGFAF+)%\"hGFAF+)%\"dGF]qF+F4*(\"*caVo#F+)%\"dGF`]mF+)%\"aGFdpF+F+*
+,\"(!)GC&F+)%\"cGFenF+)%\"dGFNF+)%\"gGF=F+)%\"aGFAF+F+*.\"%?^F+%\"fGF+
+)%\"cGF[clF+)%\"gGF=F+)%\"hGF.F+)%\"dGFhnF+F+*.FeflF+%\"fGF+)%\"cGF[cl
+F+)%\"hGF]qF+%\"aGF+)%\"dGFhnF+F4*.FailF+%\"fGF+)%\"cGF_vF+)%\"hGF=F+)
+%\"gGF.F+)%\"dGF=F+F+*.\"%S')F+%\"fGF+)%\"cGFhflF+)%\"hGF]qF+%\"gGF+)%
+\"dGFAF+F4*.\")g\"o%pF+)%\"dGFapF+)%\"aGF=F+%\"fGF+)%\"hGF.F+)%\"cGFiu
+F+F4*.\"*S#e;DF+%\"fGF+)%\"dGF[clF+)%\"aGF]qF+%\"hGF+)%\"cGFhnF+F+*.\"
+*?VaN$F+%\"fGF+)%\"dGFhclF+)%\"aGF]qF+%\"gGF+)%\"cGF]qF+F4*.F\\amF+)%
+\"fGF=F+)%\"cGF`zF+)%\"hGF.F+%\"gGF+)%\"dGFeoF+F4*,F_dmF+)%\"dGF_vF+)%
+\"aGFhnF+%\"hGF+)%\"cGF=F+F4*,FidmF+)%\"dGFhflF+)%\"aGFhnF+%\"gGF+)%\"
+cGFAF+F+*,FfhlF+)%\"cGF_vF+)%\"hGFhnF+%\"aGF+)%\"dGF=F+F4*,\"%?;F+)%\"
+cG\"#FF+%\"gGF+)%\"hGFhnF+%\"dGF+F4*,\"%gdF+)%\"cGFhflF+)%\"gGFAF+)%\"
+hGF=F+)%\"dGFAF+F4*,\"%C5F+)%\"cGFhclF+)%\"gGF]qF+)%\"hGF.F+)%\"dGF]qF
++F4*,\"%SQF+)%\"cGF_vF+)%\"gGF=F+)%\"hGFAF+)%\"dGF=F+F+*,\"%?VF+)%\"cG
+FihlF+)%\"gGF.F+)%\"hGF]qF+)%\"dGF.F+F+*0\"'![w#F+%\"pGF+)%\"cGFiwF+)%
+\"hGF.F+)%\"fGF.F+%\"aGF+)%\"dGFeoF+F+*(\"$V#F+)%\"cGF`]mF+)%\"hGFdpF+
+F+*.FfhlF+)%\"cGFhgmF+%\"pGF+)%\"hGF=F+%\"gGF+)%\"dGF.F+F+*.Fb`mF+)%\"
+dGF`zF+%\"pGF+)%\"aGF=F+%\"fGF+)%\"cGFiuF+F4*0FfjmF+)%\"cGF[clF+%\"pGF
++)%\"gGF.F+)%\"hGF.F+%\"aGF+)%\"dGFdpF+F+*0\"'gdCF+)%\"cGF`elF+%\"pGF+
+)%\"gGFAF+%\"hGF+%\"aGF+)%\"dGF9F+F4*0\"'S#Q\"F+)%\"cGFhclF+%\"pGF+)%
+\"hGFAF+%\"gGF+%\"aGF+)%\"dGFhnF+F4*0FeclF+)%\"cGF`elF+%\"pGF+%\"gGF+)
+%\"fGFAF+%\"hGF+)%\"dGF9F+F+*0\"'?V=F+)%\"fGF.F+)%\"cGF`zF+)%\"hGFAF+%
+\"gGF+%\"aGF+)%\"dGFeoF+F+*.\"&S-\"F+)%\"fGF.F+)%\"cGF`elF+)%\"gGFAF+)
+%\"hGF.F+)%\"dGFdpF+F4*.FadlF+)%\"fGF.F+)%\"cGFiwF+)%\"hGF=F+%\"aGF+)%
+\"dGF9F+F4*.F[hlF+)%\"fGF.F+)%\"cGF[clF+)%\"hGFAF+)%\"gGF.F+)%\"dGFhnF
++F+*.FailF+)%\"fGF.F+)%\"cGFhclF+)%\"hGF=F+%\"gGF+)%\"dGF]qF+F4*0F`^nF
++%\"fGF+)%\"cGF`elF+)%\"hGF=F+%\"gGF+%\"aGF+)%\"dGFdpF+F+*.\")S=P%*F+)
+%\"fGF.F+)%\"dGFiwF+)%\"aGF=F+%\"hGF+)%\"cGF9F+F4*.\")S'Gd\"F+)%\"dGFa
+pF+)%\"aGFAF+)%\"fGFAF+%\"hGF+)%\"cGFiuF+F+*0\"*!oV()=F+%\"fGF+)%\"dGF
+`zF+)%\"aGF=F+%\"hGF+%\"gGF+)%\"cGFeoF+F+*.\")g$Rq\"F+)%\"fGF.F+)%\"cG
+FenF+)%\"dGFNF+)%\"aGFAF+)%\"hGF.F+F+*.F`^nF+)%\"cGF`zF+)%\"aGF.F+)%\"
+hGF=F+%\"gGF+)%\"dGFeoF+F+*.FfcnF+)%\"dGFapF+%\"hGF+)%\"aGF=F+)%\"gGF.
+F+)%\"cGFiuF+F4*.F_dmF+)%\"dGF`elF+)%\"aGF]qF+%\"hGF+%\"gGF+)%\"cGFdpF
++F4*.FadlF+)%\"cGF[clF+)%\"hGF=F+%\"aGF+)%\"gGF.F+)%\"dGFhnF+F4*.F\\jl
+F+)%\"cGFiwF+)%\"hGF.F+%\"aGF+)%\"gGF=F+)%\"dGF9F+F4*.FeclF+)%\"cGF`el
+F+)%\"hGFAF+%\"aGF+)%\"gGFAF+)%\"dGFdpF+F+*.FeflF+)%\"cGFhclF+)%\"hGF]
+qF+%\"aGF+%\"gGF+)%\"dGF]qF+F+*.\")!Gd9$F+)%\"dGFapF+)%\"aGFAF+)%\"fGF
+.F+)%\"gGF.F+)%\"cGFiuF+F+*0Fe_nF+%\"fGF+)%\"cGFiwF+)%\"gGF.F+%\"aGF+)
+%\"hGFAF+)%\"dGF9F+F4*.Fa`nF+)%\"fGFAF+)%\"cGFiwF+)%\"gGF.F+)%\"hGF.F+
+)%\"dGF9F+F+*.F^blF+)%\"fGFAF+)%\"cGF`elF+)%\"hGFAF+%\"gGF+)%\"dGFdpF+
+F4*.\")?:(4#F+)%\"fGFAF+)%\"dGF`zF+%\"gGF+)%\"aGFAF+)%\"cGFeoF+F4*.Fg^
+mF+)%\"fGF.F+)%\"dGF`elF+%\"gGF+)%\"aGF=F+)%\"cGFdpF+F+*,FegmF+%\"fGF+
+)%\"cGFihlF+)%\"hGFhnF+)%\"dGF.F+F+*,FidmF+%\"fGF+)%\"dGFihlF+)%\"aGFh
+nF+)%\"cGF.F+F4*,F^hmF+)%\"fGFAF+)%\"cGF[clF+)%\"hGF=F+)%\"dGFhnF+F+*,
+F\\jmF+)%\"fGF.F+)%\"cGF_vF+)%\"hGF]qF+)%\"dGF=F+F+*,Fj^lF+)%\"fGFAF+)
+%\"dGF[clF+)%\"aGF=F+)%\"cGFhnF+F4*,\"*g@xn\"F+)%\"fGF.F+)%\"dGF_vF+)%
+\"aGF]qF+)%\"cGF=F+F+*,FbimF+)%\"fGF=F+)%\"cGFiwF+)%\"hGFAF+)%\"dGF9F+
+F+*,\"'W@EF+)%\"fGF]qF+)%\"aGF.F+)%\"dGFapF+)%\"cGFiuF+F4*,Fb`mF+)%\"f
+GF=F+)%\"dGFiwF+)%\"aGFAF+)%\"cGF9F+F+*,\"%7pF+)%\"cGFiwF+)%\"aGF.F+)%
+\"hGF]qF+)%\"dGF9F+F+*,FcaoF+)%\"dGF[clF+)%\"aGF]qF+)%\"gGF.F+)%\"cGFh
+nF+F+*.FfjmF+%\"pGF+)%\"cGFiwF+)%\"aGF.F+)%\"hGFAF+)%\"dGFeoF+F4*0F`^n
+F+%\"pGF+)%\"cGF[clF+)%\"hGFAF+%\"aGF+%\"fGF+)%\"dGFdpF+F+*0\"(g@$RF+%
+\"pGF+)%\"cG\"#9F+)%\"dGFgyF+)%\"aGFAF+%\"hGF+%\"fGF+F+*0Fe]nF+)%\"cGF
+apF+)%\"dGF][lF+%\"pGF+%\"hGF+)%\"fGFAF+%\"aGF+F+*0\"(gXZ\"F+)%\"cGFNF
++)%\"dG\"#8F+%\"pGF+%\"hGF+)%\"fGF.F+)%\"aGF.F+F4*0\"(?f5\"F+)%\"cGFap
+F+)%\"dGF][lF+%\"pGF+)%\"hGF.F+%\"fGF+)%\"aGF.F+F4*2\"(?\"\\HF+)%\"cG
+\"#<F+)%\"dGFenF+%\"pGF+%\"hGF+%\"fGF+%\"gGF+)%\"aGF.F+F+*2Fg`lF+)%\"c
+GF`zF+%\"pGF+%\"hGF+)%\"fGF.F+%\"gGF+%\"aGF+)%\"dGFiuF+F4*.\"'g`lF+)%
+\"cGFdfoF+)%\"dGFgyF+%\"pGF+)%\"aGF.F+)%\"fGFAF+F4*.FgjoF+)%\"cGFbioF+
+)%\"dGFenF+%\"pGF+)%\"gGFAF+)%\"aGF.F+F+*.\"(S9i#F+)%\"cGFdfoF+)%\"dGF
+gyF+%\"pGF+)%\"gGF.F+)%\"aGFAF+F+*.\"(?2J\"F+%\"fGF+)%\"cGFdfoF+)%\"dG
+FdfoF+)%\"gGF=F+)%\"aGF.F+F4*.Fc]oF+%\"fGF+)%\"dGFbioF+)%\"gGFAF+)%\"a
+GFAF+)%\"cGF][lF+F4*,FfboF+)%\"cGFgyF+)%\"dGF[hoF+)%\"aGF.F+)%\"gGF]qF
++F+*,FhhmF+)%\"fGF]qF+)%\"cGFapF+)%\"hGF.F+)%\"dGFiuF+F+*.FgenF+)%\"cG
+FdfoF+)%\"dGFdfoF+)%\"aGFAF+)%\"gGF.F+)%\"hGF.F+F+*.FadnF+)%\"cGF[hoF+
+)%\"dGFgyF+)%\"aGFAF+)%\"gGFAF+%\"hGF+F4*.FdcmF+)%\"dGFbioF+)%\"aGF=F+
+)%\"hGF.F+%\"gGF+)%\"cGF][lF+F+*.\"(?V'yF+)%\"cGFgyF+)%\"dGF[hoF+)%\"a
+GFAF+)%\"hGFAF+%\"gGF+F4*0\")?(yS$F+%\"fGF+)%\"cGF[hoF+)%\"dGFgyF+)%\"
+aGFAF+)%\"hGF.F+%\"gGF+F4*.Fg\\pF+)%\"fGFAF+)%\"cGFdfoF+)%\"dGFdfoF+)%
+\"hGF.F+)%\"aGF.F+F4*.F\\\\pF+)%\"fGFAF+)%\"cGFenF+)%\"dGFNF+)%\"gGF.F
++)%\"aGF.F+F4*0F`foF+%\"fGF+)%\"cGFNF+)%\"dGFenF+)%\"gGF.F+)%\"aGF.F+)
+%\"hGF.F+F4*0\")?f=ZF+%\"fGF+)%\"cGFenF+)%\"dGFNF+)%\"gGF.F+)%\"aGFAF+
+%\"hGF+F+*.F\\\\pF+)%\"fGF.F+)%\"cGF[hoF+)%\"dGFgyF+)%\"gGFAF+)%\"aGF.
+F+F+*0F`foF+%\"fGF+)%\"cGFgyF+)%\"dGF[hoF+)%\"gGFAF+)%\"aGF.F+%\"hGF+F
++*0\"'!)G7F+)%\"fGF.F+)%\"cGFapF+)%\"gGF.F+%\"aGF+)%\"hGF.F+)%\"dGFiuF
++F4*0F`foF+)%\"fGFAF+)%\"cGF[hoF+)%\"dGFgyF+%\"gGF+)%\"aGF.F+%\"hGF+F+
+*.F\\jlF+)%\"fGF=F+)%\"cGFNF+)%\"dGFenF+)%\"hGF.F+%\"aGF+F4*.\"'SI)*F+
+)%\"fGF=F+)%\"cGFenF+)%\"dGFNF+%\"hGF+)%\"aGF.F+F4*.Fg\\pF+)%\"fGF=F+)
+%\"dGFbioF+%\"gGF+)%\"aGF.F+)%\"cGF][lF+F+*0F`foF+)%\"fGF.F+)%\"cGFgyF
++)%\"dGF[hoF+%\"gGF+)%\"aGF.F+)%\"hGF.F+F+*0FfdpF+)%\"fGF.F+)%\"dGFbio
+F+%\"gGF+)%\"aGFAF+%\"hGF+)%\"cGF][lF+F4*0Fa\\lF+)%\"fGFAF+)%\"cGFbioF
++)%\"dGF][lF+%\"gGF+%\"aGF+)%\"hGF.F+F+*.F\\jlF+%\"pGF+)%\"cGF`zF+)%\"
+fGF=F+%\"gGF+)%\"dGFiuF+F+*.Fa\\lF+%\"pGF+)%\"cGFNF+)%\"dGF[hoF+)%\"fG
+F=F+%\"aGF+F+*.F`^nF+%\"fGF+)%\"cGFapF+)%\"hGF=F+)%\"aGF.F+)%\"dGFiuF+
+F4*.F]apF+%\"fGF+)%\"cGFdfoF+)%\"dGFdfoF+)%\"hGFAF+)%\"aGFAF+F+*0\"(S#
+)*eF+)%\"fGF.F+)%\"cGFdfoF+)%\"dGFdfoF+)%\"gGF.F+)%\"aGF.F+%\"hGF+F4*.
+Fg`lF+)%\"cGFapF+)%\"aGF.F+)%\"gGF.F+)%\"hGFAF+)%\"dGFiuF+F4*.FjhpF+)%
+\"cGFNF+)%\"dGFenF+)%\"aGF.F+)%\"gGF=F+%\"hGF+F4*.Fg\\pF+)%\"cGFbioF+)
+%\"dGF][lF+)%\"aGF.F+)%\"gGFAF+)%\"hGF.F+F+*0\"(!3m>F+%\"pGF+)%\"cGFgy
+F+)%\"dGFdfoF+)%\"fGF.F+%\"gGF+)%\"aGF.F+F+*.FfgoF+)%\"cGFNF+)%\"dGF[h
+oF+%\"pGF+)%\"hGF.F+)%\"aGFAF+F+*.F\\\\pF+)%\"cGFenF+)%\"dGFbioF+%\"pG
+F+)%\"aGFAF+)%\"fGF.F+F+*.F`foF+)%\"cGFenF+)%\"dGFbioF+%\"pGF+)%\"aGF=
+F+%\"hGF+F4*.Fb`mF+)%\"dGFapF+%\"pGF+)%\"aGF=F+%\"gGF+)%\"cGF][lF+F+*0
+\"'?:\\F+)%\"cGFapF+)%\"dGF][lF+%\"pGF+)%\"gGF.F+)%\"fGF.F+%\"aGF+F+*0
+FdaqF+)%\"cGFNF+)%\"dGF[hoF+%\"pGF+)%\"gGF.F+%\"fGF+)%\"aGF.F+F4*0Ffgo
+F+)%\"cGFapF+)%\"dGF][lF+%\"pGF+)%\"gGF.F+%\"hGF+)%\"aGF.F+F4*0\"'!oF$
+F+)%\"cGF`zF+%\"pGF+)%\"gGFAF+%\"fGF+%\"aGF+)%\"dGFiuF+F4*0FchoF+)%\"c
+GF`zF+%\"pGF+)%\"hGF.F+%\"gGF+)%\"aGF.F+)%\"dGFiuF+F+*0Fb`mF+)%\"cGF[h
+oF+)%\"dGFNF+%\"pGF+)%\"aGFAF+%\"fGF+%\"gGF+F4*0F`foF+)%\"cGFgyF+)%\"d
+GFdfoF+%\"pGF+)%\"aGFAF+%\"hGF+%\"gGF+F4*0FhfqF+)%\"cGFbioF+)%\"dGFenF
++%\"pGF+%\"gGF+)%\"fGFAF+%\"aGF+F4*.FeclF+)%\"fGFAF+)%\"cGFapF+)%\"hGF
+AF+%\"aGF+)%\"dGFiuF+F4*.Fg`lF+)%\"fGF.F+)%\"cGFNF+)%\"dGFenF+)%\"hGFA
+F+)%\"aGF.F+F4*0FfgoF+%\"fGF+)%\"cGFbioF+)%\"dGF][lF+)%\"hGFAF+%\"gGF+
+)%\"aGF.F+F+F4%\"cGF`z%\"dGFN#FeoF.,d]l*0Fa\\lF+%\"fGF+)%\"cGF`zF+)%\"
+hGF.F+)%\"gGFAF+%\"aGF+)%\"dGFeoF+F+*,F]]lF+%\"pGF+)%\"cGFapF+)%\"dGF]
+[lF+)%\"fGF]qF+F4*,Ff]lF+)%\"cGFenF+)%\"dGFNF+)%\"hGFAF+)%\"aGF=F+F4*,
+F`^lF+)%\"cGFNF+)%\"dGFenF+)%\"aGFAF+)%\"hGF=F+F+*,Fj^lF+)%\"dGF`zF+)%
+\"aGF=F+)%\"gGFAF+)%\"cGFeoF+F+*,Fd_lF+)%\"dGFiwF+)%\"aGF]qF+)%\"hGF.F
++)%\"cGF9F+F+*.Fa\\lF+%\"pGF+)%\"cGFiwF+)%\"gGF=F+%\"aGF+)%\"dGFeoF+F+
+*2Fg`lF+%\"pGF+)%\"cGFiwF+)%\"gGF.F+%\"hGF+%\"aGF+%\"fGF+)%\"dGFeoF+F+
+*.FcalF+%\"pGF+)%\"cGFiwF+)%\"fGFAF+)%\"gGF.F+)%\"dGFeoF+F4*.F^blF+%\"
+pGF+)%\"cGFiwF+)%\"fGF=F+%\"hGF+)%\"dGFeoF+F4*0FhblF+)%\"cGF[clF+%\"pG
+F+%\"hGF+)%\"fGF.F+)%\"gGF.F+)%\"dGFdpF+F4*0FeclF+)%\"cGFhclF+%\"pGF+%
+\"hGF+%\"fGF+)%\"gGFAF+)%\"dGFhnF+F+*0FadlF+)%\"cGFhclF+%\"pGF+)%\"hGF
+.F+)%\"fGF.F+%\"gGF+)%\"dGFhnF+F+*2F]elF+)%\"cGF`elF+%\"pGF+)%\"hGF.F+
+%\"fGF+%\"gGF+%\"aGF+)%\"dGF9F+F4*0FadlF+)%\"cGF_vF+%\"pGF+)%\"hGF.F+%
+\"fGF+)%\"gGF.F+)%\"dGF]qF+F4*0FeflF+)%\"cGFhflF+%\"pGF+)%\"hGFAF+%\"f
+GF+%\"gGF+)%\"dGF=F+F+*.FcalF+)%\"cGF`elF+%\"pGF+)%\"gGFAF+)%\"fGF.F+)
+%\"dGF9F+F+*.F[hlF+)%\"cGF[clF+%\"pGF+)%\"hGF.F+)%\"fGFAF+)%\"dGFdpF+F
+4*.FfhlF+)%\"cGFihlF+%\"pGF+)%\"hGF=F+%\"fGF+)%\"dGFAF+F4*.FailF+)%\"c
+GF_vF+%\"pGF+)%\"hGFAF+)%\"fGF.F+)%\"dGF]qF+F4*.F\\jlF+)%\"cGF[clF+%\"
+pGF+)%\"gGF=F+%\"fGF+)%\"dGFdpF+F4*.FailF+)%\"cGFihlF+%\"pGF+)%\"gGF.F
++)%\"hGFAF+)%\"dGFAF+F4*.F^blF+)%\"cGF_vF+%\"pGF+)%\"gGF=F+%\"hGF+)%\"
+dGF]qF+F4*.F[hlF+)%\"cGFhflF+%\"pGF+)%\"gGFAF+)%\"hGF.F+)%\"dGF=F+F+*.
+Fc\\mF+)%\"cGF_vF+%\"pGF+)%\"hGF=F+%\"aGF+)%\"dGF]qF+F+*,F]]mF+)%\"cGF
+`]mF+%\"pGF+)%\"hGF]qF+%\"dGF+F4*,F]]lF+)%\"cGFhclF+%\"pGF+)%\"gGF]qF+
+)%\"dGFhnF+F+*,F^^mF+)%\"dGF`elF+%\"pGF+)%\"aGF]qF+)%\"cGF9F+F+*.Fg^mF
++%\"fGF+)%\"dGFiwF+)%\"gGF.F+)%\"aGF=F+)%\"cGF9F+F4*.F^blF+%\"fGF+)%\"
+cGFhclF+)%\"gGFAF+)%\"hGFAF+)%\"dGF]qF+F4*(F\\`mF+)%\"dGF`]mF+)%\"aGFd
+pF+F+*,Fb`mF+)%\"cGFenF+)%\"dGFNF+)%\"gGF=F+)%\"aGFAF+F+*.F\\amF+%\"fG
+F+)%\"cGF[clF+)%\"gGF=F+)%\"hGF.F+)%\"dGFhnF+F+*.FeflF+%\"fGF+)%\"cGF[
+clF+)%\"hGF]qF+%\"aGF+)%\"dGFhnF+F4*.FailF+%\"fGF+)%\"cGF_vF+)%\"hGF=F
++)%\"gGF.F+)%\"dGF=F+F+*.FjbmF+%\"fGF+)%\"cGFhflF+)%\"hGF]qF+%\"gGF+)%
+\"dGFAF+F4*.FdcmF+)%\"dGFapF+)%\"aGF=F+%\"fGF+)%\"hGF.F+)%\"cGFiuF+F4*
+.F_dmF+%\"fGF+)%\"dGF[clF+)%\"aGF]qF+%\"hGF+)%\"cGFhnF+F+*.FidmF+%\"fG
+F+)%\"dGFhclF+)%\"aGF]qF+%\"gGF+)%\"cGF]qF+F4*.F\\amF+)%\"fGF=F+)%\"cG
+F`zF+)%\"hGF.F+%\"gGF+)%\"dGFeoF+F4*,F_dmF+)%\"dGF_vF+)%\"aGFhnF+%\"hG
+F+)%\"cGF=F+F4*,FidmF+)%\"dGFhflF+)%\"aGFhnF+%\"gGF+)%\"cGFAF+F+*,Ffhl
+F+)%\"cGF_vF+)%\"hGFhnF+%\"aGF+)%\"dGF=F+F4*,FegmF+)%\"cGFhgmF+%\"gGF+
+)%\"hGFhnF+%\"dGF+F4*,F^hmF+)%\"cGFhflF+)%\"gGFAF+)%\"hGF=F+)%\"dGFAF+
+F4*,FhhmF+)%\"cGFhclF+)%\"gGF]qF+)%\"hGF.F+)%\"dGF]qF+F4*,FbimF+)%\"cG
+F_vF+)%\"gGF=F+)%\"hGFAF+)%\"dGF=F+F+*,F\\jmF+)%\"cGFihlF+)%\"gGF.F+)%
+\"hGF]qF+)%\"dGF.F+F+*0FfjmF+%\"pGF+)%\"cGFiwF+)%\"hGF.F+)%\"fGF.F+%\"
+aGF+)%\"dGFeoF+F+*(Fb[nF+)%\"cGF`]mF+)%\"hGFdpF+F+*.FfhlF+)%\"cGFhgmF+
+%\"pGF+)%\"hGF=F+%\"gGF+)%\"dGF.F+F+*.Fb`mF+)%\"dGF`zF+%\"pGF+)%\"aGF=
+F+%\"fGF+)%\"cGFiuF+F4*0FfjmF+)%\"cGF[clF+%\"pGF+)%\"gGF.F+)%\"hGF.F+%
+\"aGF+)%\"dGFdpF+F+*0Fe]nF+)%\"cGF`elF+%\"pGF+)%\"gGFAF+%\"hGF+%\"aGF+
+)%\"dGF9F+F4*0F`^nF+)%\"cGFhclF+%\"pGF+)%\"hGFAF+%\"gGF+%\"aGF+)%\"dGF
+hnF+F4*0FeclF+)%\"cGF`elF+%\"pGF+%\"gGF+)%\"fGFAF+%\"hGF+)%\"dGF9F+F+*
+0Fe_nF+)%\"fGF.F+)%\"cGF`zF+)%\"hGFAF+%\"gGF+%\"aGF+)%\"dGFeoF+F+*.Fa`
+nF+)%\"fGF.F+)%\"cGF`elF+)%\"gGFAF+)%\"hGF.F+)%\"dGFdpF+F4*.FadlF+)%\"
+fGF.F+)%\"cGFiwF+)%\"hGF=F+%\"aGF+)%\"dGF9F+F4*.F[hlF+)%\"fGF.F+)%\"cG
+F[clF+)%\"hGFAF+)%\"gGF.F+)%\"dGFhnF+F+*.FailF+)%\"fGF.F+)%\"cGFhclF+)
+%\"hGF=F+%\"gGF+)%\"dGF]qF+F4*0F`^nF+%\"fGF+)%\"cGF`elF+)%\"hGF=F+%\"g
+GF+%\"aGF+)%\"dGFdpF+F+*.FfcnF+)%\"fGF.F+)%\"dGFiwF+)%\"aGF=F+%\"hGF+)
+%\"cGF9F+F4*.FadnF+)%\"dGFapF+)%\"aGFAF+)%\"fGFAF+%\"hGF+)%\"cGFiuF+F+
+*0F\\enF+%\"fGF+)%\"dGF`zF+)%\"aGF=F+%\"hGF+%\"gGF+)%\"cGFeoF+F+*.Fgen
+F+)%\"fGF.F+)%\"cGFenF+)%\"dGFNF+)%\"aGFAF+)%\"hGF.F+F+*.F`^nF+)%\"cGF
+`zF+)%\"aGF.F+)%\"hGF=F+%\"gGF+)%\"dGFeoF+F+*.FfcnF+)%\"dGFapF+%\"hGF+
+)%\"aGF=F+)%\"gGF.F+)%\"cGFiuF+F4*.F_dmF+)%\"dGF`elF+)%\"aGF]qF+%\"hGF
++%\"gGF+)%\"cGFdpF+F4*.FadlF+)%\"cGF[clF+)%\"hGF=F+%\"aGF+)%\"gGF.F+)%
+\"dGFhnF+F4*.F\\jlF+)%\"cGFiwF+)%\"hGF.F+%\"aGF+)%\"gGF=F+)%\"dGF9F+F4
+*.FeclF+)%\"cGF`elF+)%\"hGFAF+%\"aGF+)%\"gGFAF+)%\"dGFdpF+F+*.FeflF+)%
+\"cGFhclF+)%\"hGF]qF+%\"aGF+%\"gGF+)%\"dGF]qF+F+*.FgjnF+)%\"dGFapF+)%
+\"aGFAF+)%\"fGF.F+)%\"gGF.F+)%\"cGFiuF+F+*0Fe_nF+%\"fGF+)%\"cGFiwF+)%
+\"gGF.F+%\"aGF+)%\"hGFAF+)%\"dGF9F+F4*.Fa`nF+)%\"fGFAF+)%\"cGFiwF+)%\"
+gGF.F+)%\"hGF.F+)%\"dGF9F+F+*.F^blF+)%\"fGFAF+)%\"cGF`elF+)%\"hGFAF+%
+\"gGF+)%\"dGFdpF+F4*.Fc]oF+)%\"fGFAF+)%\"dGF`zF+%\"gGF+)%\"aGFAF+)%\"c
+GFeoF+F4*.Fg^mF+)%\"fGF.F+)%\"dGF`elF+%\"gGF+)%\"aGF=F+)%\"cGFdpF+F+*,
+FegmF+%\"fGF+)%\"cGFihlF+)%\"hGFhnF+)%\"dGF.F+F+*,FidmF+%\"fGF+)%\"dGF
+ihlF+)%\"aGFhnF+)%\"cGF.F+F4*,F^hmF+)%\"fGFAF+)%\"cGF[clF+)%\"hGF=F+)%
+\"dGFhnF+F+*,F\\jmF+)%\"fGF.F+)%\"cGF_vF+)%\"hGF]qF+)%\"dGF=F+F+*,Fj^l
+F+)%\"fGFAF+)%\"dGF[clF+)%\"aGF=F+)%\"cGFhnF+F4*,FcaoF+)%\"fGF.F+)%\"d
+GF_vF+)%\"aGF]qF+)%\"cGF=F+F+*,FbimF+)%\"fGF=F+)%\"cGFiwF+)%\"hGFAF+)%
+\"dGF9F+F+*,FfboF+)%\"fGF]qF+)%\"aGF.F+)%\"dGFapF+)%\"cGFiuF+F4*,Fb`mF
++)%\"fGF=F+)%\"dGFiwF+)%\"aGFAF+)%\"cGF9F+F+*,FicoF+)%\"cGFiwF+)%\"aGF
+.F+)%\"hGF]qF+)%\"dGF9F+F+*,FcaoF+)%\"dGF[clF+)%\"aGF]qF+)%\"gGF.F+)%
+\"cGFhnF+F+*.FfjmF+%\"pGF+)%\"cGFiwF+)%\"aGF.F+)%\"hGFAF+)%\"dGFeoF+F4
+*0F`^nF+%\"pGF+)%\"cGF[clF+)%\"hGFAF+%\"aGF+%\"fGF+)%\"dGFdpF+F+*0F`fo
+F+%\"pGF+)%\"cGFdfoF+)%\"dGFgyF+)%\"aGFAF+%\"hGF+%\"fGF+F+*0Fe]nF+)%\"
+cGFapF+)%\"dGF][lF+%\"pGF+%\"hGF+)%\"fGFAF+%\"aGF+F+*0FfgoF+)%\"cGFNF+
+)%\"dGF[hoF+%\"pGF+%\"hGF+)%\"fGF.F+)%\"aGF.F+F4*0FchoF+)%\"cGFapF+)%
+\"dGF][lF+%\"pGF+)%\"hGF.F+%\"fGF+)%\"aGF.F+F4*2F_ioF+)%\"cGFbioF+)%\"
+dGFenF+%\"pGF+%\"hGF+%\"fGF+%\"gGF+)%\"aGF.F+F+*2Fg`lF+)%\"cGF`zF+%\"p
+GF+%\"hGF+)%\"fGF.F+%\"gGF+%\"aGF+)%\"dGFiuF+F4*.FgjoF+)%\"cGFdfoF+)%
+\"dGFgyF+%\"pGF+)%\"aGF.F+)%\"fGFAF+F4*.FgjoF+)%\"cGFbioF+)%\"dGFenF+%
+\"pGF+)%\"gGFAF+)%\"aGF.F+F+*.F\\\\pF+)%\"cGFdfoF+)%\"dGFgyF+%\"pGF+)%
+\"gGF.F+)%\"aGFAF+F+*.Fg\\pF+%\"fGF+)%\"cGFdfoF+)%\"dGFdfoF+)%\"gGF=F+
+)%\"aGF.F+F4*.Fc]oF+%\"fGF+)%\"dGFbioF+)%\"gGFAF+)%\"aGFAF+)%\"cGF][lF
++F4*,FfboF+)%\"cGFgyF+)%\"dGF[hoF+)%\"aGF.F+)%\"gGF]qF+F+*,FhhmF+)%\"f
+GF]qF+)%\"cGFapF+)%\"hGF.F+)%\"dGFiuF+F+*.FgenF+)%\"cGFdfoF+)%\"dGFdfo
+F+)%\"aGFAF+)%\"gGF.F+)%\"hGF.F+F+*.FadnF+)%\"cGF[hoF+)%\"dGFgyF+)%\"a
+GFAF+)%\"gGFAF+%\"hGF+F4*.FdcmF+)%\"dGFbioF+)%\"aGF=F+)%\"hGF.F+%\"gGF
++)%\"cGF][lF+F+*.F]apF+)%\"cGFgyF+)%\"dGF[hoF+)%\"aGFAF+)%\"hGFAF+%\"g
+GF+F4*0FhapF+%\"fGF+)%\"cGF[hoF+)%\"dGFgyF+)%\"aGFAF+)%\"hGF.F+%\"gGF+
+F4*.Fg\\pF+)%\"fGFAF+)%\"cGFdfoF+)%\"dGFdfoF+)%\"hGF.F+)%\"aGF.F+F4*.F
+\\\\pF+)%\"fGFAF+)%\"cGFenF+)%\"dGFNF+)%\"gGF.F+)%\"aGF.F+F4*0F`foF+%
+\"fGF+)%\"cGFNF+)%\"dGFenF+)%\"gGF.F+)%\"aGF.F+)%\"hGF.F+F4*0FfdpF+%\"
+fGF+)%\"cGFenF+)%\"dGFNF+)%\"gGF.F+)%\"aGFAF+%\"hGF+F+*.F\\\\pF+)%\"fG
+F.F+)%\"cGF[hoF+)%\"dGFgyF+)%\"gGFAF+)%\"aGF.F+F+*0F`foF+%\"fGF+)%\"cG
+FgyF+)%\"dGF[hoF+)%\"gGFAF+)%\"aGF.F+%\"hGF+F+*0FhfpF+)%\"fGF.F+)%\"cG
+FapF+)%\"gGF.F+%\"aGF+)%\"hGF.F+)%\"dGFiuF+F4*0F`foF+)%\"fGFAF+)%\"cGF
+[hoF+)%\"dGFgyF+%\"gGF+)%\"aGF.F+%\"hGF+F+*.F\\jlF+)%\"fGF=F+)%\"cGFNF
++)%\"dGFenF+)%\"hGF.F+%\"aGF+F4*.FjhpF+)%\"fGF=F+)%\"cGFenF+)%\"dGFNF+
+%\"hGF+)%\"aGF.F+F4*.Fg\\pF+)%\"fGF=F+)%\"dGFbioF+%\"gGF+)%\"aGF.F+)%
+\"cGF][lF+F+*0F`foF+)%\"fGF.F+)%\"cGFgyF+)%\"dGF[hoF+%\"gGF+)%\"aGF.F+
+)%\"hGF.F+F+*0FfdpF+)%\"fGF.F+)%\"dGFbioF+%\"gGF+)%\"aGFAF+%\"hGF+)%\"
+cGF][lF+F4*0Fa\\lF+)%\"fGFAF+)%\"cGFbioF+)%\"dGF][lF+%\"gGF+%\"aGF+)%
+\"hGF.F+F+*.F\\jlF+%\"pGF+)%\"cGF`zF+)%\"fGF=F+%\"gGF+)%\"dGFiuF+F+*.F
+a\\lF+%\"pGF+)%\"cGFNF+)%\"dGF[hoF+)%\"fGF=F+%\"aGF+F+*.F`^nF+%\"fGF+)
+%\"cGFapF+)%\"hGF=F+)%\"aGF.F+)%\"dGFiuF+F4*.F]apF+%\"fGF+)%\"cGFdfoF+
+)%\"dGFdfoF+)%\"hGFAF+)%\"aGFAF+F+*0Fg^qF+)%\"fGF.F+)%\"cGFdfoF+)%\"dG
+FdfoF+)%\"gGF.F+)%\"aGF.F+%\"hGF+F4*.Fg`lF+)%\"cGFapF+)%\"aGF.F+)%\"gG
+F.F+)%\"hGFAF+)%\"dGFiuF+F4*.FjhpF+)%\"cGFNF+)%\"dGFenF+)%\"aGF.F+)%\"
+gGF=F+%\"hGF+F4*.Fg\\pF+)%\"cGFbioF+)%\"dGF][lF+)%\"aGF.F+)%\"gGFAF+)%
+\"hGF.F+F+*0FdaqF+%\"pGF+)%\"cGFgyF+)%\"dGFdfoF+)%\"fGF.F+%\"gGF+)%\"a
+GF.F+F+*.FfgoF+)%\"cGFNF+)%\"dGF[hoF+%\"pGF+)%\"hGF.F+)%\"aGFAF+F+*.F
+\\\\pF+)%\"cGFenF+)%\"dGFbioF+%\"pGF+)%\"aGFAF+)%\"fGF.F+F+*.F`foF+)%
+\"cGFenF+)%\"dGFbioF+%\"pGF+)%\"aGF=F+%\"hGF+F4*.Fb`mF+)%\"dGFapF+%\"p
+GF+)%\"aGF=F+%\"gGF+)%\"cGF][lF+F+*0FfdqF+)%\"cGFapF+)%\"dGF][lF+%\"pG
+F+)%\"gGF.F+)%\"fGF.F+%\"aGF+F+*0FdaqF+)%\"cGFNF+)%\"dGF[hoF+%\"pGF+)%
+\"gGF.F+%\"fGF+)%\"aGF.F+F4*0FfgoF+)%\"cGFapF+)%\"dGF][lF+%\"pGF+)%\"g
+GF.F+%\"hGF+)%\"aGF.F+F4*0FhfqF+)%\"cGF`zF+%\"pGF+)%\"gGFAF+%\"fGF+%\"
+aGF+)%\"dGFiuF+F4*0FchoF+)%\"cGF`zF+%\"pGF+)%\"hGF.F+%\"gGF+)%\"aGF.F+
+)%\"dGFiuF+F+*0Fb`mF+)%\"cGF[hoF+)%\"dGFNF+%\"pGF+)%\"aGFAF+%\"fGF+%\"
+gGF+F4*0F`foF+)%\"cGFgyF+)%\"dGFdfoF+%\"pGF+)%\"aGFAF+%\"hGF+%\"gGF+F4
+*0FhfqF+)%\"cGFbioF+)%\"dGFenF+%\"pGF+%\"gGF+)%\"fGFAF+%\"aGF+F4*.Fecl
+F+)%\"fGFAF+)%\"cGFapF+)%\"hGFAF+%\"aGF+)%\"dGFiuF+F4*.Fg`lF+)%\"fGF.F
++)%\"cGFNF+)%\"dGFenF+)%\"hGFAF+)%\"aGF.F+F4*0FfgoF+%\"fGF+)%\"cGFbioF
++)%\"dGF][lF+)%\"hGFAF+%\"gGF+)%\"aGF.F+F+F]q%\"cG!#&*%\"dG!#!)F+" }}}
+{EXCHG {PARA 0 "" 0 "" {TEXT -1 15 "numerator=0 [2]" }}}{EXCHG {PARA 
+0 "> " 0 "" {MPLTEXT 1 0 3901 "factor(81920*f*c^19*h^2*g^3*a*d^9-4096*
+p*c^18*d^11*f^5-16711680*c^12*d^16*h^3*a^4+1290240*c^16*d^12*a^3*h^4+4
+1943040*d^19*a^4*g^3*c^9+93323264*d^20*a^5*h^2*c^8+81920*p*c^20*g^4*a*
+d^9+737280*p*c^20*g^2*h*a*f*d^9-40960*p*c^20*f^3*g^2*d^9-15360*p*c^20*
+f^4*h*d^9-92160*c^22*p*h*f^2*g^2*d^7+61440*c^23*p*h*f*g^3*d^6+69120*c^
+23*p*h^2*f^2*g*d^6-552960*c^21*p*h^2*f*g*a*d^8-69120*c^24*p*h^2*f*g^2*
+d^5+34560*c^25*p*h^3*f*g*d^4+40960*c^21*p*g^3*f^2*d^8-23040*c^22*p*h^2
+*f^3*d^7-6480*c^26*p*h^4*f*d^3-17280*c^24*p*h^3*f^2*d^5-20480*c^22*p*g
+^4*f*d^7-17280*c^26*p*g^2*h^3*d^3-15360*c^24*p*g^4*h*d^5+23040*c^25*p*
+g^3*h^2*d^4+25920*c^24*p*h^4*a*d^5-972*c^28*p*h^5*d+4096*c^23*p*g^5*d^
+6+4194304*d^21*p*a^5*c^8-125829120*f*d^20*g^2*a^4*c^8-15360*f*c^23*g^3
+*h^3*d^5+268435456*d^28*a^7+5242880*c^12*d^16*g^4*a^3+5120*f*c^22*g^4*
+h^2*d^6-34560*f*c^22*h^5*a*d^6+17280*f*c^24*h^4*g^2*d^4-8640*f*c^25*h^
+5*g*d^3-69468160*d^18*a^4*f*h^2*c^10+251658240*f*d^22*a^5*h*c^6-335544
+320*f*d^23*a^5*g*c^5-5120*f^4*c^19*h^2*g*d^9-251658240*d^24*a^6*h*c^4+
+335544320*d^25*a^6*g*c^3-6480*c^24*h^6*a*d^4-1620*c^27*g*h^6*d-5760*c^
+25*g^3*h^4*d^3-1024*c^23*g^5*h^2*d^5+3840*c^24*g^4*h^3*d^4+4320*c^26*g
+^2*h^5*d^2+276480*p*c^20*h^2*f^2*a*d^9+243*c^28*h^7+6480*c^27*p*h^4*g*
+d^2-5242880*d^19*p*a^4*f*c^10+276480*c^22*p*g^2*h^2*a*d^7-245760*c^21*
+p*g^3*h*a*d^8-138240*c^23*p*h^3*g*a*d^6+61440*c^21*p*g*f^3*h*d^8+18432
+0*f^2*c^19*h^3*g*a*d^9-10240*f^2*c^21*g^3*h^2*d^7-69120*f^2*c^20*h^4*a
+*d^8+23040*f^2*c^22*h^3*g^2*d^6-17280*f^2*c^23*h^4*g*d^5+138240*f*c^21
+*h^4*g*a*d^7-94371840*f^2*d^20*a^4*h*c^8+15728640*d^18*a^3*f^3*h*c^10+
+188743680*f*d^19*a^4*h*g*c^9+17039360*f^2*c^12*d^16*a^3*h^2+138240*c^1
+9*a^2*h^4*g*d^9-94371840*d^18*h*a^4*g^2*c^10-251658240*d^21*a^5*h*g*c^
+7-69120*c^22*h^4*a*g^2*d^6-20480*c^20*h^2*a*g^4*d^8+61440*c^21*h^3*a*g
+^3*d^7+34560*c^23*h^5*a*g*d^5+31457280*d^18*a^3*f^2*g^2*c^10-184320*f*
+c^20*g^2*a*h^3*d^8+10240*f^3*c^20*g^2*h^2*d^8-15360*f^3*c^21*h^3*g*d^7
+-20971520*f^3*d^19*g*a^3*c^9+125829120*f^2*d^21*g*a^4*c^7+1620*f*c^26*
+h^6*d^2-335544320*f*d^26*a^6*c^2+5760*f^3*c^22*h^4*d^6+4320*f^2*c^24*h
+^5*d^4-41943040*f^3*d^22*a^4*c^6+167772160*f^2*d^24*a^5*c^4+3840*f^4*c
+^20*h^3*d^8-262144*f^5*a^2*d^18*c^10+5242880*f^4*d^20*a^3*c^8+6912*c^2
+0*a^2*h^5*d^8+167772160*d^22*a^5*g^2*c^6-276480*p*c^20*a^2*h^3*d^9+138
+240*p*c^22*h^3*a*f*d^7+3932160*p*c^14*d^15*a^3*h*f+245760*c^18*d^11*p*
+h*f^3*a-1474560*c^16*d^13*p*h*f^2*a^2-1105920*c^18*d^11*p*h^2*f*a^2+29
+49120*c^17*d^12*p*h*f*g*a^2-737280*c^19*p*h*f^2*g*a*d^10-655360*c^14*d
+^15*p*a^2*f^3+655360*c^17*d^12*p*g^3*a^2+2621440*c^14*d^15*p*g^2*a^3-1
+310720*f*c^14*d^14*g^4*a^2-20971520*f*d^17*g^3*a^3*c^11+262144*c^15*d^
+13*a^2*g^5+1024*f^5*c^18*h^2*d^10+17039360*c^14*d^14*a^3*g^2*h^2-15728
+640*c^13*d^15*a^3*g^3*h+69468160*d^17*a^4*h^2*g*c^11-7864320*c^15*d^13
+*a^3*h^3*g-34078720*f*c^13*d^15*a^3*h^2*g-1310720*f^3*c^14*d^14*h^2*a^
+2-2621440*f^3*c^12*d^16*g^2*a^2-3932160*f*c^16*d^12*g^2*a^2*h^2+471859
+20*f*c^12*d^16*g^2*a^3*h+2621440*f^2*c^13*d^15*g^3*a^2+3932160*f*c^15*
+d^13*g^3*a^2*h-122880*f^2*c^18*g^2*a*h^2*d^10+3932160*f^3*c^13*d^15*g*
+a^2*h-20480*f^4*c^16*d^12*h^2*a-983040*f^4*c^12*d^16*h*a^2+1310720*f^4
+*d^17*g*a^2*c^11+3932160*f^2*c^15*d^13*g*a^2*h^2-47185920*f^2*d^17*g*a
+^3*h*c^11+81920*f^3*c^17*d^11*g*a*h^2+20480*p*c^19*f^4*g*d^10+81920*p*
+c^16*d^13*f^4*a-138240*f*c^18*h^4*a^2*d^10+7864320*f*c^14*d^14*h^3*a^3
+-5898240*f^2*c^14*d^14*g^2*a^2*h-737280*c^18*a^2*g^2*h^3*d^10-983040*c
+^16*d^12*a^2*g^4*h+1310720*c^17*d^11*a^2*g^3*h^2+1966080*p*c^15*d^14*f
+^2*g*a^2+1474560*c^16*d^13*p*h^2*a^3+2621440*c^12*d^17*p*a^3*f^2-39321
+60*c^12*d^17*p*a^4*h+5242880*d^18*p*a^4*g*c^11+491520*c^18*d^11*p*g^2*
+f^2*a-1966080*c^16*d^13*p*g^2*f*a^2-1474560*c^18*d^11*p*g^2*h*a^2-3276
+80*c^19*p*g^3*f*a*d^10+1105920*c^19*p*h^2*g*a^2*d^10-5242880*c^13*d^16
+*p*a^3*f*g-3932160*c^15*d^14*p*a^3*h*g-327680*c^17*d^12*p*g*f^3*a-6144
+0*f^3*c^18*h^3*a*d^10-737280*f^2*c^16*d^12*h^3*a^2+1474560*f*c^17*d^11
+*h^3*g*a^2);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#*&),***\"\"%\"\"\"%\"g
+GF()%\"cG\"\"$F(%\"dGF(F(*(F,F(%\"hGF()%\"cGF'F(!\"\"**F'F(%\"fGF()%\"
+cG\"\"#F()%\"dGF7F(F2*(\"#;F()%\"dGF'F(%\"aGF(F(\"\"&F(,(*(\"$c#F()%\"
+dG\"\")F()%\"aGF7F(F(**F'F()%\"cGFEF(%\"dGF(%\"pGF(F(*&)%\"cGFEF()%\"h
+GF7F(F2F(" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 52 "Here the longer fact
+or is the same as in case B [7]." }}}{EXCHG {PARA 0 "> " 0 "" 
+{MPLTEXT 1 0 39 "solve(256*d^8*a^2+4*c^8*d*p-c^8*h^2,p);" }}{PARA 11 "
+" 1 "" {XPPMATH 20 "6#,$**\"\"%!\"\",&*(\"$c#\"\"\")%\"dG\"\")F*)%\"aG
+\"\"#F*F**&)%\"cGF-F*)%\"hGF0F*F&F*%\"dGF&%\"cG!\")F&" }}}{EXCHG 
+{PARA 0 "> " 0 "" {MPLTEXT 1 0 17 "A8:=eval(A7,p=%);" }}{PARA 206 "" 
+1 "" {XPPMATH 20 "6#>%#A8G,>*&%\"aG\"\"\")%\"xG\"\"%F(F(*,F+!\"\"%\"cG
+\"\"#%\"dGF-%\"xGF/%\"yGF(F(*(%\"cGF(%\"xGF()%\"yGF/F(F(*&%\"dGF()%\"y
+G\"\"$F(F(*.\"\")F-,**(\"#;F()%\"dGF+F(%\"aGF(F(**F/F(%\"gGF()%\"cGF<F
+(%\"dGF(F-*&%\"hGF()%\"cGF+F(F(**F+F(%\"fGF()%\"cGF/F()%\"dGF/F(F(F(%
+\"cGF-%\"dG!\"$%\"xGF<%\"yGF(F(*(%\"fGF()%\"xGF/F()%\"yGF/F(F(*(%\"gGF
+(%\"xGF()%\"yGF<F(F(*&%\"hGF()%\"yGF+F(F(*,\"$G\"F-,**(\"%O:F()%\"dGF>
+F()%\"aGF/F(F(*,FcoF()%\"cGF/F()%\"dG\"\"'F(%\"aGF(%\"fGF(F-*,\"#kF()%
+\"cGF<F()%\"dG\"\"&F(%\"gGF(%\"aGF(F(*,\"#KF()%\"cGF+F()%\"dGF+F(%\"hG
+F(%\"aGF(F-F(%\"cGFV%\"dG!\"'%\"xGFipF-*.FdpF-,4*(\"%SQF()%\"dGF>F()%
+\"aGF/F(F-*,FdpF()%\"cGF<F()%\"dGFipF(%\"gGF(%\"aGF(F(*,F]qF()%\"cGF+F
+()%\"dGF+F(%\"hGF(%\"aGF(F-*,F>F()%\"cGF`pF()%\"dGF/F(%\"hGF(%\"fGF(F(
+*&)%\"cGF>F()%\"hGF/F(F(*,F+F()%\"cG\"\"(F(%\"dGF(%\"gGF(%\"hGF(F-**F+
+F()%\"cGF`pF()%\"dGF/F()%\"gGF/F(F(**FAF()%\"cGF+F()%\"dGF+F()%\"fGF/F
+(F(*,FAF()%\"cGFipF()%\"dGF<F(%\"gGF(%\"fGF(F-F(%\"cG!\"%%\"dG!\"&%\"x
+GF+%\"yGF(F(*.FAF-,0*(\"%gDF()%\"dGF>F()%\"aGF/F(F-*,FAF()%\"cGF+F()%
+\"dGF+F(%\"hGF(%\"aGF(F(*,F+F()%\"cGF`pF()%\"dGF/F(%\"hGF(%\"fGF(F-*&)
+%\"cGF>F()%\"hGF/F(F-*,F+F()%\"cGF]tF(%\"dGF(%\"gGF(%\"hGF(F(**F+F()%
+\"cGF`pF()%\"dGF/F()%\"gGF/F(F-*,F>F()%\"cGFipF()%\"dGF<F(%\"gGF(%\"fG
+F(F(F(%\"cGFiu%\"dGFgu%\"xGF<%\"yGF/F(*.FAF-,,*(F[rF()%\"dGF>F()%\"aGF
+/F(F(*(F<F()%\"cGF>F()%\"hGF/F(F-*,F>F()%\"cGF]tF(%\"dGF(%\"gGF(%\"hGF
+(F(*,F>F()%\"cGF`pF()%\"dGF/F(%\"hGF(%\"fGF(F-**F+F()%\"cGF`pF()%\"dGF
+/F()%\"gGF/F(F-F(%\"dGFV%\"cGFfq%\"xGF/%\"yGF<F-*.F>F-,(*(FfoF()%\"dGF
+>F()%\"aGF/F(F(*,F+F()%\"cGF]tF(%\"dGF(%\"gGF(%\"hGF(F-*(F/F()%\"cGF>F
+()%\"hGF/F(F(F(%\"cG!\"(%\"dG!\"#%\"xGF(%\"yGF+F-*,F+F-,&*(\"$c#F()%\"
+dGF>F()%\"aGF/F(F(*&)%\"cGF>F()%\"hGF/F(F-F(%\"dGF-%\"cG!\")%\"yGFipF-
+" }}}{EXCHG {PARA 0 "" 0 "" {TEXT -1 25 "reevaluate polynomial [3]" }}
+}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 11 "factor(A8);" }}{PARA 206 "
+" 1 "" {XPPMATH 20 "6#,$*,\"#k!\"\",8*.\"#'*\"\"\")%\"dG\"\"&F*%\"cGF*
+%\"aGF*%\"yGF*%\"xGF*F***\"\")F*)%\"dG\"\"$F*%\"yGF*)%\"cG\"\"%F*F&**F
+:F*)%\"dG\"\"#F*)%\"cGF-F*%\"xGF*F&*,\"#[F*)%\"dGF:F*)%\"cGF>F*%\"aGF*
+)%\"xGF>F*F**,F:F*)%\"dGF>F*)%\"cGF:F*)%\"xGF>F*%\"fGF*F&**F%F*%\"aGF*
+)%\"yGF>F*)%\"dG\"\"'F*F**(%\"hGF*)%\"xGF>F*)%\"cGFYF*F&*.F>F*%\"hGF*%
+\"dGF*)%\"cGF-F*%\"yGF*%\"xGF*F**,F:F*%\"hGF*)%\"dGF>F*)%\"cGF:F*)%\"y
+GF>F*F&*,F>F*%\"gGF*%\"dGF*)%\"cGF-F*)%\"xGF>F*F**.F:F*%\"gGF*)%\"dGF>
+F*)%\"cGF:F*%\"yGF*%\"xGF*F&F*,:*,\"#;F*)%\"dGF6F*)%\"cGF6F*%\"aGF*)%
+\"xGF6F*F**.F)F*)%\"dGF-F*%\"cGF*%\"aGF*)%\"yGF>F*%\"xGF*F**.FCF*)%\"d
+GF:F*)%\"cGF>F*%\"aGF*%\"yGF*)%\"xGF>F*F**,F:F*)%\"dGF>F*)%\"cGF-F*%\"
+yGF*%\"xGF*F***F3F*)%\"dGF6F*)%\"cGF:F*)%\"yGF>F*F**.F:F*)%\"dGF>F*)%
+\"cGF:F*%\"yGF*)%\"xGF>F*%\"fGF*F***F%F*%\"aGF*)%\"yGF6F*)%\"dGFYF*F**
+*%\"hGF*)%\"cGFYF*%\"yGF*)%\"xGF>F*F**.F>F*%\"hGF*%\"dGF*)%\"cGF-F*)%
+\"yGF>F*%\"xGF*F&*,F:F*%\"hGF*)%\"dGF>F*)%\"cGF:F*)%\"yGF6F*F**.F>F*%
+\"gGF*%\"dGF*)%\"cGF-F*%\"yGF*)%\"xGF>F*F&*.F:F*%\"gGF*)%\"dGF>F*)%\"c
+GF:F*)%\"yGF>F*%\"xGF*F*F*%\"dG!\"&%\"cG!\")F&" }}}{EXCHG {PARA 0 "" 
+0 "" {TEXT -1 22 "polynomial factors [5]" }}}}{MARK "0 0 0" 0 }
+{VIEWOPTS 1 1 0 1 1 1803 1 1 1 1 }{PAGENUMBERS 0 1 2 33 1 1 }

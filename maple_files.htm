@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maple Files for Computation of Puiseux Expansions | David Weinberg</title>
+  <meta name="description" content="Maple files and companion documents for the computation of Puiseux expansions for singular points of algebraic curves by David Weinberg and Nick Willis." />
+  <style>
+    :root {
+      --bg: #eaf6fb;
+      --text: #111111;
+      --accent: #cc0000;
+      --link: #0047b3;
+      --border: #c7dbe6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      left: 1rem;
+      top: 1rem;
+      z-index: 1000;
+      background: #ffffff;
+      color: #000000;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--accent);
+      text-decoration: none;
+    }
+
+    .page-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    header,
+    nav,
+    section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      line-height: 1.25;
+      margin-top: 0;
+      color: #000000;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.25rem;
+    }
+
+    h4 {
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    ul {
+      margin: 0 0 1rem 1.25rem;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 0.6rem;
+    }
+
+    a {
+      color: var(--link);
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .link-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 158px 1fr 158px;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero img,
+    .entry-image {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+    }
+
+    .hero-figure,
+    .entry-figure {
+      margin: 0;
+    }
+
+    .intro-text {
+      text-align: center;
+    }
+
+    .entry-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .entry-list > li {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: 1rem;
+    }
+
+    .entry-list > li:first-child {
+      border-top: none;
+      padding-top: 0;
+      margin-top: 0;
+    }
+
+    .entry-layout {
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .download-links,
+    .subentry-list {
+      margin-top: 0.5rem;
+    }
+
+    .subentry-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    .references-list {
+      padding-left: 1.25rem;
+    }
+
+    .references-list li {
+      margin-bottom: 1rem;
+    }
+
+    code {
+      font-family: Consolas, Monaco, "Courier New", monospace;
+      font-size: 0.95em;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-figure {
+        justify-self: center;
+      }
+
+      .entry-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .entry-figure {
+        max-width: 170px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .page-wrap {
+        padding: 1rem 0.75rem 2rem;
+      }
+
+      header,
+      nav,
+      section {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="page-wrap">
+    <header>
+      <div class="hero">
+        <figure class="hero-figure">
+          <img src="SP1.jpg" width="158" height="167" alt="Illustration of a singular point diagram." />
+        </figure>
+
+        <div class="intro-text">
+          <h1>Maple Files for Computation of Puiseux Expansions for Singular Points of Algebraic Curves</h1>
+          <p><strong>Work of David Weinberg and Nick Willis</strong></p>
+          <p>The bracketed numbers in the Maple worksheets refer to the explanations at the bottom of this page.</p>
+        </div>
+
+        <figure class="hero-figure">
+          <img src="SP2.jpg" width="158" height="167" alt="Illustration of algebraic curve branches near a singular point." />
+        </figure>
+      </div>
+    </header>
+
+    <nav aria-labelledby="related-links-heading">
+      <h2 id="related-links-heading">Related Links</h2>
+      <ul class="link-list">
+        <li><a href="index.html">David Weinberg Home Page</a></li>
+		<li><a href="Vita.html">Curriculum Vitae</a></li>
+        <li><a href="coursestaught.htm">Courses Taught</a></li>
+        <li><a href="music.html">Piano Performances</a></li>
+      </ul>
+    </nav>
+
+    <section aria-labelledby="single-file-heading">
+      <h2 id="single-file-heading">Single Maple File</h2>
+      <p>
+        <a href="2,2_talk.mws" download>2,2 talk</a> —
+        best viewed in Classic Worksheet mode; double points of real quintic curves.
+      </p>
+    </section>
+
+    <section aria-labelledby="fourth-degree-heading">
+      <h2 id="fourth-degree-heading">4th Degree</h2>
+
+      <h3>Multiplicity 2</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,2.jpg" width="156" height="157" alt="Diagram labeled 2,2." />
+            </figure>
+            <div>
+              <h4>2,2</h4>
+              <p class="download-links">
+                <a href="4th%202,2.mws" download>Maple worksheet</a>,
+                <a href="Word/4th%20degree/mult%202/4th%202,2.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Multiplicity 3</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,1,1.jpg" width="156" height="157" alt="Diagram labeled 2,1,1." />
+            </figure>
+            <div>
+              <h4>2,1,1</h4>
+              <p class="download-links">
+                <a href="4th%20degree%20done/mult%203/2,1,1.mws" download>Maple worksheet</a>,
+                <a href="Word/4th%20degree/mult%203/4th%202,1,1.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="fifth-degree-heading">
+      <h2 id="fifth-degree-heading">5th Degree</h2>
+
+      <h3>Multiplicity 2</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,2.jpg" width="158" height="167" alt="Diagram labeled 2,2." />
+            </figure>
+            <div>
+              <h4>2,2</h4>
+              <p class="download-links">
+                <a href="5th%20degree%20done/mult%202/5th%202,2.mws" download>Maple worksheet</a>,
+                <a href="Word/5th%20degree/mult%202/5th%202,2.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Multiplicity 3</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,1,1.jpg" width="156" height="157" alt="Diagram labeled 2,1,1." />
+            </figure>
+            <div>
+              <h4>2,1,1</h4>
+              <p class="download-links">
+                <a href="5th%20degree%20done/mult%203/5th%202,1,1.mw" download>Maple worksheet</a>,
+                <a href="Word/5th%20degree/mult%203/5th%202,1,1.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,2,1.jpg" width="156" height="157" alt="Diagram labeled 2,2,1." />
+            </figure>
+            <div>
+              <h4>2,2,1</h4>
+              <p class="download-links">
+                <a href="5th%20degree%20done/mult%203/5th%202,2,1.mw" download>Maple worksheet</a>,
+                <a href="Word/5th%20degree/mult%203/5th%202,2,1.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="3,1,1.jpg" width="156" height="157" alt="Diagram labeled 3,1,1." />
+            </figure>
+            <div>
+              <h4>3,1,1</h4>
+              <p class="download-links">
+                <a href="5th%20degree%20done/mult%203/5th%203,1,1.mw" download>Maple worksheet</a>,
+                <a href="Word/5th%20degree/mult%203/5th%203,1,1.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Multiplicity 4</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,1,1,1.jpg" width="156" height="157" alt="Diagram labeled 2,1,1,1." />
+            </figure>
+            <div>
+              <h4>2,1,1,1</h4>
+              <ul class="subentry-list">
+                <li>
+                  Three factors the same:
+                  <a href="5th%20degree%20done/mult%204/5th%202,1,1,1%20three%20the%20same.mws" download>Maple worksheet</a>,
+                  <a href="Word/5th%20degree/mult%204/5th%202,1,1,1%20three%20the%20same.doc">Word document</a>
+                </li>
+                <li>
+                  Two factors the same:
+                  <a href="5th%20degree%20done/mult%204/5th%202,1,1,1%20two%20the%20same.mws" download>Maple worksheet</a>,
+                  <a href="Word/5th%20degree/mult%204/5th%202,1,1,1%20two%20the%20same.doc">Word document</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="3-2,1,1.jpg" width="156" height="157" alt="Diagram labeled 3/2,1,1." />
+            </figure>
+            <div>
+              <h4>3/2,1,1</h4>
+              <p class="download-links">
+                <a href="5th%20degree%20done/mult%204/5th%203-2,1,1.mws" download>Maple worksheet</a>,
+                <a href="Word/5th%20degree/mult%204/5th%203-2,1,1.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="sixth-degree-heading">
+      <h2 id="sixth-degree-heading">6th Degree</h2>
+
+      <h3>Multiplicity 2</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="3,3.jpg" width="156" height="157" alt="Diagram labeled 3,3." />
+            </figure>
+            <div>
+              <h4>3,3</h4>
+              <p class="download-links">
+                <a href="6th%20degree%20done/mult%202/3,3.mws" download>Maple worksheet</a>,
+                <a href="Word/6th%20degree/mult%202/6th%203,3.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Multiplicity 3</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,2,2.jpg" width="156" height="157" alt="Diagram labeled 2,2,2." />
+            </figure>
+            <div>
+              <h4>2,2,2</h4>
+              <ul class="subentry-list">
+                <li>
+                  Two factors the same:
+                  <a href="6th%20degree%20done/mult%203/2,2,2%202%20the%20same.mw" download>Maple worksheet</a>,
+                  <a href="Word/6th%20degree/mult%203/6th%202,2,2%202%20the%20same.doc">Word document</a>
+                </li>
+                <li>
+                  Three factors the same:
+                  <a href="6th%20degree%20done/mult%203/2,2,2%203%20the%20same.mw" download>Maple worksheet</a>,
+                  <a href="Word/6th%20degree/mult%203/6th%202,2,2%203%20the%20same.doc">Word document</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,2,1.jpg" width="156" height="157" alt="Diagram labeled 2,2,1." />
+            </figure>
+            <div>
+              <h4>2,2,1</h4>
+              <p class="download-links">
+                <a href="6th%20degree%20done/mult%203/6th%202,2,1.mws" download>Maple worksheet</a>,
+                <a href="Word/6th%20degree/mult%203/6th%202,2,1.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Multiplicity 4</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,1,1,1.jpg" width="156" height="157" alt="Diagram labeled 2,1,1,1." />
+            </figure>
+            <div>
+              <h4>2,1,1,1</h4>
+              <p class="download-links">
+                <a href="6th%20degree%20done/mult%204/6th%202,1,1,1.mws" download>Maple worksheet</a>,
+                <a href="Word/6th%20degree/mult%204/6th%202,1,1,1.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="3-2,1,1.jpg" width="156" height="157" alt="Diagram labeled 3/2,1,1." />
+            </figure>
+            <div>
+              <h4>3/2,1,1</h4>
+              <p class="download-links">
+                <a href="6th%20degree%20done/mult%204/6th%203-2,1,1.mw" download>Maple worksheet</a>,
+                <a href="Word/6th%20degree/mult%204/6th%203-2,1,1.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="3-2,3-2.jpg" width="156" height="155" alt="Diagram labeled 3/2,3/2." />
+            </figure>
+            <div>
+              <h4>3/2,3/2</h4>
+              <p class="download-links">
+                <a href="6th%20degree%20done/mult%204/6th%203-2,3-2.mws" download>Maple worksheet</a>,
+                <a href="Word/6th%20degree/mult%204/6th%203-2,3-2.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,2,1,1.jpg" width="156" height="157" alt="Diagram labeled 2,2,1,1." />
+            </figure>
+            <div>
+              <h4>2,2,1,1</h4>
+              <ul class="subentry-list">
+                <li>
+                  All on 1:
+                  <a href="6th%20degree%20done/mult%204/2,2,1,1/2,2,1,1%20all%20on%201.mws" download>Maple worksheet</a>,
+                  <a href="Word/6th%20degree/mult%204/6th%202,2,1,1%20all%20on%201.doc">Word document</a>
+                </li>
+                <li>
+                  All on 2:
+                  <a href="6th%20degree%20done/mult%204/2,2,1,1/2,2,1,1%20all%20on%202.mws" download>Maple worksheet</a>,
+                  <a href="Word/6th%20degree/mult%204/6th%202,2,1,1%20all%20on%202.doc">Word document</a>
+                </li>
+                <li>
+                  Everything between:
+                  <a href="6th%20degree%20done/mult%204/2,2,1,1/2,2,1,1%20everything%20between.mws" download>Maple worksheet</a>,
+                  <a href="Word/6th%20degree/mult%204/6th%202,2,1,1%20everything%20between.doc">Word document</a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+
+      <h3>Multiplicity 5</h3>
+      <ul class="entry-list">
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="2,1,1,1,1.jpg" width="156" height="157" alt="Diagram labeled 2,1,1,1,1." />
+            </figure>
+            <div>
+              <h4>2,1,1,1,1</h4>
+              <p class="download-links">
+                <a href="6th%20degree%20done/mult%205/2,1,1,1,1.mw" download>Maple worksheet</a>,
+                <a href="Word/6th%20degree/mult%205/6th%202,1,1,1,1%20.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="3-2,1,1,1.jpg" width="156" height="157" alt="Diagram labeled 3/2,1,1,1." />
+            </figure>
+            <div>
+              <h4>3/2,1,1,1</h4>
+              <p class="download-links">
+                <a href="6th%20degree%20done/mult%205/3-2,1,1,1.mw" download>Maple worksheet</a>,
+                <a href="Word/6th%20degree/mult%205/6th%203-2,1,1,1%20.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+
+        <li>
+          <div class="entry-layout">
+            <figure class="entry-figure">
+              <img class="entry-image" src="4-3,1,1.jpg" width="156" height="157" alt="Diagram labeled 4/3,1,1." />
+            </figure>
+            <div>
+              <h4>4/3,1,1</h4>
+              <p class="download-links">
+                <a href="6th%20degree%20done/mult%205/6th%204-3,1,1.mw" download>Maple worksheet</a>,
+                <a href="Word/6th%20degree/mult%205/6th%204-3,1,1%20.doc">Word document</a>
+              </p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="references-heading">
+      <h2 id="references-heading">References from Maple Worksheets</h2>
+      <ol class="references-list">
+        <li>
+          First we define the polynomial based on the <em>Newton polygon</em>. Each point on the
+          polygon represents a term in the polynomial, where the vertical coordinate is equal to the
+          <em>x</em>-exponent and the horizontal coordinate is equal to the <em>y</em>-exponent of the term.
+          The coefficients are literal to include the entire family represented by the polygon.
+        </li>
+        <li>
+          The <em>Puiseux</em> algorithm computes terms until the <em>jets</em> differ. When the highest power
+          of the coefficients of <em>x</em> in the jet is a fractional power, we have multiple roots, so we
+          can make the jets the same by setting the coefficient of that term equal to zero. This forces
+          <em>Puiseux</em> to calculate the next term, which has a higher power, and the splitting will be at that term.
+        </li>
+        <li>
+          We reevaluate the polynomial where the coefficients of the highest power term in the
+          <em>Puiseux jet</em> of the previous expansion are equal to zero. This requires that, when the expression
+          is set to zero, we solve for a variable in order to make a substitution, so there will often be a solving step.
+        </li>
+        <li>
+          As in [2], we want to make the jets the same. When the highest power of the coefficients of
+          <em>x</em> in the <em>jet</em> is a whole power, we have multiple roots represented in a
+          <code>RootOf()</code> expression. Therefore, we take the discriminant of the polynomial in
+          <code>_Z</code> and set it equal to zero so that the coefficients in the highest power terms of the
+          <em>jets</em> will be the same.
+        </li>
+        <li>
+          Once the polynomial factors, it is apparent that the curve is reducible. At this point, the proof
+          is complete. When it does not factor, the step is not shown, but we do attempt to factor the polynomial at every step.
+        </li>
+        <li>
+          In this case, the polynomial does not factor, but we see from the <em>Puiseux expansion</em> that all of the
+          <em>jets</em> have completely split.
+        </li>
+        <li>
+          Because the numerator factors, we must consider both cases where the numerator is equal to zero.
+        </li>
+        <li>
+          Using a T in the <em>Puiseux</em> argument will parameterize the output, making it easier for Maple to compute.
+          The <em>Puiseux</em> function can give unnecessarily large answers. Reading the following code into Maple before using the
+          <em>Puiseux</em> function will help prevent one, but not all, causes of these large answers by reducing some unnecessary expanding.
+        </li>
+      </ol>
+    </section>
+  </main>
+</body>
+</html>

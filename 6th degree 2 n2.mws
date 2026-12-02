@@ -1,0 +1,150 @@
+{VERSION 5 0 "IBM INTEL NT" "5.0" }
+{USTYLETAB {CSTYLE "Maple Input" -1 0 "Courier" 0 1 255 0 0 1 0 1 0 0 
+1 0 0 0 0 1 }{CSTYLE "2D Math" -1 2 "Times" 0 1 0 0 0 0 0 0 2 0 0 0 0 
+0 0 1 }{CSTYLE "2D Output" 2 20 "" 0 1 0 0 255 1 0 0 0 0 0 0 0 0 0 1 }
+{PSTYLE "Normal" -1 0 1 {CSTYLE "" -1 -1 "Times" 1 12 0 0 0 1 2 2 2 2 
+2 2 1 1 1 1 }1 1 0 0 0 0 1 0 1 0 2 2 0 1 }{PSTYLE "Maple Output" -1 
+11 1 {CSTYLE "" -1 -1 "Times" 1 12 0 0 0 1 2 2 2 2 2 2 1 1 1 1 }3 3 0 
+0 0 0 1 0 1 0 2 2 0 1 }{PSTYLE "Maple Output" -1 12 1 {CSTYLE "" -1 
+-1 "Times" 1 12 0 0 0 1 2 2 2 2 2 2 1 1 1 1 }1 3 0 0 0 0 1 0 1 0 2 2 
+0 1 }}
+{SECT 0 {EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 174 "A1:=0*y^2*x+1*x^4+2
+*x^2*y+y^2+0*x^3*y+0*y^3+0*x^2*y^2+d*x*y^3+e*y^4+0*x^5+0*x^4*y+h*x^3*y
+^2+j*x^2*y^3+k*x*y^4+l*y^5+0*x^6+n*x^5*y+p*x^4*y^2+q*x^3*y^3+r*x^2*y^4
++s*x*y^5+t*y^6;" }}{PARA 12 "" 1 "" {XPPMATH 20 "6#>%#A1G,@*$)%\"xG\"
+\"%\"\"\"F**(\"\"#F*%\"yGF*)F(F,F*F**$)F-F,F*F**(%\"dGF*F(F*)F-\"\"$F*
+F**&%\"eGF*)F-F)F*F**(%\"hGF*)F(F4F*F0F*F**(%\"jGF*F.F*F3F*F**(%\"kGF*
+F(F*F7F*F**&%\"lGF*)F-\"\"&F*F**(%\"nGF*)F(FBF*F-F*F**(%\"pGF*F'F*F0F*
+F**(%\"qGF*F:F*F3F*F**(%\"rGF*F.F*F7F*F**(%\"sGF*F(F*FAF*F**&%\"tGF*)F
+-\"\"'F*F*" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(A1,x=
+0,y,0);" }}{PARA 12 "" 1 "" {XPPMATH 20 "6#<$,L*(%\"xG\"\"#,(%\"hG!\"
+\"%\"nG\"\"\"%\"dGF,!\"#F)F'F**,F'F,F&F'F(F.F)F,F+F,F,*,F'F,F&F'F(F.F)
+F,F-F,F,*(F&F'F(F.F+F'F**,F'F,F&F'F(F.F+F,F-F,F**(F&F'F(F.F-F'F***\"\"
+%F,)*&F&F,F(F*#\"\"(F'F,F)F,)F-\"\"$F,F**&F6F,)F-F5F,F,**F5F,F6F,)F+F;
+F,F-F,F,**\"\"'F,F6F,)F+F'F,)F-F'F,F,**F5F,F6F,F+F,F:F,F,*,\"#7F,F6F,)
+F)F'F,F+F,F-F,F,*,FFF,F6F,F)F,FBF,F-F,F**,FFF,F6F,F)F,F+F,FCF,F***F5F,
+F6F,)F)F;F,F-F,F***FAF,F6F,FGF,FBF,F,**FAF,F6F,FGF,FCF,F,**F5F,F6F,F)F
+,F?F,F***F5F,F6F,FKF,F+F,F**&F6F,)F+F5F,F,*&F6F,)F)F5F,F,-%'RootOfG6#,
+**&%\"tGF,)%#_ZGF5F,F,*&%\"lGF,)FenF;F,F,*&%\"eGF,)FenF'F,F,F,F," }}}
+{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 19 "A2:=eval(A1,h=n+d);" }}
+{PARA 12 "" 1 "" {XPPMATH 20 "6#>%#A2G,@*$)%\"xG\"\"%\"\"\"F**(\"\"#F*
+%\"yGF*)F(F,F*F**$)F-F,F*F**(%\"dGF*F(F*)F-\"\"$F*F**&%\"eGF*)F-F)F*F*
+*(,&%\"nGF*F2F*F*)F(F4F*F0F*F**(%\"jGF*F.F*F3F*F**(%\"kGF*F(F*F7F*F**&
+%\"lGF*)F-\"\"&F*F**(F:F*)F(FCF*F-F*F**(%\"pGF*F'F*F0F*F**(%\"qGF*F;F*
+F3F*F**(%\"rGF*F.F*F7F*F**(%\"sGF*F(F*FBF*F**&%\"tGF*)F-\"\"'F*F*" }}}
+{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(A2,x=0,y,0);" }}
+{PARA 11 "" 1 "" {XPPMATH 20 "6#<$,&*$)%\"xG\"\"#\"\"\"!\"\"*&)F'\"\"%
+F)-%'RootOfG6#,**$)%#_ZGF(F)F)%\"pGF)%\"jGF*%\"eGF)F)F)-F/6#,**&%\"tGF
+))F4F-F)F)*&%\"lGF))F4\"\"$F)F)*&F7F)F3F)F)F)F)" }}}{EXCHG {PARA 0 "> \+
+" 0 "" {MPLTEXT 1 0 19 "A3:=eval(A2,j=p+e);" }}{PARA 12 "" 1 "" 
+{XPPMATH 20 "6#>%#A3G,@*$)%\"xG\"\"%\"\"\"F**(\"\"#F*%\"yGF*)F(F,F*F**
+$)F-F,F*F**(%\"dGF*F(F*)F-\"\"$F*F**&%\"eGF*)F-F)F*F**(,&%\"nGF*F2F*F*
+)F(F4F*F0F*F**(,&%\"pGF*F6F*F*F.F*F3F*F**(%\"kGF*F(F*F7F*F**&%\"lGF*)F
+-\"\"&F*F**(F:F*)F(FDF*F-F*F**(F>F*F'F*F0F*F**(%\"qGF*F;F*F3F*F**(%\"r
+GF*F.F*F7F*F**(%\"sGF*F(F*FCF*F**&%\"tGF*)F-\"\"'F*F*" }}}{EXCHG 
+{PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(A3,x=0,y,0);" }}{PARA 12 "
+" 1 "" {XPPMATH 20 "6#<$,4*(%\"xG\"\"#,&%\"kG!\"\"%\"qG\"\"\"!\"#F)F'F
+**,F'F,F&F'F(F-F)F,F+F,F,*(F&F'F(F-F+F'F**&)*&F&F,F(F*#\"\"*F'F,)F)\"
+\"&F,F***F6F,F1F,)F)\"\"%F,F+F,F,**\"#5F,F1F,)F)\"\"$F,)F+F'F,F***F;F,
+F1F,)F)F'F,)F+F=F,F,**F6F,F1F,F)F,)F+F9F,F**&F1F,)F+F6F,F,-%'RootOfG6#
+,**&%\"tGF,)%#_ZGF9F,F,*&%\"lGF,)FMF=F,F,*&%\"eGF,)FMF'F,F,F,F," }}}
+{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 17 "A4:=eval(A3,k=q);" }}{PARA 
+12 "" 1 "" {XPPMATH 20 "6#>%#A4G,@*$)%\"xG\"\"%\"\"\"F**(\"\"#F*%\"yGF
+*)F(F,F*F**$)F-F,F*F**(%\"dGF*F(F*)F-\"\"$F*F**&%\"eGF*)F-F)F*F**(,&%
+\"nGF*F2F*F*)F(F4F*F0F*F**(,&%\"pGF*F6F*F*F.F*F3F*F**(%\"qGF*F(F*F7F*F
+**&%\"lGF*)F-\"\"&F*F**(F:F*)F(FDF*F-F*F**(F>F*F'F*F0F*F**(F@F*F;F*F3F
+*F**(%\"rGF*F.F*F7F*F**(%\"sGF*F(F*FCF*F**&%\"tGF*)F-\"\"'F*F*" }}}
+{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(A4,x=0,y,0);" }}
+{PARA 11 "" 1 "" {XPPMATH 20 "6#<$-%'RootOfG6#,**&%\"tG\"\"\")%#_ZG\"
+\"%F*F**&%\"lGF*)F,\"\"$F*F**&%\"eGF*)F,\"\"#F*F*F*F*,&*$)%\"xGF5F*!\"
+\"*&)F9\"\"&F*-F%6#,**$F4F*F**&,&%\"dGF*%\"nGF:F*F,F*F*%\"rGF*F/F:F*F*
+" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 24 "expand((d-n)^2-4*(r-l))
+;" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#,,*$)%\"dG\"\"#\"\"\"F(*(F'F(%\"n
+GF(F&F(!\"\"*$)F*F'F(F(*&\"\"%F(%\"rGF(F+*&F/F(%\"lGF(F(" }}}{EXCHG 
+{PARA 0 "> " 0 "" {MPLTEXT 1 0 39 "A5:=eval(A4,r=1/4*(d^2-2*n*d+n^2+4*
+l));" }}{PARA 12 "" 1 "" {XPPMATH 20 "6#>%#A5G,@*$)%\"xG\"\"%\"\"\"F**
+(\"\"#F*%\"yGF*)F(F,F*F**$)F-F,F*F**(%\"dGF*F(F*)F-\"\"$F*F**&%\"eGF*)
+F-F)F*F**(,&%\"nGF*F2F*F*)F(F4F*F0F*F**(,&%\"pGF*F6F*F*F.F*F3F*F**(%\"
+qGF*F(F*F7F*F**&%\"lGF*)F-\"\"&F*F**(F:F*)F(FDF*F-F*F**(F>F*F'F*F0F*F*
+*(F@F*F;F*F3F*F**(,**&#F*F)F**$)F2F,F*F*F**&#F*F,F**&F:F*F2F*F*!\"\"*&
+FLF**$)F:F,F*F*F*FBF*F*F.F*F7F*F**(%\"sGF*F(F*FCF*F**&%\"tGF*)F-\"\"'F
+*F*" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 27 "denom(puiseux(A5,x=0
+,y,0));" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#<$\"\"\",$*&\"#kF$),,*&%\"p
+GF$%\"dGF$F$*&F+F$%\"nGF$!\"\"*&%\"eGF$F.F$F$*&F1F$F,F$F/*&\"\"#F$%\"s
+GF$F$\"\"&F$F$" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 38 "A6:=eval(
+A5,s=-1/2*(p*d-p*n+e*n-e*d));" }}{PARA 12 "" 1 "" {XPPMATH 20 "6#>%#A6
+G,@*$)%\"xG\"\"%\"\"\"F**(\"\"#F*%\"yGF*)F(F,F*F**$)F-F,F*F**(%\"dGF*F
+(F*)F-\"\"$F*F**&%\"eGF*)F-F)F*F**(,&%\"nGF*F2F*F*)F(F4F*F0F*F**(,&%\"
+pGF*F6F*F*F.F*F3F*F**(%\"qGF*F(F*F7F*F**&%\"lGF*)F-\"\"&F*F**(F:F*)F(F
+DF*F-F*F**(F>F*F'F*F0F*F**(F@F*F;F*F3F*F**(,**&#F*F)F**$)F2F,F*F*F**&#
+F*F,F**&F:F*F2F*F*!\"\"*&FLF**$)F:F,F*F*F*FBF*F*F.F*F7F*F**(,**(F,FRF>
+F*F2F*FR*(F,FRF>F*F:F*F**(F,FRF6F*F:F*FR*(F,FRF6F*F2F*F*F*F(F*FCF*F**&
+%\"tGF*)F-\"\"'F*F*" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puis
+eux(A6,x=0,y,0);" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#<$,(*$)%\"xG\"\"#
+\"\"\"!\"\"*&)F'\"\"&F),&*&F(F*%\"nGF)F)*&F(F*%\"dGF)F*F)F)*&)F'\"\"'F
+)-%'RootOfG6#,,*&F(F))%#_ZGF(F)F)*&,&*&F(F)%\"eGF)F**&F(F)%\"pGF)F)F)F
+<F)F)*&%\"qGF)F0F)F**&FDF)F2F)F)*&F(F)%\"tGF)F)F)F)-F76#,**&FGF))F<\"
+\"%F)F)*&%\"lGF))F<\"\"$F)F)*&F@F)F;F)F)F)F)" }}}{EXCHG {PARA 0 "> " 
+0 "" {MPLTEXT 1 0 40 "expand((-2*e+2*p)^2-4*2*(-q*n+q*d+2*t));" }}
+{PARA 11 "" 1 "" {XPPMATH 20 "6#,.*&\"\"%\"\"\")%\"eG\"\"#F&F&*(\"\")F
+&F(F&%\"pGF&!\"\"*&F%F&)F,F)F&F&*(F+F&%\"qGF&%\"nGF&F&*(F+F&F1F&%\"dGF
+&F-*&\"#;F&%\"tGF&F-" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 52 "A7:
+=eval(A6,t=1/16*(4*e^2-8*e*p+4*p^2+8*q*n-8*q*d));" }}{PARA 12 "" 1 "" 
+{XPPMATH 20 "6#>%#A7G,@*$)%\"xG\"\"%\"\"\"F**(\"\"#F*%\"yGF*)F(F,F*F**
+$)F-F,F*F**(%\"dGF*F(F*)F-\"\"$F*F**&%\"eGF*)F-F)F*F**(,&%\"nGF*F2F*F*
+)F(F4F*F0F*F**(,&%\"pGF*F6F*F*F.F*F3F*F**(%\"qGF*F(F*F7F*F**&%\"lGF*)F
+-\"\"&F*F**(F:F*)F(FDF*F-F*F**(F>F*F'F*F0F*F**(F@F*F;F*F3F*F**(,**&#F*
+F)F**$)F2F,F*F*F**&#F*F,F**&F:F*F2F*F*!\"\"*&FLF**$)F:F,F*F*F*FBF*F*F.
+F*F7F*F**(,**(F,FRF>F*F2F*FR*(F,FRF>F*F:F*F**(F,FRF6F*F:F*FR*(F,FRF6F*
+F2F*F*F*F(F*FCF*F**&,,*&F)FRF6F,F**(F,FRF6F*F>F*FR*&F)FRF>F,F**(F,FRF@
+F*F:F*F**(F,FRF@F*F2F*FRF*)F-\"\"'F*F*" }}}{EXCHG {PARA 0 "> " 0 "" 
+{MPLTEXT 1 0 27 "denom(puiseux(A7,x=0,y,0));" }}{PARA 11 "" 1 "" 
+{XPPMATH 20 "6#<$\"\"\",$*&\"&%Q;F$),0*(\"\"#F$%\"lGF$%\"nGF$F$*(F+F$F
+,F$%\"dGF$!\"\"*&F-F$)F/F+F$F0*(F+F$F/F$)F-F+F$F$*(F+F$%\"qGF$%\"pGF$F
+$*(F+F$F6F$%\"eGF$F0*$)F-\"\"$F$F0\"\"'F$F$" }}}{EXCHG {PARA 0 "> " 0 
+"" {MPLTEXT 1 0 50 "factor(2*l*n-2*l*d-n*d^2+2*d*n^2+2*q*p-2*q*e-n^3);
+" }}{PARA 11 "" 1 "" {XPPMATH 20 "6#,0*(\"\"#\"\"\"%\"lGF&%\"nGF&F&*(F
+%F&F'F&%\"dGF&!\"\"*&F(F&)F*F%F&F+*(F%F&F*F&)F(F%F&F&*(F%F&%\"qGF&%\"p
+GF&F&*(F%F&F1F&%\"eGF&F+*$)F(\"\"$F&F+" }}}{EXCHG {PARA 0 "> " 0 "" 
+{MPLTEXT 1 0 51 "solve(2*l*n-2*l*d-n*d^2+2*d*n^2+2*q*p-2*q*e-n^3,q);" 
+}}{PARA 11 "" 1 "" {XPPMATH 20 "6#,$*(\"\"#!\"\",,*(F%\"\"\"%\"lGF)%\"
+nGF)F)*(F%F)F*F)%\"dGF)F&*&F+F))F-F%F)F&*(F%F)F-F))F+F%F)F)*$)F+\"\"$F
+)F&F),&%\"eGF&%\"pGF)F&F&" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 
+59 "A8:=eval(A7,q=-1/2*(2*l*n-2*l*d-n*d^2+2*d*n^2-n^3)/(-e+p));" }}
+{PARA 12 "" 1 "" {XPPMATH 20 "6#>%#A8G,@*$)%\"xG\"\"%\"\"\"F**(\"\"#F*
+%\"yGF*)F(F,F*F**$)F-F,F*F**(%\"dGF*F(F*)F-\"\"$F*F**&%\"eGF*)F-F)F*F*
+*(,&%\"nGF*F2F*F*)F(F4F*F0F*F**(,&%\"pGF*F6F*F*F.F*F3F*F**,F,!\"\",,*(
+F,F*%\"lGF*F:F*F**(F,F*FCF*F2F*F@*&F:F*)F2F,F*F@*(F,F*F2F*)F:F,F*F**$)
+F:F4F*F@F*,&F6F@F>F*F@F(F*F-F)F@*&FCF*)F-\"\"&F*F**(F:F*)F(FNF*F-F*F**
+(F>F*F'F*F0F*F**,F,F@FAF*FKF@F(F4F-F4F@*(,**&#F*F)F**$FFF*F*F**&#F*F,F
+**&F:F*F2F*F*F@*&FVF**$FHF*F*F*FCF*F*F.F*F7F*F**(,**(F,F@F>F*F2F*F@*(F
+,F@F>F*F:F*F**(F,F@F6F*F:F*F@*(F,F@F6F*F2F*F*F*F(F*FMF*F**&,,*&F)F@F6F
+,F**(F,F@F6F*F>F*F@*&F)F@F>F,F***F)F@FAF*FKF@F:F*F@**F)F@FAF*FKF@F2F*F
+*F*)F-\"\"'F*F*" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 20 "puiseux(
+A8,x=0,y,0);" }}{PARA 12 "" 1 "" {XPPMATH 20 "6#<$-%'RootOfG6#,,*&,8*$
+)%\"eG\"\"$\"\"\"F.*(F-F.)F,\"\"#F.%\"pGF.!\"\"*(F-F.F,F.)F2F1F.F.*$)F
+2F-F.F3*(F1F.%\"lGF.)%\"nGF1F.F.**\"\"%F.F;F.F9F.%\"dGF.F3*(F-F.F:F.)F
+>F1F.F3*(F-F.F>F.)F;F-F.F.*$)F;F=F.F3*(F1F.F9F.F@F.F.*&F;F.)F>F-F.F.F.
+)%#_ZGF=F.F.*&,&*(F=F.F9F.F2F.F3*(F=F.F9F.F,F.F.F.)FIF-F.F.*&,&*&F=F.F
+0F.F.*(F=F.F,F.F2F.F3F.)FIF1F.F.*&F=F.F2F.F3*&F=F.F,F.F.,**$)%\"xGF1F.
+F3*&)FY\"\"&F.,&*&F1F3F;F.F.*&F1F3F>F.F3F.F.*&)FY\"\"'F.,&*&F1F3F2F.F3
+*&F1F3F,F.F.F.F.*&)FY\"\"(F.-F%6#,<*&,&*&F=F.F2F.F.*&F=F.F,F.F3F.FSF.F
+.*&,,*(F1F.F;F.F@F.F3*(F=F.F9F.F>F.F3*(F=F.F>F.F:F.F.*&F1F.FBF.F3*(F=F
+.F9F.F;F.F.F.FIF.F.**F=F.F9F.F2F.F,F.F.**F1F.F0F.F;F.F>F.F3**F=F.F5F.F
+;F.F>F.F3**FfnF.F2F.F:F.F,F.F3*(F1F.F0F.F:F.F.*(F-F.F5F.F:F.F.*,F\\oF.
+F2F.F>F.F,F.F;F.F.*&F5F.F@F.F.*(F1F.F9F.F0F.F3*(F2F.F@F.F,F.F3*(F1F.F9
+F.F5F.F3F.F." }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 169 "factor(exp
+and((-2*n*d^2-4*l*d+4*d*n^2-2*n^3+4*l*n)^2-4*(4*p-4*e)*(4*l*p*e-2*e^2*
+n*d-4*p^2*n*d-5*p*n^2*e+2*e^2*n^2+3*p^2*n^2+6*p*d*e*n+p^2*d^2-2*l*e^2-
+p*d^2*e-2*l*p^2)));" }}{PARA 12 "" 1 "" {XPPMATH 20 "6#,X*&\"\"%\"\"\"
+)%\"nG\"\"'F&F&*(\"#;F&)%\"lG\"\"#F&)F(F.F&F&*(F+F&F,F&)%\"dGF.F&F&*(F
+%F&F/F&)F2F%F&F&**\"#KF&F,F&F(F&F2F&!\"\"**\"#[F&F-F&F/F&F1F&F7**F+F&F
+-F&)F2\"\"$F&F(F&F&*(\"#CF&F1F&)F(F%F&F&*(F+F&F2F&)F(\"\"&F&F7*(F+F&)F
+(F<F&F;F&F7**F9F&F-F&FDF&F2F&F&*(F+F&F-F&F?F&F7**F6F&)%\"eGF<F&F(F&F2F
+&F7**\"$7\"F&%\"pGF&)FIF.F&F/F&F7**\"#'*F&FLF&F-F&FMF&F&*(F9F&)FLF<F&F
+/F&F7*(F+F&FQF&F1F&F7*(F6F&F-F&FQF&F&*(F6F&FHF&F/F&F&*(F6F&F-F&FHF&F7*
+*FOF&F-F&)FLF.F&FIF&F7**\"#kF&FQF&F(F&F2F&F&**\"$G\"F&FWF&F/F&FIF&F&**
+F6F&FWF&F1F&FIF&F&*,\"$g\"F&FWF&F2F&FIF&F(F&F7**F+F&FLF&F1F&FMF&F7*,Fe
+nF&FLF&FMF&F(F&F2F&F&" }}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 0 "" }
+}}{EXCHG {PARA 0 "> " 0 "" {MPLTEXT 1 0 0 "" }}}}{MARK "22 0 0" 0 }
+{VIEWOPTS 1 1 0 1 1 1803 1 1 1 1 }{PAGENUMBERS 0 1 2 33 1 1 }

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David Weinberg</title>
+  <meta name="description" content="Homepage for David Weinberg, Associate Professor of Mathematics at Texas Tech University." />
+  <style>
+    :root {
+      --bg: #eaf6fb;
+      --text: #111111;
+      --accent: #cc0000;
+      --link: #0047b3;
+      --border: #c7dbe6;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--text);
+      background-color: var(--bg);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+    }
+
+    .skip-link:focus,
+    .skip-link:focus-visible {
+      left: 1rem;
+      top: 1rem;
+      z-index: 1000;
+      background: #ffffff;
+      color: #000000;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--accent);
+      text-decoration: none;
+    }
+
+    .page-wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1rem 3rem;
+    }
+
+    header,
+    section {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 0.25rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.25;
+      margin-top: 0;
+      color: #000000;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    h2 {
+      margin-bottom: 1rem;
+      font-size: 1.5rem;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 0.4rem;
+    }
+
+    h3 {
+      margin-bottom: 0.75rem;
+      font-size: 1.2rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    ul {
+      margin: 0 0 1rem 1.25rem;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 0.5rem;
+    }
+
+    figure {
+      margin: 1rem 0 0;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+    }
+
+    .contact-list,
+    .link-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .contact-list li,
+    .link-list li {
+      margin-bottom: 0.5rem;
+    }
+
+    a {
+      color: var(--link);
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    a:focus,
+    a:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 600px) {
+      .page-wrap {
+        padding: 1rem 0.75rem 2rem;
+      }
+
+      header,
+      section {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.7rem;
+      }
+
+      h2 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <main id="main-content" class="page-wrap">
+    <header>
+      <h1>David Weinberg</h1>
+
+      <p>Associate Professor of Mathematics<br />
+      Department of Mathematics and Statistics<br />
+      Texas Tech University<br />
+      Lubbock, Texas 79409-1042</p>
+
+      <ul class="contact-list">
+        <li>Email: <a href="mailto:david.weinberg@ttu.edu">david.weinberg@ttu.edu</a></li>
+        <li>Office phone: <a href="tel:18068347958">(806) 834-7958</a></li>
+      </ul>
+
+      <figure>
+        <img src="PictureDW%20003_2.jpg" width="470" height="353" alt="Dr. David Weinberg seated." />
+      </figure>
+    </header>
+
+    <section aria-labelledby="quick-links-heading">
+      <h2 id="quick-links-heading">Quick Links</h2>
+      <ul class="link-list">
+        <li><a href="vita.html">Curriculum Vitae</a></li>
+        <li><a href="coursestaught.htm">Courses Taught</a></li>
+        <li><a href="maple_files.htm">Maple Files for Singular Point Calculations</a></li>
+        <li><a href="music.html">Piano Performances</a></li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="interests-heading">
+      <h2 id="interests-heading">Interests</h2>
+      <p>Mathematics, piano, basketball.</p>
+
+      <article aria-labelledby="mathematics-heading">
+        <h3 id="mathematics-heading">Mathematics</h3>
+        <p>
+          My research area is real algebraic geometry. At the start of my career,
+          I did research in classical harmonic analysis, also called Fourier analysis.
+          During my career, I have taught more than 40 different courses.
+        </p>
+        <p>
+          Nick Willis and I did some work on the classification of individual types
+          of singular points of algebraic curves of degrees 4, 5, and 6. The definition
+          of the equivalence relation is given in our papers. The classification of
+          singular points of curves of degree 4 is originally due to D. A. Gudkov (1966).
+          The classification of singular points of real irreducible curves of degree 5 is
+          due to Golubina and Tai (1978), while the classification for complex curves
+          appears in a paper by A. Degtyarev.
+        </p>
+        <p>
+          My work with Nick Willis is essentially based on the idea of Puiseux expansions,
+          so our proofs are as elementary as possible. We used Maple to carry out the
+          symbolic computation of Puiseux series.
+        </p>
+      </article>
+
+      <article aria-labelledby="piano-heading">
+        <h3 id="piano-heading">Piano</h3>
+        <p>
+          I am a classical pianist. I enjoy working on everything from Bach to Sorabji.
+          Recent repertoire has included works by Bach, Haydn, Medtner, Scriabin,
+          Albéniz, Sorabji, Wuorinen, Schubert, Bridge, Chopin, and Beethoven.
+          I have participated in the last five International Keyboard Institutes and
+          Festivals at Mannes College of Music in New York City.
+        </p>
+        <p>
+          Since 2003, my teacher has been Nina Lelchuk (Cliffside Park, New Jersey,
+          and Queens College, Aaron Copland School of Music, New York).
+        </p>
+        <p>
+          I have performed in master classes for Jerome Rose, Jeffrey Swann,
+          Nina Lelchuk, Mykola Suk, Vladimir Shakin, Irina Morozova, Pedro Carbone,
+          Mordecai Shehori, Eduard Zilberkant, Steven Mayer, Jose Ramos Santana,
+          Dmitri Rachmanov, Pavlina Dokovska, Yuan Sheng, Jay Gottlieb, and
+          Emanuel Krasovsky.
+        </p>
+        <p>
+          I have received coaching from Michael Habermann, William Westney,
+          Kathleen Supove, Joyce Barnett, Harold Berlinger, David Anderson,
+          and Chip Brimhall.
+        </p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
